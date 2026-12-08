@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -5,36 +6,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meghna Admin Panel</title>
 <style>
-  body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#071b34;color:#f3f7fc;padding:16px}
-  .panel{background:#102b4b;border:1px solid #294767;border-radius:12px;padding:16px;margin-bottom:16px}
-  input,button{padding:10px;border-radius:8px;border:0;margin:5px 0;width:100%}
-  button{background:#ff7900;color:white;font-weight:700;cursor:pointer}
+body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#071b34;color:#f3f7fc;padding:16px}
+.panel{background:#102b4b;border:1px solid #294767;border-radius:12px;padding:16px;margin-bottom:16px}
+input,button{box-sizing:border-box;padding:12px;border-radius:8px;border:0;margin:5px 0;width:100%}
+button{background:#ff7900;color:white;font-weight:700;cursor:pointer}
+#dashboard{display:none}
 </style>
 </head>
 <body>
+
 <h2>🔐 Meghna Drug House — Admin App</h2>
 
 <div id="loginBox" class="panel">
-  <h3>Admin Login</h3>
-  <input id="adminEmail" type="email" placeholder="ইমেইল দিন">
-  <input id="adminPass" type="password" placeholder="পাসওয়ার্ড দিন">
-  <button onclick="adminLogin()">লগইন করুন</button>
+<h3>Admin Login</h3>
+<input id="adminEmail" type="email" placeholder="ইমেইল দিন">
+<input id="adminPass" type="password" placeholder="পাসওয়ার্ড দিন">
+<button id="loginBtn">লগইন করুন</button>
+<p id="loginMessage"></p>
 </div>
 
-<div id="dashboard" class="panel" style="display:none">
-  <h3>📦 নতুন অর্ডারসমূহ</h3>
-  <div id="orderList">অর্ডার লোড হচ্ছে...</div>
+<div id="dashboard" class="panel">
+<h3>📦 Meghna Admin Dashboard</h3>
+<div id="orderList">অর্ডার লোড হচ্ছে...</div>
+<button id="logoutBtn">Logout</button>
 </div>
 
 <script type="module">
-  // একই firebaseConfig এখানে পেস্ট করুন
-  const firebaseConfig = { /* আপনার আগের কোডের Config */ };
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-  window.adminLogin = function() {
-    // Firebase Auth দিয়ে লগইন হয়ে dashboard দেখাবে
-    document.getElementById('loginBox').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-  }
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// আপনার আগের Firebase Configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-nwA",
+ authDomain: "meghna-drug-house.firebaseapp.com",
+ projectId: "meghna-drug-house",
+ storageBucket: "meghna-drug-house.firebasestorage.app",
+ messagingSenderId: "148434652167",
+ appId: "1:148434652167:web:c7c4c7c047e66904a82ea2",
+ measurementId: "G-6WCZYBJR7R"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("loginMessage");
+
+document.getElementById("loginBtn").onclick = async () => {
+ const email = document.getElementById("adminEmail").value.trim();
+ const password = document.getElementById("adminPass").value;
+
+ if(!email || !password){
+  message.textContent = "ইমেইল ও পাসওয়ার্ড দিন";
+  return;
+ }
+
+ try {
+  message.textContent = "লগইন হচ্ছে...";
+  await signInWithEmailAndPassword(auth,email,password);
+ } catch(error) {
+  message.textContent = "Login Error: " + error.message;
+ }
+};
+
+onAuthStateChanged(auth,user => {
+ if(user){
+  loginBox.style.display = "none";
+  dashboard.style.display = "block";
+  document.getElementById("orderList").textContent =
+   "Firebase সংযুক্ত। অর্ডার লোড করার Firestore ব্যবস্থা পরবর্তী ধাপে যুক্ত করতে হবে।";
+ }else{
+  loginBox.style.display = "block";
+  dashboard.style.display = "none";
+ }
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+ await signOut(auth);
+};
 </script>
+
 </body>
 </html>
