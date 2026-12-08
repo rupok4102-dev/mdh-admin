@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meghna Drug House — Complete Admin & Distribution System</title>
+<title>Meghna Drug House — Customer & Rider Portal</title>
 <style>
   :root {
     --blue-dark: #06285a;
@@ -12,7 +12,6 @@
     --accent: #0288d1;
     --success: #059669;
     --danger: #dc2626;
-    --warning: #d97706;
     --bg: #eef5fc;
     --card: #ffffff;
     --text: #0f172a;
@@ -22,523 +21,163 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
   body { background: var(--bg); color: var(--text); }
 
-  #loginScreen {
-    position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(135deg, #041d42 0%, #0d47a1 55%, #1976d2 100%);
-    display: flex; align-items: center; justify-content: center; padding: 16px;
-  }
-  .login-card {
-    background: #ffffff; width: 100%; max-width: 400px; border-radius: 16px;
-    padding: 28px 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.35); text-align: center;
-  }
-  .login-logo {
-    width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 18px;
-    background: linear-gradient(135deg, #0d47a1, #0288d1);
-    color: #fff; font-size: 28px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .login-field { text-align: left; margin-bottom: 12px; }
-  .login-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  .login-field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-
   .topbar {
     background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 100%);
-    color: #fff; padding: 11px 18px;
+    color: #fff; padding: 12px 18px;
     display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 1000;
-    box-shadow: 0 3px 12px rgba(6, 40, 90, 0.25);
-    flex-wrap: wrap; gap: 10px;
+    flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 3px 12px rgba(6, 40, 90, 0.22);
   }
-  .brand-left { display: flex; align-items: center; gap: 12px; }
-  .hamburger {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-    color: #fff; width: 40px; height: 40px; border-radius: 9px;
-    font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .hamburger:hover { background: rgba(255,255,255,0.3); }
-  .brand-box { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .brand-icon {
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
     width: 38px; height: 38px; border-radius: 10px;
     background: linear-gradient(135deg, #29b6f6, #0288d1);
-    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px;
   }
-  .sync-pill {
+  .pill {
     font-size: 11px; padding: 3px 8px; border-radius: 999px;
-    background: rgba(255,255,255,0.16); color: #e0f2fe; font-weight: 600;
+    background: rgba(255,255,255,0.18); color: #e0f2fe; font-weight: 600;
   }
-  .top-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
   .btn {
     padding: 7px 13px; border-radius: 8px; border: none; font-weight: 600;
     font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    transition: 0.18s;
+    transition: 0.16s;
   }
   .btn-blue { background: var(--blue-main); color: #fff; }
   .btn-blue:hover { background: var(--blue-mid); }
   .btn-accent { background: var(--accent); color: #fff; }
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
-  .btn-warning { background: var(--warning); color: #fff; }
   .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-  .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(6, 40, 90, 0.55); z-index: 1090; }
-  .drawer-bg.open { display: block; }
-  .drawer {
-    position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
-    background: #062147; color: #f8fafc; z-index: 1100; transition: 0.25s ease;
-    display: flex; flex-direction: column; box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  .container { max-width: 1240px; margin: 18px auto; padding: 0 14px; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .banner {
+    background: #e3f2fd; border: 1px solid #90caf9; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 14px; font-size: 13.5px;
   }
-  .drawer.open { left: 0; }
-  .drawer-hdr {
-    padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  .toolbar {
     display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
   }
-  .drawer-nav { padding: 10px; overflow-y: auto; flex: 1; }
-  .nav-btn {
-    width: 100%; text-align: left; background: transparent; border: none; color: #dbeafe;
-    padding: 10px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer;
-    margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
-  }
-  .nav-btn:hover, .nav-btn.active { background: #1565c0; color: #fff; font-weight: 700; }
-
-  .container { max-width: 1300px; margin: 18px auto; padding: 0 14px; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-
-  .blue-dashboard-hero {
-    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 60%, #0288d1 100%);
-    color: #fff; border-radius: 16px; padding: 42px 24px; text-align: center;
-    margin-bottom: 18px; box-shadow: 0 10px 25px rgba(13, 71, 161, 0.22);
-  }
-  .hero-emblem {
-    width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 22px;
-    background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 36px; font-weight: 900; color: #fff;
+  input, select {
+    padding: 8px 11px; border: 1px solid #94a3b8; border-radius: 8px;
+    font-size: 13.5px; background: #fff;
   }
 
-  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .stat-box {
-    background: #fff; border: 1px solid #bfdbfe; border-left: 4px solid var(--blue-main);
-    border-radius: 10px; padding: 14px 16px;
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px;
   }
-  .stat-box small { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-  .stat-box strong { display: block; font-size: 22px; margin-top: 4px; color: var(--blue-main); }
+  .med-card {
+    background: var(--card); border: 1px solid #bfdbfe; border-radius: 12px;
+    padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .med-card.inactive { opacity: 0.58; background: #f1f5f9; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block;
+  }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-no { background: #fee2e2; color: #991b1b; }
+
+  .unit-row { display: flex; gap: 6px; margin-top: 8px; }
+  .unit-btn {
+    flex: 1; padding: 5px 8px; border-radius: 7px; border: 1px solid #cbd5e1;
+    background: #f8fafc; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .unit-btn.selected { background: #dbeafe; border-color: var(--blue-main); color: var(--blue-dark); }
 
   .card {
     background: var(--card); border: 1px solid #cbd5e1; border-radius: 12px;
-    padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(13,71,161,0.05);
+    padding: 16px; margin-top: 16px;
   }
-  .card-hdr {
+  .cart-item {
     display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
-    flex-wrap: wrap; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; gap: 8px;
   }
-
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-  .fg { display: flex; flex-direction: column; gap: 4px; }
-  .fg label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  input, select { padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 7px; font-size: 13.5px; background: #fff; }
-  input[readonly] { background: #eff6ff; font-weight: 700; color: var(--blue-main); }
-
-  .tbl-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: #e3f2fd; color: #06285a; text-align: left; padding: 10px; border-bottom: 2px solid #90caf9; }
-  td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
-  tr:hover { background: #f8fafc; }
-
-  .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
-  .b-active { background: #dcfce7; color: #166534; }
-  .b-inactive { background: #fee2e2; color: #991b1b; }
-
-  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .med-card { background: #fff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; }
-  .med-card.dimmed { opacity: 0.42; filter: grayscale(80%); pointer-events: none; background: #f1f5f9; }
-
-  .modal { display: none; position: fixed; inset: 0; background: rgba(6,40,90,0.6); z-index: 1200; align-items: center; justify-content: center; padding: 14px; }
-  .modal.open { display: flex; }
-  .modal-box { background: #fff; border-radius: 12px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; }
+  .order-box {
+    border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc;
+  }
 </style>
 </head>
 <body>
 
-<div id="loginScreen">
-  <div class="login-card">
-    <div class="login-logo">M+</div>
-    <h2 style="color:#06285a; margin-bottom:4px;">Meghna Drug House</h2>
-    <p style="color:#64748b; font-size:13px; margin-bottom:18px;">Admin Panel প্রবেশ করতে লগইন করুন</p>
-    <div class="login-field">
-      <label>Admin ID / Phone</label>
-      <input type="text" id="loginUser" value="admin" placeholder="admin বা মোবাইল নম্বর">
-    </div>
-    <div class="login-field">
-      <label>Password</label>
-      <input type="password" id="loginPass" value="1234" placeholder="পাসওয়ার্ড দিন">
-    </div>
-    <button class="btn btn-blue" style="width:100%; justify-content:center; padding:11px; font-size:14px;" onclick="handleAdminLogin()">🔐 Login to Admin Dashboard</button>
-    <p style="font-size:11.5px; color:#64748b; margin-top:10px;">Default ID: <strong>admin</strong> | Password: <strong>1234</strong></p>
-  </div>
-</div>
-
 <header class="topbar">
-  <div class="brand-left">
-    <button class="hamburger" onclick="toggleDrawer()" title="Menu">☰</button>
-    <div class="brand-box" onclick="showPanel('dashboard')">
-      <div class="brand-icon">M+</div>
-      <div>
-        <div style="font-weight:700; font-size:15.5px;">Meghna Drug House <span class="sync-pill" id="cloudStatusBadge">Connecting...</span></div>
-        <small style="color:#bbdefb; font-size:11px;">Firebase: meghna-drug-house</small>
+  <div class="brand">
+    <div class="logo">M+</div>
+    <div>
+      <div style="font-weight:700; font-size:15px;">
+        Meghna Drug House — Customer & Rider Portal
+        <span class="pill" id="syncBadge">Syncing...</span>
       </div>
+      <small style="color:#bbdefb; font-size:11.5px;">Total Products: <strong id="prodCountLabel">0</strong></small>
     </div>
   </div>
-  <div class="top-btns">
-    <button class="btn btn-accent btn-sm" onclick="manualCloudSync()">☁️ Sync Firebase Now</button>
-    <button class="btn btn-outline btn-sm" onclick="showPanel('customer')">🛒 Customer App</button>
-    <button class="btn btn-outline btn-sm" onclick="showPanel('rider')">🚚 Rider App</button>
-    <button class="btn btn-warning btn-sm" onclick="restoreDefaultData()">↺ Restore Old Data</button>
-    <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Logout</button>
+  <div class="tabs">
+    <button class="btn btn-outline btn-sm" id="btnViewCustomer" onclick="switchView('customer', this)">🛒 Customer App</button>
+    <button class="btn btn-outline btn-sm" id="btnViewRider" onclick="switchView('rider', this)">🚚 Delivery Man App</button>
+    <button class="btn btn-accent btn-sm" onclick="forceRefreshProducts()">🔄 Sync Products</button>
   </div>
 </header>
 
-<div class="drawer-bg" id="drawerBg" onclick="toggleDrawer()"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-hdr">
-    <strong style="color:#90caf9;">☰ MDH Admin Menu</strong>
-    <button class="btn btn-sm btn-outline" onclick="toggleDrawer()">✕</button>
-  </div>
-  <nav class="drawer-nav">
-    <button class="nav-btn active" onclick="navMenu('dashboard', this)">🏠 Dashboard (Blue Home)</button>
-    <button class="nav-btn" onclick="navMenu('orders', this)">1. Order Management (No Sell)</button>
-    <button class="nav-btn" onclick="navMenu('products', this)">2. Product List & Stock</button>
-    <button class="nav-btn" onclick="navMenu('customers', this)">3. Customer List & ID Order</button>
-    <button class="nav-btn" onclick="navMenu('sell', this)">4. Sell & Date Filter Report</button>
-    <button class="nav-btn" onclick="navMenu('purchases', this)">5. Product Purchases (Stock In)</button>
-    <button class="nav-btn" onclick="navMenu('returns', this)">6. Return Medicine & Return ID</button>
-    <button class="nav-btn" onclick="navMenu('delivery', this)">7. Delivery Management</button>
-    <button class="nav-btn" onclick="navMenu('receive', this)">8. Receive Amount (Date-wise)</button>
-    <button class="nav-btn" onclick="navMenu('cancelled', this)">9. Cancelled Orders & Remark</button>
-  </nav>
-</aside>
-
 <main class="container">
 
-  <section id="sec-dashboard" class="panel active">
-    <div class="blue-dashboard-hero">
-      <div class="hero-emblem">M+</div>
-      <h1 style="font-size:26px; margin-bottom:6px;">Meghna Drug House</h1>
-      <p style="color:#dbeafe; font-size:14px; max-width:560px; margin:0 auto 16px;">
-        বাম পাশের <strong>☰</strong> বাটনে ক্লিক করলে সব অপশন আসবে। আপনার <code>meghna-drug-house</code> Firestore <code>products</code> কালেকশন ও <code>localStorage</code> সিঙ্ক সক্রিয় রয়েছে।
-      </p>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-outline" onclick="showPanel('orders')">📦 Order Management</button>
-        <button class="btn btn-outline" onclick="showPanel('products')">💊 Products & Stock</button>
-        <button class="btn btn-outline" onclick="showPanel('sell')">📊 Sell & Date Filter</button>
-        <button class="btn btn-outline" onclick="showPanel('delivery')">🚚 Delivery Men</button>
-      </div>
+  <section id="view-customer" class="view active">
+    <div class="banner">
+      <strong>🚚 Your Active Order (#MDH-36375281) Delivery Info:</strong>
+      Delivery Man: <strong>Ariful Islam</strong> | Phone: <strong>01711000011</strong> | Status: <strong id="activeOrderStatus">Delivering</strong>
     </div>
 
-    <div class="stats-row">
-      <div class="stat-box"><small>Total Products</small><strong id="dTotalProd">0</strong></div>
-      <div class="stat-box"><small>Active / Inactive Products</small><strong id="dActInact">0 / 0</strong></div>
-      <div class="stat-box"><small>2026-12 Delivered Sales</small><strong id="dDecSales" style="color:var(--success)">৳0.00</strong></div>
-      <div class="stat-box"><small>Total Received Cash</small><strong id="dRecCash" style="color:var(--accent)">৳0.00</strong></div>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ওষুধ বা ক্যাটাগরি খুঁজুন..." oninput="renderStore()" style="flex:1; min-width:220px;">
+      <select id="catFilter" onchange="renderStore()">
+        <option value="ALL">All Categories</option>
+      </select>
     </div>
-  </section>
 
-  <section id="sec-products" class="panel">
-    <div class="stats-row">
-      <div class="stat-box"><small>Total Product (মোট)</small><strong id="pCntTotal">0</strong></div>
-      <div class="stat-box" style="border-left-color:var(--success);"><small>Active Product</small><strong id="pCntActive" style="color:var(--success)">0</strong></div>
-      <div class="stat-box" style="border-left-color:var(--danger);"><small>Inactive Product</small><strong id="pCntInactive" style="color:var(--danger)">0</strong></div>
-    </div>
+    <div class="grid" id="storeGrid"></div>
 
     <div class="card">
-      <div class="card-hdr">
-        <strong>💊 Product List & Stock Management</strong>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="text" id="prodSearch" placeholder="Search medicine..." oninput="renderProducts()">
-          <button class="btn btn-blue" onclick="openProdModal()">+ পণ্য যোগ / Add Product</button>
+      <h2 style="font-size:17px; margin-bottom:8px;">🛍 Cart Summary (Box/Pack & Strip Mixed Order)</h2>
+      <div id="cartList" style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">Cart is empty</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div><strong>Total: <span id="cartTotal">৳0.00</span></strong></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="clearCart()">Clear</button>
+          <button class="btn btn-blue" onclick="placeOrder()">Place Order</button>
         </div>
       </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Product Name</th><th>Category</th><th>Pack MRP</th><th>Strip Qty</th>
-              <th>Pack Disc %</th><th>Strip Disc %</th><th>Auto Strip Price</th><th>Stock (Pack)</th><th>Status</th><th>Edit</th>
-            </tr>
-          </thead>
-          <tbody id="prodTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-orders" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>📦 Order Management</strong>
-        <div style="display:flex; gap:5px; flex-wrap:wrap;" id="ordFilterTabs">
-          <button class="btn btn-sm btn-blue" onclick="filterOrd('All', this)">All</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Pending', this)">Pending</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Confirmed', this)">Confirmed</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Ready to Deliver', this)">Ready to Deliver</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Delivering', this)">Delivering</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Delivered', this)">Delivered</button>
-          <button class="btn btn-sm btn-outline" onclick="filterOrd('Cancelled', this)">Cancelled</button>
-        </div>
-      </div>
-
-      <div style="background:#e3f2fd; padding:10px 12px; border-radius:8px; margin-bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <strong style="font-size:12.5px; color:#06285a;">🚚 Mark Checked Orders & Assign / Change Delivery Man:</strong>
-        <select id="assignRiderSelect"></select>
-        <button class="btn btn-blue btn-sm" onclick="assignMarkedOrders()">Assign / Change Rider</button>
-      </div>
-
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th><input type="checkbox" onclick="document.querySelectorAll('.ordChk').forEach(c=>c.checked=this.checked)"></th>
-              <th>Order ID & Date</th><th>Customer</th><th>Items (Pack / Strip)</th><th>Total (৳)</th><th>Status</th><th>Delivery Man</th><th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="ordTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-customers" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>👥 Customer List & ID Management</strong>
-        <button class="btn btn-blue btn-sm" onclick="createCustomer()">+ Make Customer ID</button>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Customer ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Action</th></tr></thead>
-          <tbody id="custTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-sell" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>📊 Sell Report & Date Filter</strong>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <label style="font-size:12px; font-weight:700;">From:</label>
-          <input type="date" id="sellFromDate" onchange="renderSellReport()">
-          <label style="font-size:12px; font-weight:700;">To:</label>
-          <input type="date" id="sellToDate" onchange="renderSellReport()">
-          <button class="btn btn-sm btn-outline" onclick="clearSellDateFilter()">All Dates</button>
-        </div>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-box"><small>Filtered Orders Count</small><strong id="srCount">0</strong></div>
-        <div class="stat-box"><small>Filtered Total Sell (৳)</small><strong id="srTotal" style="color:var(--success)">৳0.00</strong></div>
-        <div class="stat-box"><small>Total Stock Packs Available</small><strong id="srStockTotal">0 Packs</strong></div>
-      </div>
-
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Order ID</th><th>Customer</th><th>Items</th><th>Status</th><th>Amount (৳)</th></tr></thead>
-          <tbody id="sellReportTbody"></tbody>
-        </table>
-      </div>
     </div>
 
     <div class="card">
-      <div class="card-hdr"><strong>🧾 Create New Order (From Customer ID)</strong></div>
-      <div class="form-grid">
-        <div class="fg"><label>Customer ID</label><select id="sellCustSel"></select></div>
-        <div class="fg"><label>Medicine</label><select id="sellMedSel"></select></div>
-        <div class="fg"><label>Unit (Pack / Strip)</label><select id="sellUnitSel"><option value="Pack">Box / Pack</option><option value="Strip">Strip</option></select></div>
-        <div class="fg"><label>Quantity</label><input type="number" id="sellQtyInp" value="1" min="1"></div>
-      </div>
-      <button class="btn btn-accent btn-sm" style="margin-top:10px;" onclick="addDirectCart()">+ Add Item</button>
-      <div id="directCartBox" style="margin:10px 0; font-size:13px;"></div>
-      <button class="btn btn-blue" onclick="submitDirectCartOrder()">Confirm & Save Order</button>
+      <h3 style="font-size:15px; margin-bottom:8px;">📦 Recent Orders</h3>
+      <div id="recentOrdersBox" style="font-size:13px;"></div>
     </div>
   </section>
 
-  <section id="sec-purchases" class="panel">
-    <div class="card">
-      <div class="card-hdr"><strong>📥 Product Purchases (Stock In)</strong></div>
-      <div class="form-grid">
-        <div class="fg"><label>Medicine</label><select id="purMedSel"></select></div>
-        <div class="fg"><label>Add Stock (Packs)</label><input type="number" id="purQtyInp" value="10" min="1"></div>
-        <div class="fg"><label>Purchase Cost (৳)</label><input type="number" id="purCostInp" value="1000"></div>
-      </div>
-      <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="savePurchase()">+ Add Stock & Save Purchase</button>
-      <div class="tbl-wrap" style="margin-top:14px;">
-        <table><thead><tr><th>Pur ID</th><th>Date</th><th>Medicine</th><th>Packs Added</th><th>Cost (৳)</th></tr></thead><tbody id="purTbody"></tbody></table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-returns" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>↩️ Return Medicine & Return ID History</strong>
-        <button class="btn btn-warning btn-sm" onclick="addReturnEntry()">+ New Return ID</button>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Return ID</th><th>Date</th><th>Order ID</th><th>Customer</th><th>Delivery Man</th><th>Medicine & Qty</th><th>Return Amt (৳)</th></tr></thead>
-          <tbody id="retTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-delivery" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>🚚 Delivery Management (Click ID/Name for Full Rider Account)</strong>
-        <button class="btn btn-blue btn-sm" onclick="addNewRider()">+ Add Delivery Man</button>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Rider ID</th><th>Name</th><th>Phone</th><th>Pending / Delivering</th><th>Delivered Due (৳)</th><th>Action</th></tr></thead>
-          <tbody id="riderTbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card" id="riderProfileCard" style="display:none; border:2px solid var(--blue-main);">
-      <div class="card-hdr">
-        <strong id="rpHeader">Rider Account</strong>
-        <button class="btn btn-sm btn-outline" onclick="document.getElementById('riderProfileCard').style.display='none'">Close</button>
-      </div>
-      <div class="stats-row">
-        <div class="stat-box"><small>Pending / Ready</small><strong id="rpPending">0</strong></div>
-        <div class="stat-box"><small>Delivering</small><strong id="rpDelivering">0</strong></div>
-        <div class="stat-box"><small>Return Medicine (৳)</small><strong id="rpReturn" style="color:var(--danger)">৳0.00</strong></div>
-        <div class="stat-box"><small>Net Receivable Cash (৳)</small><strong id="rpNetCash" style="color:var(--success)">৳0.00</strong></div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <button class="btn btn-success" onclick="receiveAndClearRider()">✅ Receive Amount & Clear Rider Account</button>
-      </div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="rpOrdersTbody"></tbody></table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-receive" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>💰 Receive Amount Ledger (Date-wise & Firebase Synced)</strong>
-        <input type="date" id="recDateFilter" onchange="renderReceiveLedger()">
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Collect ID</th><th>Date & Time</th><th>Delivery Man</th><th>Collected By (Admin)</th><th>Amount (৳)</th><th>Cloud</th></tr></thead>
-          <tbody id="recTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-cancelled" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>🚫 Cancelled Orders & Remarks</strong>
-        <input type="text" id="canSearchInp" placeholder="Search Order ID / Customer..." oninput="renderCancelled()">
-      </div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Cancel Remark</th><th>Date</th></tr></thead><tbody id="canTbody"></tbody></table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-customer" class="panel">
-    <div class="card" style="background:#e3f2fd; border-color:#90caf9;">
-      <strong>🚚 Assigned Delivery Man Info:</strong>
-      <span id="custRiderInfo">Order #MDH-36375280 — Rider: Ariful Islam (01711000011)</span>
-    </div>
-    <div class="store-grid" id="custStoreGrid"></div>
-    <div class="card" style="margin-top:14px;">
-      <strong>🛒 Customer Cart (Box/Pack & Strip)</strong>
-      <div id="custCartBox" style="margin:8px 0;">Empty</div>
-      <button class="btn btn-blue" onclick="placeCustomerOrder()">Place Order</button>
-    </div>
-  </section>
-
-  <section id="sec-rider" class="panel">
-    <div class="card">
-      <div class="card-hdr">
+  <section id="view-rider" class="view">
+    <div class="card" style="margin-top:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <strong>🚚 Delivery Man App</strong>
-        <select id="riderAppDropdown" onchange="renderRiderApp()"></select>
+        <select id="riderSelect" onchange="renderRiderView()"></select>
       </div>
-      <h4>Assigned Orders (Delivering)</h4>
-      <div id="riderAssignedList" style="margin:8px 0 16px;"></div>
-      <h4>Delivered History</h4>
-      <ul id="riderDeliveredList" style="padding-left:18px; font-size:13.5px;"></ul>
+      <h4 style="margin-bottom:8px;">Assigned Orders</h4>
+      <div id="riderAssignedBox"></div>
+      <h4 style="margin:14px 0 8px;">Delivered History</h4>
+      <ul id="riderDeliveredBox" style="padding-left:18px; font-size:13.5px;"></ul>
     </div>
   </section>
 
 </main>
 
-<div class="modal" id="prodModal">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <strong id="pmTitle">পণ্য যোগ / Edit Product</strong>
-      <button class="btn btn-sm btn-outline" onclick="closeProdModal()">✕</button>
-    </div>
-    <input type="hidden" id="pmId">
-    <div class="form-grid">
-      <div class="fg"><label>Medicine Name*</label><input type="text" id="pmName"></div>
-      <div class="fg"><label>Category*</label><input type="text" id="pmCat" value="Tablet"></div>
-      <div class="fg"><label>Pack / Box MRP (৳)*</label><input type="number" id="pmPackMrp" value="0" oninput="calcAutoStrip()"></div>
-      <div class="fg"><label>Strip Qty per Pack*</label><input type="number" id="pmStripQty" value="10" min="1" oninput="calcAutoStrip()"></div>
-      <div class="fg"><label>Pack Discount %</label><input type="number" id="pmPackDisc" value="10"></div>
-      <div class="fg"><label>Strip Discount %</label><input type="number" id="pmStripDisc" value="5" oninput="calcAutoStrip()"></div>
-      <div class="fg"><label>Auto Strip Price (৳)</label><input type="text" id="pmAutoStrip" readonly value="0.00"></div>
-      <div class="fg"><label>Stock (Packs)</label><input type="number" id="pmStock" value="20"></div>
-      <div class="fg"><label>Status</label>
-        <select id="pmStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
-      </div>
-    </div>
-    <div style="margin-top:14px; text-align:right;">
-      <button class="btn btn-blue" onclick="saveProduct()">Save Product</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="ordEditModal">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <strong id="oemTitle">Edit Order</strong>
-      <button class="btn btn-sm btn-outline" onclick="document.getElementById('ordEditModal').classList.remove('open')">✕</button>
-    </div>
-    <input type="hidden" id="oemId">
-    <div id="oemItemsList" style="margin-bottom:12px;"></div>
-    <div style="display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap;">
-      <select id="oemMedSel" style="flex:1;"></select>
-      <select id="oemUnitSel"><option value="Pack">Pack</option><option value="Strip">Strip</option></select>
-      <input type="number" id="oemQtyInp" value="1" min="1" style="width:70px;">
-      <button class="btn btn-accent btn-sm" onclick="addItemToOrder()">+ Add Item</button>
-    </div>
-    <div style="border-top:1px solid #e2e8f0; padding-top:10px;">
-      <label style="font-size:12px; font-weight:700; color:var(--danger);">Cancel Order (Remark বাধ্যতামূলক):</label>
-      <div style="display:flex; gap:6px; margin-top:5px;">
-        <input type="text" id="oemCancelRemark" placeholder="Cancel করার কারণ লিখুন..." style="flex:1;">
-        <button class="btn btn-danger btn-sm" onclick="cancelOrderFromModal()">Cancel Order</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getFirestore, collection, getDocs, onSnapshot, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-nawM",
@@ -551,613 +190,286 @@
   };
 
   const app = initializeApp(firebaseConfig);
-  try { getAnalytics(app); } catch (_) {}
   const fsDb = getFirestore(app);
-  const stateDocRef = doc(fsDb, "mdh_app_data", "primary_state");
   const productsColRef = collection(fsDb, "products");
 
-  const DB_KEY = "MDH_BLUE_COMPLETE_DB_V2";
-  const AUTH_KEY = "MDH_ADMIN_LOGGED_IN";
-  const ADMIN_NAME = "Admin (Rupok)";
+  const PROD_CACHE_KEY = "MDH_PORTAL_PRODUCTS_V2";
+  const ORDERS_CACHE_KEY = "MDH_PORTAL_ORDERS_V2";
 
-  let currentOrdFilter = "All";
-  let activeRiderId = null;
-  let directCart = [];
-  let customerCart = [];
-  let isRemoteUpdate = false;
-  let cloudReady = false;
+  const fallbackProducts = [
+    { id: "P-1", name: "Uromax-D", category: "Capsule", packPrice: 540, stripPrice: 57, stock: 40, status: "Active" },
+    { id: "P-2", name: "Monas 5 Chewable", category: "Tablet", packPrice: 264, stripPrice: 28.5, stock: 50, status: "Active" },
+    { id: "P-3", name: "Sergel 20mg", category: "Capsule", packPrice: 630, stripPrice: 70, stock: 0, status: "Inactive" }
+  ];
 
-  function getDefaultDatabase() {
+  const riders = [
+    { id: "DM-01", name: "Ariful Islam", phone: "01711000011" },
+    { id: "DM-02", name: "Tanvir Ahmed", phone: "01811000022" }
+  ];
+
+  let products = JSON.parse(localStorage.getItem(PROD_CACHE_KEY) || "null") || fallbackProducts;
+  let orders = JSON.parse(localStorage.getItem(ORDERS_CACHE_KEY) || "null") || [
+    {
+      id: "MDH-36375281",
+      date: "2026-12-08 17:00",
+      customer: "Customer",
+      riderId: "DM-01",
+      status: "Delivering",
+      items: [{ prodId: "P-1", name: "Uromax-D", unit: "Pack", qty: 1, price: 540 }]
+    }
+  ];
+  let cart = [];
+  const selectedUnits = {};
+
+  function normalizeProduct(d) {
+    const x = d.data() || {};
+    const mrp = Number(x.mrp ?? x.packMrp ?? x.price ?? 0);
+    const disc = Number(x.discount ?? x.packDisc ?? 0);
+    const stripQty = Number(x.stripQty ?? 10) || 10;
+    const stripDisc = Number(x.stripDisc ?? disc);
+    const stock = Number(x.stock ?? 0);
+    const explicitPrice = Number(x.price);
+
+    const packPrice = !isNaN(explicitPrice) && explicitPrice > 0 && x.mrp == null
+      ? Number(explicitPrice.toFixed(2))
+      : Number((mrp - (mrp * disc) / 100).toFixed(2));
+
+    const rawStrip = mrp / stripQty;
+    const stripPrice = Number((rawStrip - (rawStrip * stripDisc) / 100).toFixed(2));
+    const status = x.status || (stock > 0 ? "Active" : "Inactive");
+
     return {
-      products: [
-        { id: "P-101", name: "Uromax-D", cat: "Capsule", packMrp: 690.50, stripQty: 10, packDisc: 10, stripDisc: 5, stock: 45, status: "Active" },
-        { id: "P-102", name: "Monas 5 Chewable", cat: "Tablet", packMrp: 352.00, stripQty: 10, packDisc: 15, stripDisc: 5, stock: 60, status: "Active" },
-        { id: "P-103", name: "Napa Extend 665mg", cat: "Tablet", packMrp: 200.00, stripQty: 10, packDisc: 10, stripDisc: 5, stock: 120, status: "Active" },
-        { id: "P-104", name: "Sergel 20mg", cat: "Capsule", packMrp: 700.00, stripQty: 10, packDisc: 10, stripDisc: 0, stock: 0, status: "Inactive" }
-      ],
-      customers: [
-        { id: "GUEST", name: "SHAMIM MEDICINE", phone: "01718764102", address: "Mirpur, Dhaka" },
-        { id: "MDH-C-1002", name: "MA-BABA PHARMACY", phone: "01819223344", address: "Pallabi, Dhaka" }
-      ],
-      riders: [
-        { id: "DM-01", name: "Ariful Islam", phone: "01711000011" },
-        { id: "DM-02", name: "Tanvir Ahmed", phone: "01811000022" }
-      ],
-      orders: [
-        {
-          id: "MDH-36375280", date: "2026-12-04 04:19", custId: "GUEST", custName: "SHAMIM MEDICINE", phone: "01718764102",
-          items: [
-            { prodId: "P-101", name: "Uromax-D", unit: "Pack", qty: 2, price: 621.45 },
-            { prodId: "P-102", name: "Monas 5 Chewable", unit: "Pack", qty: 2, price: 300.00 }
-          ],
-          status: "Confirmed", riderId: "DM-01", remark: "", settled: false
-        },
-        {
-          id: "MDH-36375275", date: "2026-12-02 11:10", custId: "MDH-C-1002", custName: "MA-BABA PHARMACY", phone: "01819223344",
-          items: [
-            { prodId: "P-102", name: "Monas 5 Chewable", unit: "Pack", qty: 2, price: 352.00 }
-          ],
-          status: "Delivered", riderId: "DM-01", remark: "", settled: false
-        }
-      ],
-      purchases: [
-        { id: "PUR-501", date: "2026-12-01", med: "Uromax-D", qty: 50, cost: 28000 }
-      ],
-      returns: [
-        { id: "RET-701", date: "2026-12-08", orderId: "MDH-36375275", cust: "MA-BABA PHARMACY", riderId: "DM-01", riderName: "Ariful Islam", detail: "Monas 5 (1 Strip)", amt: 33.44, settled: false }
-      ],
-      collections: [
-        { id: "COL-901", dateTime: "2026-12-05 16:30", riderId: "DM-01", riderName: "Ariful Islam", collectedBy: "Admin (Rupok)", amt: 704.00 }
-      ]
+      id: d.id,
+      name: String(x.name ?? "Unnamed Medicine"),
+      category: String(x.category ?? x.cat ?? "General"),
+      packPrice,
+      stripPrice,
+      stock,
+      status
     };
   }
 
-  let db = JSON.parse(localStorage.getItem(DB_KEY)) || getDefaultDatabase();
-
-  function setBadge(label, live = false) {
-    const el = document.getElementById("cloudStatusBadge");
-    if (!el) return;
-    el.textContent = label;
-    el.style.background = live ? "rgba(5, 150, 105, 0.35)" : "rgba(255,255,255,0.16)";
+  function saveProductsCache() {
+    localStorage.setItem(PROD_CACHE_KEY, JSON.stringify(products));
+    document.getElementById("prodCountLabel").textContent = products.length;
   }
 
-  async function pushCloud() {
-    if (isRemoteUpdate) return;
-    try {
-      await setDoc(stateDocRef, db, { merge: true });
-      cloudReady = true;
-      setBadge(`Firestore Live (${db.products.length}) ●`, true);
-    } catch (_) {
-      setBadge("Local Backup");
-    }
+  function saveOrdersCache() {
+    localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(orders));
   }
 
-  function saveDb() {
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
-    pushCloud();
+  function formatMoney(n) {
+    const num = Number(n || 0);
+    return "৳" + (Number.isInteger(num) ? num : num.toFixed(2));
   }
 
-  onSnapshot(productsColRef, (snapshot) => {
-    const cloudProducts = snapshot.docs.map((d) => {
-      const data = d.data() || {};
-      const packMrp = Number(data.mrp ?? data.packMrp ?? data.price ?? 0);
-      const disc = Number(data.discount ?? data.packDisc ?? 0);
-      const stockVal = Number(data.stock ?? 0);
-      return {
-        id: d.id,
-        name: String(data.name ?? "Unnamed Product"),
-        cat: String(data.category ?? data.cat ?? "General"),
-        packMrp: packMrp,
-        stripQty: Number(data.stripQty ?? 10),
-        packDisc: disc,
-        stripDisc: Number(data.stripDisc ?? disc),
-        price: Number(data.price ?? packMrp),
-        image: String(data.image ?? ""),
-        stock: stockVal,
-        status: data.status || (stockVal > 0 ? "Active" : "Inactive")
-      };
+  function updateCategoryFilter() {
+    const sel = document.getElementById("catFilter");
+    const current = sel.value || "ALL";
+    const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort();
+    sel.innerHTML = `<option value="ALL">All Categories</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    if ([...sel.options].some(o => o.value === current)) sel.value = current;
+  }
+
+  window.renderStore = function () {
+    updateCategoryFilter();
+    const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+    const cat = document.getElementById("catFilter").value;
+
+    const filtered = products.filter(p => {
+      const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      const matchC = cat === "ALL" || p.category === cat;
+      return matchQ && matchC;
     });
 
-    if (cloudProducts.length > 0) {
-      isRemoteUpdate = true;
-      db.products = cloudProducts;
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-      renderAll();
-      isRemoteUpdate = false;
-      cloudReady = true;
-      setBadge(`Firestore Live (${cloudProducts.length}) ●`, true);
+    const grid = document.getElementById("storeGrid");
+    grid.innerHTML = filtered.map(p => {
+      const isAvail = p.status === "Active" && p.stock > 0;
+      const unit = selectedUnits[p.id] || "Pack";
+      const unitPrice = unit === "Pack" ? p.packPrice : p.stripPrice;
+
+      return `
+        <div class="med-card ${isAvail ? "" : "inactive"}">
+          <div>
+            <span class="badge ${isAvail ? "b-ok" : "b-no"}">${isAvail ? "Available" : "Inactive / Out of Stock"}</span>
+            <h3 style="font-size:15px; margin:6px 0 3px;">${p.name}</h3>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${p.category}</div>
+            <div style="font-size:13px;">
+              Box/Pack: <strong>${formatMoney(p.packPrice)}</strong> | Strip: <strong>${formatMoney(p.stripPrice)}</strong>
+            </div>
+            <div class="unit-row">
+              <button type="button" class="unit-btn ${unit === "Pack" ? "selected" : ""}" onclick="pickUnit('${p.id}','Pack')">Box / Pack</button>
+              <button type="button" class="unit-btn ${unit === "Strip" ? "selected" : ""}" onclick="pickUnit('${p.id}','Strip')">Strip</button>
+            </div>
+          </div>
+          <button type="button" class="btn ${isAvail ? "btn-blue" : "btn-outline"}" ${isAvail ? "" : "disabled"} onclick="addCartItem('${p.id}')">
+            ${isAvail ? `Add ${unit} (${formatMoney(unitPrice)})` : "Unavailable"}
+          </button>
+        </div>
+      `;
+    }).join("") || `<p>কোনো প্রোডাক্ট পাওয়া যায়নি।</p>`;
+  };
+
+  window.pickUnit = function (id, unit) {
+    selectedUnits[id] = unit;
+    renderStore();
+  };
+
+  window.addCartItem = function (id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const unit = selectedUnits[id] || "Pack";
+    const price = unit === "Pack" ? p.packPrice : p.stripPrice;
+    const existing = cart.find(i => i.prodId === id && i.unit === unit);
+    if (existing) existing.qty += 1;
+    else cart.push({ prodId: id, name: p.name, unit, qty: 1, price });
+    renderCart();
+  };
+
+  window.changeCartQty = function (idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    renderCart();
+  };
+
+  window.clearCart = function () {
+    cart = [];
+    renderCart();
+  };
+
+  function renderCart() {
+    const box = document.getElementById("cartList");
+    if (!cart.length) {
+      box.textContent = "Cart is empty";
+      document.getElementById("cartTotal").textContent = "৳0.00";
+      return;
     }
-  }, () => {
-    setBadge("Local Cache");
-  });
-
-  onSnapshot(stateDocRef, (snap) => {
-    if (snap.exists()) {
-      isRemoteUpdate = true;
-      const remoteData = snap.data() || {};
-      db = {
-        ...getDefaultDatabase(),
-        ...remoteData,
-        products: (db.products && db.products.length > 0) ? db.products : (remoteData.products || getDefaultDatabase().products)
-      };
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-      renderAll();
-      isRemoteUpdate = false;
-      cloudReady = true;
-      setBadge(`Firestore Live (${db.products.length}) ●`, true);
-    }
-  }, () => {});
-
-  window.manualCloudSync = async function () {
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
-    await pushCloud();
-    alert(cloudReady ? "meghna-drug-house Firestore-এ ডেটা সিঙ্ক হয়েছে!" : "LocalStorage-এ সেভ হয়েছে। Firestore Rules অনুমতি দিলে ক্লাউডে সিঙ্ক হবে।");
-  };
-
-  window.checkLoginState = function () {
-    const logged = sessionStorage.getItem(AUTH_KEY) === "true";
-    document.getElementById("loginScreen").style.display = logged ? "none" : "flex";
-  };
-  window.handleAdminLogin = function () {
-    const u = document.getElementById("loginUser").value.trim();
-    const p = document.getElementById("loginPass").value.trim();
-    if ((u === "admin" || u === "01718764102") && p === "1234") {
-      sessionStorage.setItem(AUTH_KEY, "true");
-      checkLoginState();
-      renderAll();
-    } else {
-      alert("ভুল ID বা Password! (Default: admin / 1234)");
-    }
-  };
-  window.logoutAdmin = function () {
-    sessionStorage.removeItem(AUTH_KEY);
-    checkLoginState();
-  };
-  window.restoreDefaultData = function () {
-    if (confirm("আগের সব ডেটা (SHAMIM MEDICINE, 2026-12, Uromax-D, Monas 5) রিস্টোর করবেন?")) {
-      db = getDefaultDatabase();
-      saveDb();
-      renderAll();
-    }
-  };
-
-  window.toggleDrawer = function () {
-    document.getElementById("drawer").classList.toggle("open");
-    document.getElementById("drawerBg").classList.toggle("open");
-  };
-  window.showPanel = function (key) {
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    document.getElementById("sec-" + key).classList.add("active");
-    renderAll();
-  };
-  window.navMenu = function (key, btn) {
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    showPanel(key);
-    toggleDrawer();
-  };
-
-  function getStripPrice(p) {
-    if (!p.stripQty || p.stripQty <= 0) return 0;
-    const raw = p.packMrp / p.stripQty;
-    return Number((raw - raw * ((p.stripDisc || 0) / 100)).toFixed(2));
-  }
-  function getPackPrice(p) {
-    return Number((p.packMrp - p.packMrp * ((p.packDisc || 0) / 100)).toFixed(2));
-  }
-  function getOrderTotal(o) {
-    return (o.items || []).reduce((s, i) => s + i.qty * i.price, 0);
-  }
-
-  window.calcAutoStrip = function () {
-    const mrp = parseFloat(document.getElementById("pmPackMrp").value) || 0;
-    const sq = parseInt(document.getElementById("pmStripQty").value) || 1;
-    const sd = parseFloat(document.getElementById("pmStripDisc").value) || 0;
-    document.getElementById("pmAutoStrip").value = getStripPrice({ packMrp: mrp, stripQty: sq, stripDisc: sd }).toFixed(2);
-  };
-  window.openProdModal = function (p = null) {
-    document.getElementById("prodModal").classList.add("open");
-    document.getElementById("pmId").value = p ? p.id : "";
-    document.getElementById("pmName").value = p ? p.name : "";
-    document.getElementById("pmCat").value = p ? p.cat : "Tablet";
-    document.getElementById("pmPackMrp").value = p ? p.packMrp : 0;
-    document.getElementById("pmStripQty").value = p ? p.stripQty : 10;
-    document.getElementById("pmPackDisc").value = p ? p.packDisc : 10;
-    document.getElementById("pmStripDisc").value = p ? p.stripDisc : 5;
-    document.getElementById("pmStock").value = p ? (p.stock || 0) : 20;
-    document.getElementById("pmStatus").value = p ? p.status : "Active";
-    calcAutoStrip();
-  };
-  window.closeProdModal = function () { document.getElementById("prodModal").classList.remove("open"); };
-  window.saveProduct = function () {
-    const id = document.getElementById("pmId").value;
-    const item = {
-      id: id || "P-" + Math.floor(100 + Math.random() * 900),
-      name: document.getElementById("pmName").value.trim(),
-      cat: document.getElementById("pmCat").value.trim(),
-      packMrp: parseFloat(document.getElementById("pmPackMrp").value) || 0,
-      stripQty: parseInt(document.getElementById("pmStripQty").value) || 1,
-      packDisc: parseFloat(document.getElementById("pmPackDisc").value) || 0,
-      stripDisc: parseFloat(document.getElementById("pmStripDisc").value) || 0,
-      stock: parseInt(document.getElementById("pmStock").value) || 0,
-      status: document.getElementById("pmStatus").value
-    };
-    if (!item.name) return alert("পণ্যের নাম দিন");
-    if (id) {
-      const idx = db.products.findIndex(x => x.id === id);
-      db.products[idx] = item;
-    } else {
-      db.products.unshift(item);
-    }
-    saveDb(); closeProdModal(); renderAll();
-  };
-
-  window.renderProducts = function () {
-    const q = (document.getElementById("prodSearch")?.value || "").toLowerCase();
-    const act = db.products.filter(p => p.status === "Active").length;
-    const inact = db.products.filter(p => p.status === "Inactive").length;
-
-    document.getElementById("pCntTotal").innerText = db.products.length;
-    document.getElementById("pCntActive").innerText = act;
-    document.getElementById("pCntInactive").innerText = inact;
-
-    document.getElementById("prodTbody").innerHTML = db.products
-      .filter(p => p.name.toLowerCase().includes(q))
-      .map(p => `
-        <tr>
-          <td><strong>${p.name}</strong></td>
-          <td>${p.cat}</td>
-          <td>৳${Number(p.packMrp).toFixed(2)}</td>
-          <td>${p.stripQty}</td>
-          <td>${p.packDisc}%</td>
-          <td>${p.stripDisc}%</td>
-          <td><strong>৳${getStripPrice(p).toFixed(2)}</strong></td>
-          <td><strong>${p.stock || 0} Packs</strong></td>
-          <td><span class="badge ${p.status === 'Active' ? 'b-active' : 'b-inactive'}">${p.status}</span></td>
-          <td><button class="btn btn-sm btn-outline" onclick='openProdModal(${JSON.stringify(p)})'>✏️ Edit</button></td>
-        </tr>
-      `).join("");
-  };
-
-  window.filterOrd = function (st, btn) {
-    currentOrdFilter = st;
-    document.querySelectorAll("#ordFilterTabs .btn").forEach(b => { b.classList.remove("btn-blue"); b.classList.add("btn-outline"); });
-    btn.classList.remove("btn-outline"); btn.classList.add("btn-blue");
-    renderOrders();
-  };
-  window.renderOrders = function () {
-    document.getElementById("assignRiderSelect").innerHTML =
-      `<option value="">-- Select Delivery Man --</option>` +
-      db.riders.map(r => `<option value="${r.id}">${r.id} - ${r.name} (${r.phone})</option>`).join("");
-
-    document.getElementById("ordTbody").innerHTML = db.orders
-      .filter(o => currentOrdFilter === "All" || o.status === currentOrdFilter)
-      .map(o => {
-        const r = db.riders.find(x => x.id === o.riderId);
-        const delBtn = o.status === "Pending"
-          ? `<button class="btn btn-sm btn-danger" onclick="deletePending('${o.id}')">Delete</button>` : "";
-        return `
-          <tr>
-            <td><input type="checkbox" class="ordChk" value="${o.id}"></td>
-            <td><strong>${o.id}</strong><br><small>${o.date}</small></td>
-            <td>${o.custName}<br><small>${o.custId} • ${o.phone}</small></td>
-            <td>${(o.items || []).map(i => `${i.name} (${i.unit} × ${i.qty})`).join("<br>")}</td>
-            <td><strong>৳${getOrderTotal(o).toFixed(2)}</strong></td>
-            <td>
-              <select onchange="changeOrdStatus('${o.id}', this.value)">
-                ${["Pending","Confirmed","Ready to Deliver","Delivering","Delivered","Cancelled"].map(s =>
-                  `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`
-                ).join("")}
-              </select>
-            </td>
-            <td>${r ? `<strong>${r.name}</strong><br><small>${r.phone}</small>` : "<small>Unassigned</small>"}</td>
-            <td style="display:flex; gap:4px; flex-wrap:wrap;">
-              <button class="btn btn-sm btn-outline" onclick="openOrdEditModal('${o.id}')">✏️ Edit / Cancel</button>
-              ${delBtn}
-            </td>
-          </tr>`;
-      }).join("");
-  };
-  window.changeOrdStatus = function (id, st) {
-    const o = db.orders.find(x => x.id === id);
-    if (st === "Cancelled") {
-      const rm = prompt("Cancel Remark লিখুন:");
-      if (!rm) return renderOrders();
-      o.remark = rm;
-    }
-    o.status = st; saveDb(); renderAll();
-  };
-  window.assignMarkedOrders = function () {
-    const rId = document.getElementById("assignRiderSelect").value;
-    if (!rId) return alert("একজন Delivery Man সিলেক্ট করুন");
-    const ids = Array.from(document.querySelectorAll(".ordChk:checked")).map(c => c.value);
-    if (!ids.length) return alert("অন্তত একটি অর্ডার মার্ক করুন");
-    db.orders.forEach(o => {
-      if (ids.includes(o.id)) {
-        o.riderId = rId;
-        if (o.status === "Confirmed" || o.status === "Ready to Deliver") o.status = "Delivering";
-      }
-    });
-    saveDb(); renderAll(); alert("নির্বাচিত অর্ডারগুলো ডেলিভারি ম্যানকে অ্যাসাইন করা হয়েছে!");
-  };
-  window.deletePending = function (id) {
-    const o = db.orders.find(x => x.id === id);
-    if (o.status !== "Pending") return alert("Pending অর্ডার পার হলে আর ডিলিট করা যাবে না!");
-    db.orders = db.orders.filter(x => x.id !== id);
-    saveDb(); renderAll();
-  };
-
-  window.openOrdEditModal = function (id) {
-    const o = db.orders.find(x => x.id === id);
-    document.getElementById("ordEditModal").classList.add("open");
-    document.getElementById("oemId").value = id;
-    document.getElementById("oemTitle").innerText = `${o.id} — ${o.custName}`;
-    document.getElementById("oemCancelRemark").value = o.remark || "";
-    document.getElementById("oemMedSel").innerHTML = db.products.filter(p => p.status === "Active")
-      .map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-    renderOemItems(o);
-  };
-  function renderOemItems(o) {
-    document.getElementById("oemItemsList").innerHTML = (o.items || []).map((it, idx) => `
-      <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee;">
-        <span>${it.name} (${it.unit} × ${it.qty}) — ৳${(it.qty * it.price).toFixed(2)}</span>
-        <button class="btn btn-sm btn-danger" onclick="removeOrderItem('${o.id}', ${idx})">Remove</button>
+    const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+    box.innerHTML = cart.map((i, idx) => `
+      <div class="cart-item">
+        <div><strong>${i.name}</strong> (${i.unit}) — ${formatMoney(i.price)} × ${i.qty} = <strong>${formatMoney(i.price * i.qty)}</strong></div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-sm btn-outline" onclick="changeCartQty(${idx}, -1)">-</button>
+          <button class="btn btn-sm btn-outline" onclick="changeCartQty(${idx}, 1)">+</button>
+        </div>
       </div>
     `).join("");
+    document.getElementById("cartTotal").textContent = formatMoney(total);
   }
-  window.removeOrderItem = function (id, idx) {
-    const o = db.orders.find(x => x.id === id);
-    o.items.splice(idx, 1); saveDb(); renderOemItems(o); renderAll();
-  };
-  window.addItemToOrder = function () {
-    const id = document.getElementById("oemId").value;
-    const o = db.orders.find(x => x.id === id);
-    const p = db.products.find(x => x.id === document.getElementById("oemMedSel").value);
-    const unit = document.getElementById("oemUnitSel").value;
-    const qty = parseInt(document.getElementById("oemQtyInp").value) || 1;
-    o.items.push({ prodId: p.id, name: p.name, unit, qty, price: unit === "Pack" ? getPackPrice(p) : getStripPrice(p) });
-    saveDb(); renderOemItems(o); renderAll();
-  };
-  window.cancelOrderFromModal = function () {
-    const id = document.getElementById("oemId").value;
-    const rm = document.getElementById("oemCancelRemark").value.trim();
-    if (!rm) return alert("Cancel Remark অবশ্যই লিখতে হবে!");
-    const o = db.orders.find(x => x.id === id);
-    o.status = "Cancelled"; o.remark = rm;
-    document.getElementById("ordEditModal").classList.remove("open");
-    saveDb(); renderAll();
-  };
 
-  window.createCustomer = function () {
-    const name = prompt("Customer / Pharmacy Name:"); if (!name) return;
-    const phone = prompt("Phone Number:");
-    const addr = prompt("Address:");
-    db.customers.push({ id: "MDH-C-" + (1000 + db.customers.length + 1), name, phone: phone || "", address: addr || "" });
-    saveDb(); renderAll();
-  };
-  function renderCustomers() {
-    document.getElementById("custTbody").innerHTML = db.customers.map(c => `
-      <tr>
-        <td><strong>${c.id}</strong></td><td>${c.name}</td><td>${c.phone}</td><td>${c.address || "-"}</td>
-        <td><button class="btn btn-sm btn-accent" onclick="startOrderFromCust('${c.id}')">+ Create Order</button></td>
-      </tr>
-    `).join("");
-
-    document.getElementById("sellCustSel").innerHTML = db.customers.map(c => `<option value="${c.id}">${c.id} - ${c.name}</option>`).join("");
-    const actMeds = db.products.filter(p => p.status === "Active");
-    document.getElementById("sellMedSel").innerHTML = actMeds.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-    document.getElementById("purMedSel").innerHTML = db.products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-  }
-  window.startOrderFromCust = function (cid) { showPanel("sell"); document.getElementById("sellCustSel").value = cid; };
-
-  window.clearSellDateFilter = function () {
-    document.getElementById("sellFromDate").value = "";
-    document.getElementById("sellToDate").value = "";
-    renderSellReport();
-  };
-  window.renderSellReport = function () {
-    const fromD = document.getElementById("sellFromDate")?.value || "";
-    const toD = document.getElementById("sellToDate")?.value || "";
-    const filtered = db.orders.filter(o => {
-      const d = (o.date || "").slice(0, 10);
-      if (fromD && d < fromD) return false;
-      if (toD && d > toD) return false;
-      return o.status !== "Cancelled";
-    });
-    const totalAmt = filtered.reduce((s, o) => s + getOrderTotal(o), 0);
-    const totalStock = db.products.reduce((s, p) => s + (p.stock || 0), 0);
-
-    document.getElementById("srCount").innerText = filtered.length;
-    document.getElementById("srTotal").innerText = "৳" + totalAmt.toFixed(2);
-    document.getElementById("srStockTotal").innerText = totalStock + " Packs";
-
-    document.getElementById("sellReportTbody").innerHTML = filtered.map(o => `
-      <tr>
-        <td>${o.date}</td><td><strong>${o.id}</strong></td><td>${o.custName}</td>
-        <td>${(o.items || []).map(i => `${i.name} (${i.unit}×${i.qty})`).join(", ")}</td>
-        <td>${o.status}</td><td><strong>৳${getOrderTotal(o).toFixed(2)}</strong></td>
-      </tr>
-    `).join("");
-  };
-
-  window.addDirectCart = function () {
-    const p = db.products.find(x => x.id === document.getElementById("sellMedSel").value);
-    const unit = document.getElementById("sellUnitSel").value;
-    const qty = parseInt(document.getElementById("sellQtyInp").value) || 1;
-    directCart.push({ prodId: p.id, name: p.name, unit, qty, price: unit === "Pack" ? getPackPrice(p) : getStripPrice(p) });
-    document.getElementById("directCartBox").innerHTML = directCart.map(i => `• ${i.name} [${i.unit}×${i.qty}] = ৳${(i.qty*i.price).toFixed(2)}`).join("<br>");
-  };
-  window.submitDirectCartOrder = function () {
-    if (!directCart.length) return alert("আইটেম যোগ করুন");
-    const c = db.customers.find(x => x.id === document.getElementById("sellCustSel").value);
-    db.orders.unshift({
+  window.placeOrder = async function () {
+    if (!cart.length) return alert("Cart খালি আছে, আগে ওষুধ যোগ করুন।");
+    const newOrder = {
       id: "MDH-" + Math.floor(10000000 + Math.random() * 90000000),
       date: new Date().toISOString().slice(0, 16).replace("T", " "),
-      custId: c.id, custName: c.name, phone: c.phone,
-      items: [...directCart], status: "Confirmed", riderId: "", remark: "", settled: false
-    });
-    directCart = []; document.getElementById("directCartBox").innerHTML = "";
-    saveDb(); showPanel("orders");
+      customer: "Customer",
+      riderId: "DM-01",
+      status: "Delivering",
+      items: [...cart]
+    };
+    orders.unshift(newOrder);
+    cart = [];
+    saveOrdersCache();
+    renderCart();
+    renderOrdersAndRider();
+    try {
+      await setDoc(doc(fsDb, "orders", newOrder.id), newOrder);
+    } catch (_) {}
+    alert(`অর্ডার (${newOrder.id}) প্লেস হয়েছে!`);
   };
 
-  window.savePurchase = function () {
-    const p = db.products.find(x => x.id === document.getElementById("purMedSel").value);
-    const qty = parseInt(document.getElementById("purQtyInp").value) || 1;
-    const cost = parseFloat(document.getElementById("purCostInp").value) || 0;
-    p.stock = (p.stock || 0) + qty;
-    db.purchases.unshift({ id: "PUR-" + Math.floor(100 + Math.random()*900), date: new Date().toISOString().slice(0,10), med: p.name, qty, cost });
-    saveDb(); renderAll(); alert("স্টক আপডেট ও Purchase সেভ হয়েছে!");
-  };
-  window.addReturnEntry = function () {
-    const orderId = prompt("Order ID:"); if (!orderId) return;
-    const detail = prompt("Return Medicine & Qty:");
-    const amt = parseFloat(prompt("Return Amount (৳):")) || 0;
-    const r = db.riders[0] || { id: "DM-01", name: "Ariful Islam" };
-    db.returns.unshift({
-      id: "RET-" + Math.floor(100 + Math.random()*900), date: new Date().toISOString().slice(0,10),
-      orderId, cust: "Customer", riderId: r.id, riderName: r.name, detail: detail || "", amt, settled: false
-    });
-    saveDb(); renderAll();
+  window.markDelivered = async function (orderId) {
+    const o = orders.find(x => x.id === orderId);
+    if (!o) return;
+    o.status = "Delivered";
+    saveOrdersCache();
+    renderOrdersAndRider();
+    try {
+      await setDoc(doc(fsDb, "orders", orderId), o, { merge: true });
+    } catch (_) {}
   };
 
-  window.addNewRider = function () {
-    const name = prompt("Delivery Man Name:"); if (!name) return;
-    const phone = prompt("Phone:");
-    db.riders.push({ id: "DM-0" + (db.riders.length + 1), name, phone: phone || "" });
-    saveDb(); renderAll();
-  };
-  function renderRiders() {
-    document.getElementById("riderTbody").innerHTML = db.riders.map(r => {
-      const active = db.orders.filter(o => o.riderId === r.id && ["Ready to Deliver","Delivering"].includes(o.status)).length;
-      const due = db.orders.filter(o => o.riderId === r.id && o.status === "Delivered" && !o.settled).reduce((s,o)=>s+getOrderTotal(o),0);
-      return `
-        <tr>
-          <td><a href="javascript:void(0)" onclick="openRiderAccount('${r.id}')" style="color:var(--blue-main); font-weight:700;">${r.id}</a></td>
-          <td><a href="javascript:void(0)" onclick="openRiderAccount('${r.id}')" style="color:var(--blue-main); font-weight:700;">${r.name}</a></td>
-          <td>${r.phone}</td><td>${active} Orders</td><td><strong>৳${due.toFixed(2)}</strong></td>
-          <td><button class="btn btn-sm btn-blue" onclick="openRiderAccount('${r.id}')">Open Account</button></td>
-        </tr>`;
+  function renderOrdersAndRider() {
+    const activeOrd = orders.find(o => o.id === "MDH-36375281") || orders[0];
+    if (activeOrd) document.getElementById("activeOrderStatus").textContent = activeOrd.status;
+
+    document.getElementById("recentOrdersBox").innerHTML = orders.slice(0, 8).map(o => {
+      const sum = (o.items || []).reduce((s, i) => s + i.qty * i.price, 0);
+      return `<div class="order-box">
+        <strong>${o.id}</strong> • ${o.date} • Status: <strong>${o.status}</strong><br>
+        Items: ${(o.items || []).map(i => `${i.name} [${i.unit} × ${i.qty}]`).join(", ")} — <strong>${formatMoney(sum)}</strong>
+      </div>`;
     }).join("");
-  }
-  window.openRiderAccount = function (rId) {
-    activeRiderId = rId;
-    const r = db.riders.find(x => x.id === rId);
-    document.getElementById("riderProfileCard").style.display = "block";
-    document.getElementById("rpHeader").innerText = `🚚 ${r.id} — ${r.name} (${r.phone})`;
-    const rOrds = db.orders.filter(o => o.riderId === rId);
-    const retAmt = db.returns.filter(x => x.riderId === rId && !x.settled).reduce((s,x)=>s+x.amt,0);
-    const delivCash = rOrds.filter(o => o.status === "Delivered" && !o.settled).reduce((s,o)=>s+getOrderTotal(o),0);
 
-    document.getElementById("rpPending").innerText = rOrds.filter(o => o.status === "Ready to Deliver").length;
-    document.getElementById("rpDelivering").innerText = rOrds.filter(o => o.status === "Delivering").length;
-    document.getElementById("rpReturn").innerText = "৳" + retAmt.toFixed(2);
-    document.getElementById("rpNetCash").innerText = "৳" + Math.max(0, delivCash - retAmt).toFixed(2);
-
-    document.getElementById("rpOrdersTbody").innerHTML = rOrds.map(o => `
-      <tr>
-        <td>${o.id}</td><td>${o.custName}</td><td>৳${getOrderTotal(o).toFixed(2)}</td>
-        <td>${o.status} ${o.settled ? "(Cleared)" : ""}</td>
-        <td>${o.status !== "Delivered" ? `<button class="btn btn-sm btn-success" onclick="markOrderDelivered('${o.id}')">Mark Delivered</button>` : "✅"}</td>
-      </tr>
-    `).join("");
-  };
-  window.markOrderDelivered = function (id) {
-    db.orders.find(x => x.id === id).status = "Delivered";
-    saveDb(); if (activeRiderId) openRiderAccount(activeRiderId); renderAll();
-  };
-  window.receiveAndClearRider = function () {
-    if (!activeRiderId) return;
-    const r = db.riders.find(x => x.id === activeRiderId);
-    const delivOrds = db.orders.filter(o => o.riderId === activeRiderId && o.status === "Delivered" && !o.settled);
-    const rets = db.returns.filter(x => x.riderId === activeRiderId && !x.settled);
-    const net = Math.max(0, delivOrds.reduce((s,o)=>s+getOrderTotal(o),0) - rets.reduce((s,x)=>s+x.amt,0));
-    if (net <= 0 && !delivOrds.length) return alert("এই ডেলিভারি ম্যানের কোনো বকেয়া ক্যাশ নেই");
-
-    delivOrds.forEach(o => o.settled = true);
-    rets.forEach(x => x.settled = true);
-    const cid = "COL-" + Math.floor(100 + Math.random()*900);
-    db.collections.unshift({
-      id: cid, dateTime: new Date().toISOString().slice(0,16).replace("T"," "),
-      riderId: r.id, riderName: r.name, collectedBy: ADMIN_NAME, amt: net
-    });
-    saveDb(); openRiderAccount(activeRiderId); renderAll();
-    alert(`৳${net.toFixed(2)} রিসিভ হয়েছে (Collect ID: ${cid}) ও অ্যাকাউন্ট ক্লিয়ার হয়েছে!`);
-  };
-
-  function renderCustomerView() {
-    document.getElementById("custStoreGrid").innerHTML = db.products.map(p => {
-      const dim = p.status !== "Active";
-      return `
-        <div class="med-card ${dim ? 'dimmed' : ''}">
-          <span class="badge ${dim ? 'b-inactive' : 'b-active'}">${dim ? 'Inactive' : 'Active'}</span>
-          <h4 style="margin:6px 0;">${p.name}</h4>
-          <div style="font-size:12.5px;">Pack: <strong>৳${getPackPrice(p)}</strong> | Strip: <strong>৳${getStripPrice(p)}</strong></div>
-          <div style="display:flex; gap:6px; margin-top:10px;">
-            <button class="btn btn-sm btn-blue" ${dim?'disabled':''} onclick="addToCustCart('${p.id}','Pack')">+ Pack</button>
-            <button class="btn btn-sm btn-accent" ${dim?'disabled':''} onclick="addToCustCart('${p.id}','Strip')">+ Strip</button>
-          </div>
-        </div>`;
-    }).join("");
-  }
-  window.addToCustCart = function (pid, unit) {
-    const p = db.products.find(x => x.id === pid);
-    customerCart.push({ prodId: p.id, name: p.name, unit, qty: 1, price: unit === "Pack" ? getPackPrice(p) : getStripPrice(p) });
-    document.getElementById("custCartBox").innerHTML = customerCart.map(i => `• ${i.name} [${i.unit}×${i.qty}] — ৳${i.price}`).join("<br>");
-  };
-  window.placeCustomerOrder = function () {
-    if (!customerCart.length) return alert("Cart খালি");
-    db.orders.unshift({
-      id: "MDH-" + Math.floor(10000000 + Math.random()*90000000),
-      date: new Date().toISOString().slice(0,16).replace("T"," "),
-      custId: "GUEST", custName: "SHAMIM MEDICINE", phone: "01718764102",
-      items: [...customerCart], status: "Pending", riderId: "", remark: "", settled: false
-    });
-    customerCart = []; document.getElementById("custCartBox").innerHTML = "Empty";
-    saveDb(); alert("অর্ডার প্লেস হয়েছে!");
-  };
-  window.renderRiderApp = function () {
-    const sel = document.getElementById("riderAppDropdown");
-    if (!sel.value) sel.innerHTML = db.riders.map(r => `<option value="${r.id}">${r.id} - ${r.name}</option>`).join("");
-    const rId = sel.value;
-    const mine = db.orders.filter(o => o.riderId === rId);
-    document.getElementById("riderAssignedList").innerHTML = mine.filter(o => o.status !== "Delivered")
-      .map(o => `<div style="border:1px solid #bfdbfe; padding:10px; border-radius:8px; margin-bottom:8px;">
-        <strong>${o.id}</strong> — ${o.custName} (${o.phone}) — <strong>৳${getOrderTotal(o).toFixed(2)}</strong><br>
-        <button class="btn btn-sm btn-success" style="margin-top:6px;" onclick="markOrderDelivered('${o.id}')">Mark Delivered</button>
-      </div>`).join("") || "No active assigned orders";
-    document.getElementById("riderDeliveredList").innerHTML = mine.filter(o => o.status === "Delivered")
-      .map(o => `<li>${o.id} — ${o.custName} — ৳${getOrderTotal(o).toFixed(2)}</li>`).join("");
-  };
-
-  window.renderReceiveLedger = function () {
-    const df = document.getElementById("recDateFilter")?.value || "";
-    document.getElementById("recTbody").innerHTML = db.collections
-      .filter(c => !df || (c.dateTime || "").startsWith(df))
-      .map(c => `<tr><td><strong>${c.id}</strong></td><td>${c.dateTime}</td><td>${c.riderName} (${c.riderId})</td><td>${c.collectedBy}</td><td><strong>৳${Number(c.amt).toFixed(2)}</strong></td><td><span class="badge b-active">${cloudReady ? 'Live' : 'Local'}</span></td></tr>`).join("");
-  };
-  window.renderCancelled = function () {
-    const q = (document.getElementById("canSearchInp")?.value || "").toLowerCase();
-    document.getElementById("canTbody").innerHTML = db.orders
-      .filter(o => o.status === "Cancelled" && (o.id.toLowerCase().includes(q) || o.custName.toLowerCase().includes(q)))
-      .map(o => `<tr><td><strong>${o.id}</strong></td><td>${o.custName}</td><td>৳${getOrderTotal(o).toFixed(2)}</td><td style="color:var(--danger); font-weight:600;">${o.remark || "-"}</td><td>${o.date}</td></tr>`).join("");
-  };
-
-  function renderAll() {
-    renderProducts(); renderOrders(); renderCustomers(); renderSellReport();
-    renderRiders(); renderReceiveLedger(); renderCancelled(); renderCustomerView(); renderRiderApp();
-
-    document.getElementById("purTbody").innerHTML = db.purchases.map(p => `<tr><td>${p.id}</td><td>${p.date}</td><td>${p.med}</td><td>${p.qty}</td><td>৳${p.cost}</td></tr>`).join("");
-    document.getElementById("retTbody").innerHTML = db.returns.map(r => `<tr><td><strong>${r.id}</strong></td><td>${r.date}</td><td>${r.orderId}</td><td>${r.cust}</td><td>${r.riderName}</td><td>${r.detail}</td><td>৳${Number(r.amt).toFixed(2)}</td></tr>`).join("");
-
-    document.getElementById("dTotalProd").innerText = db.products.length;
-    document.getElementById("dActInact").innerText = `${db.products.filter(p=>p.status==='Active').length} / ${db.products.filter(p=>p.status==='Inactive').length}`;
-    const decSales = db.orders.filter(o => (o.date || "").startsWith("2026-12") && o.status === "Delivered").reduce((s,o)=>s+getOrderTotal(o),0);
-    document.getElementById("dDecSales").innerText = "৳" + decSales.toFixed(2);
-    document.getElementById("dRecCash").innerText = "৳" + db.collections.reduce((s,c)=>s+Number(c.amt || 0),0).toFixed(2);
+    const sel = document.getElementById("riderSelect");
+    if (!sel.options.length) {
+      sel.innerHTML = riders.map(r => `<option value="${r.id}">${r.name} (${r.phone})</option>`).join("");
+    }
+    renderRiderView();
   }
 
-  checkLoginState();
-  renderAll();
+  window.renderRiderView = function () {
+    const rId = document.getElementById("riderSelect").value || "DM-01";
+    const mine = orders.filter(o => o.riderId === rId);
+    const assigned = mine.filter(o => o.status !== "Delivered");
+    const delivered = mine.filter(o => o.status === "Delivered");
+
+    document.getElementById("riderAssignedBox").innerHTML = assigned.map(o => {
+      const sum = (o.items || []).reduce((s, i) => s + i.qty * i.price, 0);
+      return `<div class="order-box">
+        <strong>${o.id}</strong> — <strong>${formatMoney(sum)}</strong> (${o.status})<br>
+        <small>${(o.items || []).map(i => `${i.name} [${i.unit} × ${i.qty}]`).join(", ")}</small><br>
+        <button class="btn btn-sm btn-success" style="margin-top:8px;" onclick="markDelivered('${o.id}')">Mark Delivered</button>
+      </div>`;
+    }).join("") || `<p style="font-size:13px; color:var(--muted);">No active assigned orders</p>`;
+
+    document.getElementById("riderDeliveredBox").innerHTML = delivered.map(o => {
+      const sum = (o.items || []).reduce((s, i) => s + i.qty * i.price, 0);
+      return `<li>${o.id} — ${formatMoney(sum)} (${o.date})</li>`;
+    }).join("") || `<li>No delivered orders yet</li>`;
+  };
+
+  window.switchView = function (name, btn) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + name).classList.add("active");
+    if (name === "rider") renderRiderView();
+    if (btn) btn.blur();
+  };
+
+  window.forceRefreshProducts = async function () {
+    document.getElementById("syncBadge").textContent = "Syncing...";
+    try {
+      const snap = await getDocs(productsColRef);
+      if (!snap.empty) {
+        products = snap.docs.map(normalizeProduct);
+        saveProductsCache();
+        renderStore();
+        document.getElementById("syncBadge").textContent = `Live (${products.length}) ●`;
+      } else {
+        document.getElementById("syncBadge").textContent = `Cache (${products.length})`;
+      }
+    } catch (_) {
+      document.getElementById("syncBadge").textContent = `Cache (${products.length})`;
+    }
+  };
+
+  onSnapshot(productsColRef, (snap) => {
+    if (!snap.empty) {
+      products = snap.docs.map(normalizeProduct);
+      saveProductsCache();
+      renderStore();
+      document.getElementById("syncBadge").textContent = `Live (${products.length}) ●`;
+    } else {
+      document.getElementById("syncBadge").textContent = `Cache (${products.length})`;
+    }
+  }, () => {
+    document.getElementById("syncBadge").textContent = `Cache (${products.length})`;
+  });
+
+  saveProductsCache();
+  renderStore();
+  renderCart();
+  renderOrdersAndRider();
 </script>
 </body>
 </html>
