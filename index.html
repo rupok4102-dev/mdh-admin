@@ -1,675 +1,352 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071b34">
-<title>Meghna Drug House — Admin</title>
-<style>
-:root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#2563eb;--border:#294767;--ink:#172033;--muted:#b8c8dc;--green:#059669;--red:#dc2626;--blue:#2563eb;--paper:#fff;--line:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;background:#eef3f9;color:var(--ink);font-family:system-ui,'Noto Sans Bengali',sans-serif}.hide{display:none!important}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:290px;background:linear-gradient(180deg,var(--navy),#0b2440);color:#fff;padding:16px 13px;overflow:auto;z-index:30;box-shadow:-5px 0 24px #071b3420;transform:translateX(-102%);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.brand{display:flex;gap:11px;align-items:center;padding:8px 8px 18px;border-bottom:1px solid #ffffff20;margin-bottom:14px}.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#60a5fa,#1d4ed8);display:grid;place-items:center;font-size:25px;box-shadow:0 7px 18px #2563eb44}.brand h1{font-size:1rem;line-height:1.25;margin:0}.drawer-close{margin-left:auto;border:0;border-radius:8px;background:#ffffff18;color:#fff;padding:7px 10px;font-weight:800}.brand small{color:#bfd0e2}.nav-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.4px;color:#8ea7c3;padding:13px 10px 6px}.nav-btn{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#dce8f5;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-weight:600}.nav-btn:hover,.nav-btn.active{background:#1d4168;color:#fff}.nav-btn.active{box-shadow:inset 3px 0 #60a5fa}.nav-btn .ico{width:23px;text-align:center;font-size:1.05rem}.nav-btn.add-nav{background:#2563eb;color:#fff;margin:8px 0 10px;box-shadow:0 7px 18px #2563eb33}.nav-btn.add-nav:hover{background:#1d4ed8}.side-footer{border-top:1px solid #ffffff20;margin-top:18px;padding:14px 8px;color:#a9bfd5;font-size:.78rem}.main{margin-left:0;min-height:100vh;padding-bottom:72px}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:20}.top-title{font-weight:800;font-size:1.08rem}.top-right{display:flex;align-items:center;gap:10px}.user-pill{background:#edf4fb;border-radius:20px;padding:8px 12px;font-size:.82rem;color:#244365}.content{padding:24px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.page-head h2{margin:0;font-size:1.35rem;color:#102b4b}.page-head p{margin:4px 0 0;color:#64748b;font-size:.88rem}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--orange);color:#fff;font-weight:750}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.alt{background:#e8eef5;color:#16324f}.btn.dark{background:var(--navy);color:#fff}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.sm{padding:6px 9px;font-size:.8rem}.btn.outline{background:#fff;color:#1e3a5f;border:1px solid #cbd5e1}.panel{background:#fff;border:1px solid #e1e8f0;border-radius:15px;padding:18px;box-shadow:0 5px 18px #102b4b08;margin-bottom:16px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}.field label{display:block;font-size:.82rem;font-weight:750;color:#334155;margin-bottom:6px}.field input,.field select,.field textarea,.toolbar input,.toolbar select,.table-input{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#172033;outline:none}.field input:focus,.field select:focus,.toolbar input:focus,.toolbar select:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb1c}.help{font-size:.75rem;color:#64748b;margin-top:4px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input{max-width:340px}.toolbar select{width:auto;min-width:130px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid #e1e8f0;border-radius:13px;padding:15px 17px}.stat span{display:block;color:#64748b;font-size:.82rem}.stat b{display:block;font-size:1.55rem;color:#123456;margin-top:3px}.stat.active b{color:var(--green)}.stat.inactive b{color:#94a3b8}.table-wrap{overflow:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e8edf3;font-size:.86rem;vertical-align:middle}th{background:#f4f7fb;color:#334155;font-size:.78rem;text-transform:uppercase;letter-spacing:.35px}tr:last-child td{border-bottom:0}.product-cell{display:flex;align-items:center;gap:10px;min-width:190px}.thumb{width:46px;height:46px;object-fit:contain;border:1px solid #e2e8f0;border-radius:9px;background:#fff}.status{display:inline-block;border-radius:30px;padding:4px 9px;font-size:.74rem;font-weight:800}.status.on{background:#dcfce7;color:#166534}.status.off{background:#e2e8f0;color:#64748b}.status.pending{background:#fef3c7;color:#92400e}.status.confirmed{background:#dbeafe;color:#1d4ed8}.status.delivered{background:#dcfce7;color:#166534}.status.cancelled{background:#fee2e2;color:#991b1b}.status.ready{background:#ffedd5;color:#9a3412}.status.partial{background:#fef3c7;color:#92400e}.empty{padding:28px;text-align:center;color:#64748b}.actions{display:flex;gap:6px;flex-wrap:wrap}.logo-stage{min-height:calc(100vh - 150px);display:grid;place-items:center}.hero-logo{text-align:center;padding:25px}.hero-logo .seal{width:118px;height:118px;border-radius:34px;margin:0 auto 20px;background:linear-gradient(145deg,#60a5fa,#1d4ed8);display:grid;place-items:center;color:white;font-size:58px;box-shadow:0 18px 35px #2563eb33;border:5px solid #fff;outline:1px solid #bfdbfe}.hero-logo h2{margin:0;color:#102b4b;font-size:1.9rem;letter-spacing:.2px}.hero-logo p{color:#64748b;margin:8px 0 0}.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#214b76 0,transparent 35%),var(--navy)}.login-card{width:min(430px,100%);background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 60px #0003}.login-card .brand-mark{margin:0 auto 13px}.login-card h1{text-align:center;margin:0 0 5px;color:#102b4b}.login-card p{text-align:center;color:#64748b;font-size:.88rem;margin:0 0 18px}.login-card .field{margin-bottom:12px}.login-msg{color:#dc2626;font-size:.82rem;min-height:20px}.side-menu{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--navy);color:#fff;border-radius:9px;padding:9px 13px;font-size:1.05rem;font-weight:800}.dim{color:#64748b}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.order-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:10px}.order-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.order-items{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{padding:5px 8px;background:#edf3f9;border-radius:7px;font-size:.78rem}.notice{padding:11px 13px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.85rem}.logo-small{font-weight:800;color:#2563eb}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.table-note{font-size:.78rem;color:#64748b;margin-top:8px}.cash-summary{display:flex;gap:12px;flex-wrap:wrap}.cash-summary .stat{flex:1;min-width:170px}.drawer-backdrop{display:none}.drawer-backdrop.show{display:block;position:fixed;inset:0;background:#0008;z-index:25}.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:18;background:#fff;border-top:1px solid #dce5ef;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #102b4b10}.bottom-nav button{border:0;background:transparent;color:#17395f;font-weight:750;padding:7px 14px;border-radius:9px}.bottom-nav button:hover{background:#edf3f9}.bottom-nav .admin-nav{background:#102b4b;color:#fff}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:16px}
-.product-card{background:#fff;border:1px solid #dce6f2;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #102b4b08}
-.product-card.is-dim{opacity:.48;filter:grayscale(35%)}
-.product-photo{height:190px;background:#f8fbff;display:grid;place-items:center;padding:14px}
-.product-photo img{width:100%;height:100%;object-fit:contain}
-.product-info{padding:17px}.product-info h3{font-size:1.12rem;margin:0 0 7px;min-height:44px}.product-info .price-line{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}.category-heading{grid-column:1/-1;margin:14px 0 0;padding:12px 15px;border-left:5px solid #2563eb;background:#eff6ff;border-radius:8px;color:#123456;font-weight:850}
-.back-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5e1;background:#fff;color:#1e3a8a;border-radius:9px;padding:8px 12px;font-weight:750}
-.filter-dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filter-dates label{display:flex;align-items:center;gap:5px;font-size:.78rem;color:#475569}.filter-dates input{width:auto;min-width:145px;padding:8px;border:1px solid #cbd5e1;border-radius:8px}
-.invoice-table{width:100%;min-width:720px;border-collapse:collapse}.invoice-table th,.invoice-table td{border:1px solid #cbd5e1;padding:8px;text-align:left}.invoice-total{max-width:420px;margin:12px 0 0 auto;padding:12px;background:#eff6ff;border-radius:10px;line-height:1.8}.customer-card{border:1px solid #cfe0f5;background:#fff;border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #102b4b0c;font-size:1rem}.customer-card .meta{color:#64748b;font-size:.92rem;line-height:1.65}.customer-card .form-actions{margin-top:16px}.customer-card .form-actions .btn{padding:10px 14px;font-size:.88rem}
-.staff-card{border:1px solid #dce6f2;background:#fff;border-radius:12px;padding:14px;margin:10px 0}.staff-balance{background:#eff6ff;padding:10px;border-radius:9px;margin-top:8px}
-@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:135px}.product-info{padding:11px}.product-info h3{font-size:.88rem;min-height:36px}.filter-dates input{min-width:120px}}
-@media(max-width:900px){.content{padding:17px}.topbar{padding:0 16px}.split{grid-template-columns:1fr}}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.top-title{font-size:.95rem}.user-pill{display:none}.content{padding:12px}.page-head h2{font-size:1.15rem}.hero-logo h2{font-size:1.5rem}.hero-logo .seal{width:96px;height:96px;font-size:47px}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghna Drug House | ফার্মেসি ও ওষুধের দোকান</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
 
-/* Unified Meghna Drug House blue theme */
-.btn,.btn.green,.btn.red,.btn.dark,.btn.alt{background:#2563eb;color:#fff}
-.btn:hover,.btn.green:hover,.btn.red:hover,.btn.dark:hover,.btn.alt:hover{background:#1d4ed8;color:#fff}
-.btn.outline{background:#fff;color:#1d4ed8;border-color:#93c5fd}
-.side-menu{background:#1d4ed8}
-.side-menu:hover{background:#1e40af}
-.brand-mark,.hero-logo .seal{background:linear-gradient(145deg,#60a5fa,#1d4ed8)}
-.category-heading{background:#eff6ff;border-left-color:#2563eb;color:#123b70}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .status-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: #dcfce7;
+      color: #166534;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    .medicine-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .medicine-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+    }
+
+    .medicine-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .medicine-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
-<div id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="brand-mark"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Medicine logo"><rect x="8" y="20" width="38" height="22" rx="11" transform="rotate(-35 27 31)" fill="#fff"/><path d="M25 18l13 19" stroke="#1d4ed8" stroke-width="3"/><circle cx="47" cy="17" r="12" fill="#fff"/><path d="M47 10v14M40 17h14" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+
+  <header>
     <h1>Meghna Drug House</h1>
-    <p>Admin Dashboard Login</p>
-    <div class="field"><label for="loginEmail">Admin Email</label><input id="loginEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" placeholder="admin@example.com"></div>
-    <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-    <button id="loginBtn" class="btn" style="width:100%" type="button" onclick="loginAdmin()">Login</button>
-    <div id="loginMsg" class="login-msg"></div>
-  </div>
-</div>
-<div id="app" class="app hide">
-  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleSidebar(false)"></div>
-  <aside id="sidebar" class="sidebar">
-    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Medicine logo"><rect x="8" y="20" width="38" height="22" rx="11" transform="rotate(-35 27 31)" fill="#fff"/><path d="M25 18l13 19" stroke="#1d4ed8" stroke-width="3"/><circle cx="47" cy="17" r="12" fill="#fff"/><path d="M47 10v14M40 17h14" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/></svg></div><div><h1>Meghna Drug House</h1><small>Admin & Operations</small></div><button class="drawer-close" type="button" aria-label="Close menu" onclick="toggleSidebar(false)">✕</button></div>
-    <div class="nav-label">Main</div>
-    <button class="nav-btn active" data-page="dashboardPage" onclick="showPage('dashboardPage',this)"><span class="ico">⌂</span>Dashboard</button>
-    <button class="nav-btn add-nav" data-page="productFormPage" onclick="newProduct();showPage('productFormPage',this)"><span class="ico">＋</span>Add Product</button>
-    <button class="nav-btn" data-page="productsPage" onclick="showPage('productsPage',this)"><span class="ico">▦</span>Product List</button>
-    <div class="nav-label">Orders & Delivery</div>
-    <button class="nav-btn" data-page="customersPage" onclick="showPage('customersPage',this)"><span class="ico">♙</span>Customer List</button>
-    <button class="nav-btn" data-page="ordersPage" onclick="showPage('ordersPage',this)"><span class="ico">▤</span>Order List</button>
-    <button class="nav-btn" data-page="readyPage" onclick="showPage('readyPage',this)"><span class="ico">📦</span>Ready for Delivery</button>
-    <button class="nav-btn" data-page="deliveryPage" onclick="showPage('deliveryPage',this)"><span class="ico">🚚</span>Delivery Management</button>
-    <button class="nav-btn" data-page="deliveryHistoryPage" onclick="showPage('deliveryHistoryPage',this)"><span class="ico">🗂</span>Delivered History</button>
-    <button class="nav-btn" data-page="staffPage" onclick="showPage('staffPage',this)"><span class="ico">♙</span>Delivery Men</button>
-    <button class="nav-btn" data-page="cashPage" onclick="showPage('cashPage',this)"><span class="ico">৳</span>Cash Collection</button>
-    <div class="nav-label">Store Management</div>
-    <button class="nav-btn" data-page="sellPage" onclick="showPage('sellPage',this)"><span class="ico">৳</span>Sell</button>
-    <button class="nav-btn" data-page="stockPage" onclick="showPage('stockPage',this)"><span class="ico">▣</span>Stock & Inventory</button>
-    <button class="nav-btn" data-page="purchasesPage" onclick="showPage('purchasesPage',this)"><span class="ico">＋</span>Product Purchases</button>
-    <button class="nav-btn" data-page="returnsPage" onclick="showPage('returnsPage',this)"><span class="ico">↩</span>Return Medicine</button>
-    <div class="nav-label">Reports & Settings</div>
-    <button class="nav-btn" data-page="reportsPage" onclick="showPage('reportsPage',this)"><span class="ico">▤</span>Reports / Export</button>
-    <button class="nav-btn" data-page="authorizePage" onclick="showPage('authorizePage',this)"><span class="ico">✎</span>Authorize Profile</button>
-    <div class="side-footer">Shared Firebase Database<br><span class="logo-small">MEGHNA DRUG HOUSE</span></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div class="top-right"><button class="side-menu" type="button" aria-label="Open admin menu" onclick="toggleSidebar()">☰</button><button id="globalBack" class="back-btn" type="button" onclick="backPage()" style="display:none">← Back</button><div id="topTitle" class="top-title">Dashboard</div></div><div class="top-right"><span id="adminBadge" class="user-pill">● Admin Signed In</span><button class="btn sm" type="button" onclick="logoutAdmin()">Logout</button></div></header>
-    <div class="content">
-      <section id="dashboardPage" class="page active">
-        <div class="logo-stage"><div class="hero-logo"><div class="seal"><svg viewBox="0 0 80 80" width="76" height="76" role="img" aria-label="Medicine and healthcare logo"><rect x="8" y="27" width="47" height="25" rx="12.5" transform="rotate(-35 31 39)" fill="#fff"/><path d="M30 24l18 25" stroke="#1d4ed8" stroke-width="4"/><circle cx="57" cy="20" r="15" fill="#fff"/><path d="M57 11v18M48 20h18" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/></svg></div><h2>MEGHNA DRUG HOUSE</h2><p>Admin Dashboard</p></div></div>
-      </section>
+    <p>নির্ভরযোগ্য ওষুধ ও স্বাস্থ্যসেবা ব্যবস্থাপনা পোর্টাল</p>
+  </header>
 
-      <section id="productFormPage" class="page">
-        <div class="page-head"><div><h2 id="productFormTitle">＋ Add Product</h2><p>Pack 100 এবং Strip Qty দিলে Strip MRP ও Discounted MRP অটো হিসাব হবে; Strip % কাস্টম দেওয়া যাবে।</p></div><button class="btn alt" onclick="showPage('productsPage')">Product List</button></div>
-        <form id="productForm" class="panel">
-          <input id="productId" type="hidden">
-          <div class="form-grid">
-            <div class="field"><label>Product Name *</label><input id="productName" required placeholder="পণ্যের নাম"></div>
-            <div class="field"><label>Category *</label><input id="productCategory" required placeholder="যেমন: Tablet / Syrup"></div>
-            <div class="field"><label>Pack / Box MRP (৳) *</label><input id="boxPrice" required type="number" min="0.01" step="0.01" placeholder="এক বক্সের দাম"></div>
-            <div class="field"><label>Pack Size (Default 100)</label><input id="stripsPerBox" required type="number" min="1" step="1" value="100" placeholder="100"></div>
-            <div class="field"><label>Strip Qty *</label><input id="stripQty" required type="number" min="1" step="1" value="10" placeholder="Strip সংখ্যা"></div>
-            <div class="field"><label>Auto MRP per Strip (৳)</label><input id="stripPrice" readonly placeholder="অটো হিসাব হবে"><div class="help">Box MRP ÷ Strip Qty</div></div>
-            <div class="field"><label>Strip Discount (%) [Custom]</label><input id="productDiscount" type="number" min="0" max="100" step="0.01" value="12"></div>
-            <div class="field"><label>Box Discount (%)</label><input id="boxDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
-            <div class="field"><label>Discounted MRP / Strip (৳)</label><input id="sellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
-            <div class="field"><label>Selling Price per Box (৳)</label><input id="boxSellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
-            <div class="field"><label>Stock (Strip / Unit)</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
-            <div class="field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://..."></div>
-            <div class="field"><label>Product Status</label><select id="productStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-          </div>
-          <div id="productPriceHelp" class="notice" style="margin-top:14px">Customer App ও Admin উভয় জায়গায় Inactive পণ্য হালকা/Dim দেখাবে; Stock 0 হলে Stock Out ও % দেখাবে।</div>
-          <div class="form-actions"><button id="productSaveBtn" class="btn" type="submit">Save Product</button><button class="btn alt" type="button" onclick="resetProductForm()">Clear</button><button class="btn red" type="button" onclick="showPage('productsPage')">Cancel</button></div>
-          <div id="productFormMsg" class="table-note"></div>
-        </form>
-      </section>
-
-      <section id="productsPage" class="page">
-        <div class="page-head"><div><h2>Product List</h2><p>Product Edit, Delete এবং Active / Inactive এখান থেকে নিয়ন্ত্রণ করুন।</p></div><button class="btn" onclick="newProduct();showPage('productFormPage')">＋ Add Product</button></div>
-        <div class="stats"><div class="stat"><span>Total Products</span><b id="totalProducts">0</b></div><div class="stat active"><span>Active Products</span><b id="activeProducts">0</b></div><div class="stat inactive"><span>Inactive Products</span><b id="inactiveProducts">0</b></div></div>
-        <div class="toolbar"><input id="productSearch" placeholder="Search product / category..." oninput="renderProductsTable()"><select id="productStatusFilter" onchange="renderProductsTable()"><option value="All">All Status</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select><button class="btn alt sm" onclick="renderProductsTable()">Refresh</button></div>
-        <div id="productsGrid" class="product-grid"><div class="panel empty">পণ্য লোড হচ্ছে...</div></div>
-      </section>
-
-      <section id="customersPage" class="page">
-        <div class="page-head"><div><h2>Customer List & Requests</h2><p>Customer ID তৈরি করুন, Pending Request approve/reject করুন এবং Customer ID দিয়ে অর্ডার দিন।</p></div></div>
-        <div class="panel">
-          <h3 style="margin-top:0">Create Customer ID & Place Admin Order</h3>
-          <div class="form-grid">
-            <div class="field"><label>Customer ID (যেমন MDH-C-1001) *</label><input id="adminCustId" placeholder="MDH-C-1001"></div>
-            <div class="field"><label>Customer Name *</label><input id="adminCustName" placeholder="কাস্টমারের নাম"></div>
-            <div class="field"><label>Phone *</label><input id="adminCustPhone" placeholder="01XXXXXXXXX"></div>
-            <div class="field"><label>Address</label><input id="adminCustAddress" placeholder="ঠিকানা"></div>
-            <div class="field"><label>Product *</label><select id="adminOrderProduct"></select></div>
-            <div class="field"><label>Quantity *</label><input id="adminOrderQty" type="number" min="1" value="1"></div>
-          </div>
-          <div class="form-actions">
-            <button class="btn" type="button" onclick="createAdminCustomerId()">+ Create Customer ID</button>
-            <button class="btn green" type="button" onclick="placeAdminOrderByCustomerId()">Place Order by Customer ID</button>
-          </div>
-          <div id="adminCustomerOrderMsg" class="table-note"></div>
-        </div>
-        <div class="toolbar"><input id="customerSearch" placeholder="Name / Phone / Customer ID search" oninput="renderCustomers()"><select id="customerStatusFilter" onchange="renderCustomers()"><option value="All">All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select><div class="filter-dates"><label>From <input id="customerFrom" type="date" onchange="renderCustomers()"></label><label>To <input id="customerTo" type="date" onchange="renderCustomers()"></label></div></div>
-        <div id="customerList"></div>
-      </section>
-
-      <section id="ordersPage" class="page">
-        <div class="page-head"><div><h2>Order List</h2><p>Pending order confirm করলে Ready for Delivery তালিকায় চলে যাবে।</p></div></div>
-        <div class="toolbar"><input id="orderSearch" placeholder="Invoice / customer / phone খুঁজুন..." oninput="renderOrders()"><select id="orderStatusFilter" onchange="renderOrders()"><option value="All">All Orders</option><option>Pending</option><option>Confirmed</option><option>Ready for Delivery</option><option>Delivering</option><option>Delivered</option><option>Cancelled</option></select><div class="filter-dates"><label>From <input id="orderFrom" type="date" onchange="renderOrders()"></label><label>To <input id="orderTo" type="date" onchange="renderOrders()"></label></div></div>
-        <div id="ordersList"></div>
-      </section>
-
-      <section id="readyPage" class="page">
-        <div class="page-head"><div><h2>Ready for Delivery</h2><p>Order Confirm হওয়ার পর এখানে আসবে। এক বা একাধিক Order mark করে Delivery Man assign করতে পারবেন।</p></div></div>
-        <div class="panel"><div class="row"><div class="field" style="flex:1;min-width:220px"><label>Marked Orders-এ Delivery Man Assign</label><select id="bulkDeliveryStaff"><option value="">Delivery Man নির্বাচন করুন</option></select></div><button class="btn green" type="button" onclick="bulkAssignReadyOrders()">Assign Marked Orders</button></div><div class="help">নিচে Order-এর checkbox mark করে Assign Marked Orders চাপুন।</div></div>
-        <div class="toolbar"><input id="readySearch" placeholder="Invoice / Customer / Phone search" oninput="renderReadyOrders()"><div class="filter-dates"><label>From <input id="readyFrom" type="date" onchange="renderReadyOrders()"></label><label>To <input id="readyTo" type="date" onchange="renderReadyOrders()"></label></div></div><div id="readyOrders"></div>
-      </section>
-
-      <section id="deliveryPage" class="page">
-        <div class="page-head"><div><h2>Delivery Management</h2><p>Assigned order pickup এবং delivery complete করুন।</p></div></div>
-        <div class="toolbar"><input id="deliverySearch" placeholder="Delivery / Customer / Invoice search" oninput="renderDeliveryOrders()"><div class="filter-dates"><label>From <input id="deliveryFrom" type="date" onchange="renderDeliveryOrders()"></label><label>To <input id="deliveryTo" type="date" onchange="renderDeliveryOrders()"></label></div></div><div id="deliveryOrders"></div>
-      </section>
-
-      <section id="deliveryHistoryPage" class="page"><div class="page-head"><div><h2>Delivered History</h2><p>সব Delivered Order, তারিখ, Delivery Man ও Invoice History.</p></div></div><div class="toolbar"><input id="historySearch" placeholder="Invoice / customer / phone / delivery man search" oninput="renderDeliveredHistory()"><div class="filter-dates"><label>From <input id="historyFrom" type="date" onchange="renderDeliveredHistory()"></label><label>To <input id="historyTo" type="date" onchange="renderDeliveredHistory()"></label></div></div><div id="deliveredHistoryList"></div></section>
-
-      <section id="staffPage" class="page">
-        <div class="page-head"><div><h2>Delivery Men</h2><p>ডেলিভারি কর্মীর নাম ও ফোন সংরক্ষণ করুন।</p></div></div>
-        <form id="staffForm" class="panel"><div class="form-grid"><div class="field"><label>Delivery Man Name *</label><input id="staffName" required placeholder="নাম"></div><div class="field"><label>Phone *</label><input id="staffPhone" required placeholder="ফোন নম্বর"></div><div class="field"><label>Login Password *</label><input id="staffPassword" type="password" minlength="6" required placeholder="কমপক্ষে ৬ অক্ষর"></div><div class="field"><label>Status</label><select id="staffStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div></div><div class="form-actions"><button class="btn green" type="submit">＋ Create Delivery Account</button></div><div class="help">Save করলে Delivery ID তৈরি হবে। Delivery App-এ ID + Password দিয়ে login করবে।</div></form>
-        <div class="table-wrap"><table><thead><tr><th>Delivery ID</th><th>Name</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffTable"></tbody></table></div>
-      </section>
-
-      <section id="cashPage" class="page">
-        <div class="page-head"><div><h2>Cash Collection</h2><p>Delivered order-এর Cash Due / Partial / Paid হিসাব রাখুন।</p></div></div>
-        <div class="cash-summary"><div class="stat"><span>Total Delivered Amount</span><b id="cashTotal">৳0.00</b></div><div class="stat active"><span>Collected</span><b id="cashCollected">৳0.00</b></div><div class="stat inactive"><span>Due</span><b id="cashDue">৳0.00</b></div></div>
-        <h3>Delivery Man Cash Account</h3><div id="staffCashOverview"></div><h3>Order-wise Cash Records</h3><div class="row"><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div><div class="toolbar"><input id="cashSearch" placeholder="Invoice / customer / delivery man খুঁজুন..." oninput="renderCashCollections()"><select id="cashFilter" onchange="renderCashCollections()"><option value="All">All</option><option value="Due">Due</option><option value="Partial">Partial</option><option value="Paid">Paid</option></select><div class="filter-dates"><label>From <input id="cashFrom" type="date" onchange="renderCashCollections()"></label><label>To <input id="cashTo" type="date" onchange="renderCashCollections()"></label></div></div>
-        <div class="table-wrap"><table><thead><tr><th>Invoice / Customer / Delivery Man</th><th>Total</th><th>Collected</th><th>Due</th><th>Collector</th><th>Cash Collection</th></tr></thead><tbody id="cashTable"></tbody></table></div><h3>Cash Received by Admin History</h3><div id="cashReceiptsHistory"></div>
-      </section>
-
-      <section id="sellPage" class="page"><div class="page-head"><div><h2>Sell Report</h2><p>Delivered orders থেকে date-wise sales হিসাব।</p></div><button class="btn green" onclick="exportLedger()">Export CSV</button></div><div class="toolbar"><input id="sellSearch" placeholder="Invoice / customer / phone search" oninput="renderSell()"><div class="filter-dates"><label>From <input id="sellFrom" type="date" onchange="renderSell()"></label><label>To <input id="sellTo" type="date" onchange="renderSell()"></label></div></div><div class="stats"><div class="stat"><span>Delivered Orders</span><b id="sellCount">0</b></div><div class="stat active"><span>Total Sell Amount</span><b id="sellAmount">৳0.00</b></div><div class="stat"><span>Cash Collected</span><b id="sellCash">৳0.00</b></div></div><div id="sellList"></div></section>
-
-      <section id="stockPage" class="page">
-        <div class="page-head"><div><h2>Stock & Inventory</h2><p>কম স্টক এবং সব পণ্যের বর্তমান স্টক।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
-        <div class="panel"><h3 style="margin-top:0">Low Stock Alert (২ বা তার কম)</h3><div id="lowStockList"></div></div>
-        <div class="toolbar"><input id="stockSearch" placeholder="Product / transaction / invoice search" oninput="renderStock()"><div class="filter-dates"><label>From <input id="stockFrom" type="date" onchange="renderStock()"></label><label>To <input id="stockTo" type="date" onchange="renderStock()"></label></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Status</th><th>Quick Purchase</th></tr></thead><tbody id="stockTable"></tbody></table></div><h3>Stock Movement History</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Product</th><th>Reference</th><th>Qty In</th><th>Qty Out</th><th>Current Stock</th><th>Amount</th></tr></thead><tbody id="stockEventsTable"></tbody></table></div>
-      </section>
-
-      <section id="purchasesPage" class="page">
-        <div class="page-head"><div><h2>Product Purchases</h2><p>Purchase Save করলে একই Firebase products collection-এর stock বাড়বে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
-        <div class="panel"><div class="form-grid"><div class="field"><label>Product</label><select id="purchaseProduct"></select></div><div class="field"><label>Quantity (Strip / Unit)</label><input id="purchaseQty" type="number" min="1" value="1"></div><div class="field"><label>Company Name</label><input id="purchaseCompany" placeholder="Company Name"></div><div class="field"><label>Paid Amount (৳)</label><input id="purchasePaid" type="number" min="0.01" step="0.01" placeholder="কত টাকা দিয়েছেন"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div></div><div class="form-actions"><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button></div></div>
-        <h3>Purchase History</h3><div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Paid Amount</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
-      </section>
-
-      <section id="returnsPage" class="page">
-        <div class="page-head"><div><h2>Return Medicine</h2><p>Customer return approval-এর পরেই stock-এ যোগ হবে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
-        <div class="toolbar"><input id="returnSearch" placeholder="Return ID / Order / Medicine search" oninput="renderReturns()"><div class="filter-dates"><label>From <input id="returnFrom" type="date" onchange="renderReturns()"></label><label>To <input id="returnTo" type="date" onchange="renderReturns()"></label></div></div><div id="returnsList"></div>
-      </section>
-
-      <section id="reportsPage" class="page">
-        <div class="page-head"><div><h2>Reports / Export</h2><p>তারিখ ও search অনুযায়ী stock, sell, purchase ও collection report export করুন।</p></div><button class="btn green" onclick="exportLedger()">⬇ Export Excel / CSV</button></div><div class="toolbar"><input id="reportSearch" placeholder="Product / invoice / transaction search" oninput="renderReports()"><div class="filter-dates"><label>From <input id="reportFrom" type="date" onchange="renderReports()"></label><label>To <input id="reportTo" type="date" onchange="renderReports()"></label></div></div>
-        <div class="panel"><h3 style="margin-top:0">Google Sheets Auto Sync</h3><div class="row"><input id="sheetsUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px"><button class="btn blue" onclick="saveSheetsUrl()">Save URL</button><button class="btn alt" onclick="testSheetsUrl()">Test</button></div><div id="sheetsStatus" class="help">Apps Script Web App URL সেট করলে Purchase, Sell, Stock, Return ও Cash Collection event Google Sheets-এ পাঠানো হবে।</div></div><div class="stats"><div class="stat"><span>Total Stock Events</span><b id="reportEvents">0</b></div><div class="stat"><span>Delivered Orders</span><b id="reportDelivered">0</b></div><div class="stat"><span>Purchase Records</span><b id="reportPurchases">0</b></div></div>
-        <div class="panel"><h3 style="margin-top:0">Delivered Monthly Total</h3><div id="monthlyTotals"></div></div>
-      </section>
-
-      <section id="authorizePage" class="page">
-        <div class="page-head"><div><h2>Authorize Profile</h2><p>অনুমোদিত ব্যক্তি / স্বাক্ষর প্রোফাইল ও ছবি সেট করুন।</p></div></div>
-        <form id="authorizeForm" class="panel"><div class="form-grid"><div class="field"><label>Name</label><input id="authName" placeholder="নাম"></div><div class="field"><label>Post / Designation</label><input id="authPost" placeholder="পদবি"></div><div class="field"><label>Upload Picture</label><input id="authPhotoFile" type="file" accept="image/*"></div><div class="field"><label>Picture URL (Optional)</label><input id="authPic" type="url" placeholder="https://..."></div></div><div class="form-actions"><button class="btn green" type="submit">Save Authorize Profile</button></div></form><div id="authorizeList"></div>
-      </section>
+  <div class="container">
+    <div class="status-bar">
+      <span id="connection-status">Firebase সংযোগ যাচাই করা হচ্ছে...</span>
+      <span class="badge" id="project-badge">Project: meghna-drug-house</span>
     </div>
-  </main>
-  <dialog id="customerDialog" style="width:min(720px,96vw);max-height:90vh;border:0;border-radius:14px;padding:18px"><div id="customerDialogBody"></div><div class="form-actions"><button class="btn alt" type="button" onclick="document.getElementById('customerDialog').close()">Close</button></div></dialog>
-  <dialog id="staffCashDialog" style="width:min(950px,96vw);max-height:90vh;border:0;border-radius:14px;padding:18px"><div id="staffCashDialogBody"></div><div class="form-actions"><button class="btn alt" type="button" onclick="document.getElementById('staffCashDialog').close()">Close</button></div></dialog>
-  <dialog id="invoiceDialog" style="width:min(980px,96vw);max-height:90vh;border:0;border-radius:14px;padding:18px">
-    <div id="invoiceBody"></div>
-    <div class="form-actions"><button class="btn blue" type="button" onclick="printInvoice()">PDF / Print Invoice</button><button class="btn alt" type="button" onclick="document.getElementById('invoiceDialog').close()">Close</button></div>
-  </dialog>
-  <nav class="bottom-nav" aria-label="Quick navigation"><button type="button" onclick="showPage('dashboardPage')">⌂ Home</button><button type="button" onclick="showPage('productsPage')">▦ Product</button><button class="admin-nav" type="button" onclick="toggleSidebar()">☰ Admin</button></nav>
-</div>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, setDoc, increment, runTransaction, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, browserLocalPersistence, setPersistence, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
-const firebaseConfig = {
-  apiKey: "AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-nawM",
-  authDomain: "meghna-drug-house.firebaseapp.com",
-  projectId: "meghna-drug-house",
-  storageBucket: "meghna-drug-house.firebasestorage.app",
-  messagingSenderId: "148434652167",
-  appId: "1:148434652167:web:b279247c7aec5083a82ea2",
-  measurementId: "G-YCLWYENWVY"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const deliveryAuthApp = initializeApp(firebaseConfig, 'mdh-delivery-admin-auth');
-const deliveryAuth = getAuth(deliveryAuthApp);
-const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(e => console.warn('Persistence:', e));
-const $ = id => document.getElementById(id);
-const money = n => '৳' + Number(n || 0).toFixed(2);
-const today = () => new Date().toISOString().slice(0,10);
-const dateValue = v => { if(v?.toDate) return v.toDate().getTime(); if(typeof v?.seconds==='number') return v.seconds*1000; const t=Date.parse(v||''); return Number.isFinite(t)?t:0; };
-const newestFirst = (a,b) => dateValue(b.createdAt||b.deliveredAt||b.date) - dateValue(a.createdAt||a.deliveredAt||a.date);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isActive = p => { const status=String(p.status ?? '').trim().toLowerCase(); const active=p.active; const legacy=p.isActive; return status!=='inactive' && active!==false && String(active ?? '').toLowerCase()!=='false' && legacy!==false && String(legacy ?? '').toLowerCase()!=='false'; };
-let isAdmin = false;
-let products = [], orders = [], staff = [], customers = [], purchases = [], returnsData = [], cashData = [], cashReceipts = [], stockEvents = [], authorizeProfiles = [];
-let pageStack = [];
-let sheetsWebAppUrl = '';
-let editingAuthorizeIndex = -1;
-let uploadedAuthPhotoDataUrl = '';
-let unsubs = [];
+    <div class="grid">
+      <!-- নতুন ওষুধ যুক্ত করার ফর্ম -->
+      <div class="card">
+        <h2>নতুন ওষুধ যুক্ত করুন</h2>
+        <form id="medicine-form">
+          <div class="form-group">
+            <label for="med-name">ওষুধের নাম</label>
+            <input type="text" id="med-name" placeholder="যেমন: Napa 500mg" required />
+          </div>
 
-function toast(message){ alert(message); }
-function pageTitle(id){ const b=document.querySelector(`[data-page="${id}"]`); return b ? b.textContent.trim() : 'Dashboard'; }
-window.toggleSidebar = force => { if(!isAdmin)return; const side=$('sidebar'); const shouldOpen=typeof force==='boolean'?force:!side.classList.contains('open'); side.classList.toggle('open',shouldOpen); $('drawerBackdrop').classList.toggle('show',shouldOpen); };
-window.showPage = (id, button, remember=true) => {
-  if(!isAdmin)return;
-  const target=$(id); if(!target || !target.classList.contains('page'))return;
-  const current=document.querySelector('.page.active')?.id;
-  if(remember && current && current!==id){ pageStack.push(current); if(pageStack.length>50)pageStack.shift(); }
-  $('globalBack').style.display = id==='dashboardPage' ? 'none' : 'inline-flex';
-  $('globalBack').disabled = id==='dashboardPage';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-  $('topTitle').textContent = pageTitle(id);
-  if(id==='productsPage') renderProductsTable();
-  if(id==='customersPage') { populateAdminOrderProducts(); renderCustomers(); }
-  if(id==='ordersPage') renderOrders();
-  if(id==='readyPage') renderReadyOrders();
-  if(id==='deliveryPage') renderDeliveryOrders();
-  if(id==='deliveryHistoryPage') renderDeliveredHistory();
-  if(id==='staffPage') renderStaff();
-  if(id==='cashPage') renderCashCollections();
-  if(id==='stockPage') renderStock();
-  if(id==='sellPage') renderSell();
-  if(id==='purchasesPage') { populatePurchaseProducts(); renderPurchases(); }
-  if(id==='returnsPage') renderReturns();
-  if(id==='reportsPage') renderReports();
-  if(id==='authorizePage') renderAuthorize();
-  toggleSidebar(false);
-};
-window.backPage = () => { if(!isAdmin)return; let prev=pageStack.pop(); while(prev && (!$(prev) || !$(prev).classList.contains('page')))prev=pageStack.pop(); if(!prev)prev='dashboardPage'; showPage(prev,null,false); };
+          <div class="form-group">
+            <label for="med-company">কোম্পানি / জেনেরিক</label>
+            <input type="text" id="med-company" placeholder="যেমন: Beximco / Paracetamol" required />
+          </div>
 
-function formatAuthError(e){
-  const code = e?.code || '';
-  if(code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Admin Email অথবা Password সঠিক নয়।';
-  if(code === 'auth/invalid-email') return 'সঠিক Admin Email ঠিকানা লিখুন।';
-  if(code === 'auth/too-many-requests') return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
-  if(code === 'auth/network-request-failed') return 'ইন্টারনেট সংযোগ পরীক্ষা করুন।';
-  return e?.message || 'Login করা যায়নি।';
-}
+          <div class="form-group">
+            <label for="med-price">মূল্য (টাকা)</label>
+            <input type="number" id="med-price" step="0.01" min="0" placeholder="যেমন: 12.00" required />
+          </div>
 
-window.loginAdmin = async () => {
-  const email = ($('loginEmail').value || '').trim().toLowerCase();
-  const password = $('loginPassword').value || '';
-  $('loginMsg').textContent = '';
-  if(!email || !password){ $('loginMsg').textContent='Admin Email ও Password লিখুন।'; return; }
-  $('loginBtn').disabled = true;
-  try {
-    await persistenceReady;
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch(e){
-    $('loginMsg').textContent = formatAuthError(e);
-  } finally {
-    $('loginBtn').disabled = false;
-  }
-};
-window.logoutAdmin = async () => { await signOut(auth); };
+          <div class="form-group">
+            <label for="med-stock">স্টক অবস্থা</label>
+            <select id="med-stock">
+              <option value="In Stock">স্টকে আছে</option>
+              <option value="Low Stock">স্টক কম</option>
+              <option value="Out of Stock">স্টকে নেই</option>
+            </select>
+          </div>
 
-onAuthStateChanged(auth, user => {
-  isAdmin = !!user;
-  if($('adminBadge'))$('adminBadge').textContent = user?.email ? `● ${user.email}` : '● Admin Signed In';
-  $('loginScreen').classList.toggle('hide', isAdmin);
-  $('app').classList.toggle('hide', !isAdmin);
-  if(isAdmin){ startListeners(); showPage('dashboardPage'); }
-  else { stopListeners(); pageStack=[]; toggleSidebar(false); }
-});
+          <button type="submit">সেভ করুন</button>
+        </form>
+      </div>
 
-function stopListeners(){ unsubs.forEach(fn=>{try{fn()}catch(_){}}); unsubs=[]; }
-function startListeners(){
-  stopListeners();
-  unsubs.push(onSnapshot(collection(db,'products'),snap=>{ products=snap.docs.map(d=>({id:d.id,...d.data()})); renderProductsTable(); renderStock(); populatePurchaseProducts(); populateAdminOrderProducts(); renderOrders(); renderReadyOrders(); renderDeliveryOrders(); } ,e=>console.error('products',e)));
-  unsubs.push(onSnapshot(collection(db,'customers'),snap=>{customers=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCustomers();},e=>console.error('customers',e)));
-  unsubs.push(onSnapshot(collection(db,'orders'),snap=>{orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderOrders();renderReadyOrders();renderDeliveryOrders();renderDeliveredHistory();renderSell();renderCashCollections();renderReports();},e=>console.error('orders',e)));
-  unsubs.push(onSnapshot(collection(db,'deliveryStaff'),snap=>{staff=snap.docs.map(d=>({id:d.id,...d.data()}));renderStaff();renderReadyOrders();renderDeliveryOrders();},e=>console.error('deliveryStaff',e)));
-  unsubs.push(onSnapshot(collection(db,'purchases'),snap=>{purchases=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderPurchases();renderReports();},e=>console.error('purchases',e)));
-  unsubs.push(onSnapshot(collection(db,'returns'),snap=>{returnsData=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderReturns();},e=>console.error('returns',e)));
-  unsubs.push(onSnapshot(collection(db,'cashCollections'),snap=>{cashData=snap.docs.map(d=>({id:d.id,...d.data()}));renderCashCollections();},e=>console.error('cashCollections',e)));
-  unsubs.push(onSnapshot(collection(db,'cashReceipts'),snap=>{cashReceipts=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCashCollections();},e=>console.error('cashReceipts',e)));
-  getDoc(doc(db,'settings','integrations')).then(snap=>{sheetsWebAppUrl=snap.exists()?String(snap.data().sheetsWebAppUrl||''):'';if($('sheetsUrl'))$('sheetsUrl').value=sheetsWebAppUrl;}).catch(e=>console.warn('Sheets URL',e));
-  unsubs.push(onSnapshot(collection(db,'stockTransactions'),snap=>{stockEvents=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderStock();renderReports();},e=>console.error('stockTransactions',e)));
-  unsubs.push(onSnapshot(doc(db,'settings','authorize'),snap=>{if(snap.exists()){const x=snap.data();authorizeProfiles=Array.isArray(x.profiles)?x.profiles:(x.name?[{name:x.name,post:x.post,pic:x.pic}]:[]);}else authorizeProfiles=[];renderAuthorize();},()=>{}));
-}
+      <!-- ওষুধের তালিকা -->
+      <div class="card">
+        <h2>ওষুধের তালিকা</h2>
+        <ul id="medicine-list" class="medicine-list">
+          <li class="empty-msg">তালিকা লোড হচ্ছে...</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-function populateAdminOrderProducts(){
-  const sel=$('adminOrderProduct');
-  if(!sel)return;
-  const activeProds=products.filter(isActive);
-  sel.innerHTML='<option value="">Product নির্বাচন করুন</option>'+activeProds.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.price??p.mrp)} (Stock: ${Number(p.stock||0)})</option>`).join('');
-}
+  <footer>
+    &copy; <span id="year"></span> Meghna Drug House. সর্বস্বত্ব সংরক্ষিত।
+  </footer>
 
-window.createAdminCustomerId=async()=>{
-  const customerId=($('adminCustId')?.value||'').trim()||('MDH-C-'+String(Math.floor(100000+Math.random()*900000)));
-  const name=($('adminCustName')?.value||'').trim();
-  const phone=($('adminCustPhone')?.value||'').trim();
-  const address=($('adminCustAddress')?.value||'').trim();
-  if(!name||!phone)return toast('Customer Name ও Phone দিন।');
-  try{
-    await setDoc(doc(db,'customers',customerId),{customerId,name,phone,address,status:'Approved',createdAt:new Date().toISOString(),approvedAt:new Date().toISOString()},{merge:true});
-    $('adminCustId').value=customerId;
-    if($('adminCustomerOrderMsg'))$('adminCustomerOrderMsg').textContent=`Customer ID তৈরি হয়েছে: ${customerId}`;
-    toast('Customer ID তৈরি হয়েছে: '+customerId);
-  }catch(e){toast('Customer ID তৈরি হয়নি: '+e.message);}
-};
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-window.placeAdminOrderByCustomerId=async()=>{
-  const customerId=($('adminCustId')?.value||'').trim();
-  const name=($('adminCustName')?.value||'').trim();
-  const phone=($('adminCustPhone')?.value||'').trim();
-  const address=($('adminCustAddress')?.value||'').trim();
-  const prodId=$('adminOrderProduct')?.value||'';
-  const qty=Math.max(1,Number($('adminOrderQty')?.value||1));
-  const prod=products.find(p=>p.id===prodId);
-  if(!customerId)return toast('Customer ID দিন বা তৈরি করুন।');
-  if(!prod)return toast('Product নির্বাচন করুন।');
-  const existingCust=customers.find(c=>c.customerId===customerId||c.id===customerId);
-  const custName=name||existingCust?.name||'Customer';
-  const custPhone=phone||existingCust?.phone||'';
-  const custAddr=address||existingCust?.address||'';
-  const mrp=Number(prod.stripPrice??prod.mrp??prod.price??0);
-  const discount=Number(prod.stripDiscount??prod.discount??0);
-  const unitPrice=Number(prod.price??mrp*(1-discount/100));
-  const total=Number((unitPrice*qty).toFixed(2));
-  const invoiceNo='MDH-'+Date.now().toString().slice(-8);
-  try{
-    await setDoc(doc(db,'customers',customerId),{customerId,name:custName,phone:custPhone,address:custAddr,status:'Approved',updatedAt:new Date().toISOString()},{merge:true});
-    await addDoc(collection(db,'orders'),{
-      invoiceNo,
-      customerId,
-      customer:custName,
-      phone:custPhone,
-      address:custAddr,
-      items:[{id:prod.id,name:prod.name,qty,mrp,discount,price:unitPrice,image:prod.image||''}],
-      total,
-      status:'Pending',
-      createdBy:'Admin',
-      createdAt:new Date().toISOString()
+    // আপনার Firebase কনফিগারেশন
+    const firebaseConfig = {
+      apiKey: "AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-nawM",
+      authDomain: "meghna-drug-house.firebaseapp.com",
+      projectId: "meghna-drug-house",
+      storageBucket: "meghna-drug-house.firebasestorage.app",
+      messagingSenderId: "148434652167",
+      appId: "1:148434652167:web:b279247c7aec5083a82ea2",
+      measurementId: "G-YCLWYENWVY"
+    };
+
+    // Firebase ইনিশিয়ালাইজেশন
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const db = getFirestore(app);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const statusEl = document.getElementById("connection-status");
+    const listEl = document.getElementById("medicine-list");
+    const formEl = document.getElementById("medicine-form");
+
+    statusEl.textContent = "Firebase সফলভাবে কানেক্ট হয়েছে (Firestore প্রস্তুত)";
+
+    // Firestore-এর 'medicines' কালেকশন রিয়েল-টাইমে শোনা
+    const medicinesRef = collection(db, "medicines");
+    const q = query(medicinesRef, orderBy("createdAt", "desc"));
+
+    onSnapshot(
+      q,
+      (snapshot) => {
+        if (snapshot.empty) {
+          listEl.innerHTML = '<li class="empty-msg">এখনো কোনো ওষুধ যুক্ত করা হয়নি।</li>';
+          return;
+        }
+
+        listEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const li = document.createElement("li");
+          li.className = "medicine-item";
+          li.innerHTML = `
+            <div>
+              <div class="medicine-name">${escapeHTML(data.name || "")}</div>
+              <div class="medicine-meta">${escapeHTML(data.company || "")} • ${escapeHTML(data.stock || "")}</div>
+            </div>
+            <div class="price">৳${Number(data.price || 0).toFixed(2)}</div>
+          `;
+          listEl.appendChild(li);
+        });
+      },
+      (error) => {
+        console.error("Firestore error:", error);
+        listEl.innerHTML = `<li class="empty-msg">ডাটা লোড করতে সমস্যা হয়েছে: ${escapeHTML(error.message)}</li>`;
+      }
+    );
+
+    // নতুন ওষুধ যোগ করা
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("med-name").value.trim();
+      const company = document.getElementById("med-company").value.trim();
+      const price = parseFloat(document.getElementById("med-price").value);
+      const stock = document.getElementById("med-stock").value;
+
+      if (!name || !company || isNaN(price)) return;
+
+      try {
+        await addDoc(medicinesRef, {
+          name,
+          company,
+          price,
+          stock,
+          createdAt: serverTimestamp()
+        });
+        formEl.reset();
+      } catch (error) {
+        console.error("Error adding medicine:", error);
+        alert("সেভ করা যায়নি: " + error.message);
+      }
     });
-    if($('adminCustomerOrderMsg'))$('adminCustomerOrderMsg').textContent=`Order তৈরি হয়েছে! Invoice: ${invoiceNo} (${customerId})`;
-    toast('Admin Order তৈরি হয়েছে: '+invoiceNo);
-  }catch(e){toast('Order তৈরি হয়নি: '+e.message);}
-};
 
-window.renderCustomers=()=>{const q=($('customerSearch')?.value||'').toLowerCase(),status=$('customerStatusFilter')?.value||'All',from=$('customerFrom')?.value||'',to=$('customerTo')?.value||'';const rows=customers.filter(c=>[c.name,c.phone,c.customerId,c.email,c.address,c.status,c.id].join(' ').toLowerCase().includes(q)).filter(c=>status==='All'||(c.status||(c.customerId?'Approved':'Pending'))===status).filter(c=>inDateRange(c.createdAt,from,to));$('customerList').innerHTML=rows.length?rows.map(c=>{const st=c.status||(c.customerId?'Approved':'Pending');return `<article class="customer-card"><div class="row" style="justify-content:space-between"><div><b style="font-size:1.05rem">${esc(c.name||'Customer')}</b><div class="meta">${esc(c.phone||'')} · ${esc(c.address||'')}</div><div class="meta">Customer ID: <b>${esc(c.customerId||'Not Assigned')}</b> · Created: ${esc(normalDate(c.createdAt))}</div></div><span class="status ${st==='Approved'?'on':st==='Rejected'?'off':'pending'}">${esc(st)}</span></div><div class="form-actions">${st!=='Approved'?`<button class="btn sm" onclick="approveCustomer('${c.id}')">Approve & Assign ID</button>`:''}${st!=='Rejected'?`<button class="btn sm" onclick="rejectCustomer('${c.id}')">Reject</button>`:''}<button class="btn blue sm" onclick="viewCustomer('${c.id}')">Open Customer ID</button></div></article>`;}).join(''):'<div class="panel empty">কোনো Customer পাওয়া যায়নি।</div>';};
-window.viewCustomer=id=>{const c=customers.find(x=>x.id===id);if(!c)return;const customerOrders=orders.filter(o=>o.customerUid===c.id||o.customerId===c.customerId||o.phone===c.phone);$('customerDialogBody').innerHTML=`<div class="page-head"><div><h2>Customer Details</h2><p>Customer ID, profile and order history</p></div></div><div class="customer-card"><h3>${esc(c.name||'Customer')}</h3><p><b>Customer ID:</b> ${esc(c.customerId||'Not Assigned')}<br><b>Phone:</b> ${esc(c.phone||'')}<br><b>Email:</b> ${esc(c.email||'')}<br><b>Address:</b> ${esc(c.address||'')}<br><b>Status:</b> ${esc(c.status||(c.customerId?'Approved':'Pending'))}<br><b>Registered:</b> ${esc(normalDate(c.createdAt))}</p></div><h3>Customer Orders (${customerOrders.length})</h3>${customerOrders.length?customerOrders.map(o=>`<div class="order-card"><div class="row" style="justify-content:space-between"><b>${esc(o.invoiceNo||o.id)}</b><span class="status ${statusClass(o.status||'Pending')}">${esc(o.status||'Pending')}</span></div><div>${esc(normalDate(o.createdAt))} · ${money(o.total)}</div><button class="btn blue sm" onclick="openInvoice('${o.id}')">Open Invoice</button></div>`).join(''):'<div class="dim">কোনো Order পাওয়া যায়নি।</div>'}`;if(!$('customerDialog').open)$('customerDialog').showModal();};
-window.approveCustomer=async uid=>{const c=customers.find(x=>x.id===uid);if(!c)return;const customerId=c.customerId||'MDH-C-'+String(Math.floor(100000+Math.random()*900000));try{await updateDoc(doc(db,'customers',uid),{status:'Approved',customerId,approvedAt:new Date().toISOString()});toast('Customer Approved. ID: '+customerId);}catch(e){toast('Approve হয়নি: '+e.message);}};
-window.rejectCustomer=async uid=>{if(!confirm('Customer Request Reject করবেন?'))return;try{await updateDoc(doc(db,'customers',uid),{status:'Rejected',rejectedAt:new Date().toISOString()});}catch(e){toast('Reject হয়নি: '+e.message);}};
+    // XSS সুরক্ষার জন্য হেল্পার ফাংশন
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
 
-function calcProductPrices(){
-  const box=Number($('boxPrice').value||0);
-  const pack=Math.max(1,Number($('stripsPerBox').value||100));
-  const stripQty=Math.max(1,Number($('stripQty')?.value||pack));
-  const strip=box>0?box/stripQty:0;
-  const stripDiscount=Math.max(0,Math.min(100,Number($('productDiscount').value||0)));
-  const boxDiscount=Math.max(0,Math.min(100,Number($('boxDiscount').value||0)));
-  $('stripPrice').value=strip?strip.toFixed(2):'';
-  $('sellingPrice').value=strip?(strip*(1-stripDiscount/100)).toFixed(2):'';
-  $('boxSellingPrice').value=box?(box*(1-boxDiscount/100)).toFixed(2):'';
-}
-['boxPrice','stripsPerBox','stripQty','productDiscount','boxDiscount'].forEach(id=>$(id)?.addEventListener('input',calcProductPrices));
-function resetProductForm(){ $('productForm').reset(); $('productId').value=''; $('stripsPerBox').value='100'; $('stripQty').value='10'; $('productDiscount').value='12'; $('boxDiscount').value='0'; $('productStock').value='0'; $('productStatus').value='Active'; $('productFormTitle').textContent='＋ Add Product'; $('productSaveBtn').textContent='Save Product'; $('productFormMsg').textContent=''; calcProductPrices(); }
-window.resetProductForm=resetProductForm;
-window.newProduct=()=>resetProductForm();
-$('productForm').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!isAdmin)return toast('Admin login প্রয়োজন।');
-  const name=$('productName').value.trim(), category=$('productCategory').value.trim(), boxPrice=Number($('boxPrice').value), stripsPerBox=Number($('stripsPerBox').value||100), stripQty=Number($('stripQty')?.value||stripsPerBox), discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0))), stock=Math.max(0,Number($('productStock').value||0)), image=$('productImage').value.trim(), status=$('productStatus').value;
-  if(!name||!category||!Number.isFinite(boxPrice)||boxPrice<=0||!Number.isInteger(stripQty)||stripQty<1)return toast('Product name, category, valid box price এবং strip qty দিন।');
-  const mrp=Number((boxPrice/stripQty).toFixed(2));
-  const price=Number((mrp*(1-discount/100)).toFixed(2));
-  const boxDiscount=Math.max(0,Math.min(100,Number($('boxDiscount').value||0)));
-  const boxSellingPrice=Number((boxPrice*(1-boxDiscount/100)).toFixed(2));
-  const active=status==='Active';
-  const payload={name,category,boxPrice,stripsPerBox,stripQty,mrp,stripPrice:mrp,discount,stripDiscount:discount,boxDiscount,boxSellingPrice,price,stock,image,status,active,isActive:active,updatedAt:new Date().toISOString()};
-  const id=$('productId').value; $('productSaveBtn').disabled=true;
-  try{ if(id) await updateDoc(doc(db,'products',id),payload); else await addDoc(collection(db,'products'),{...payload,createdAt:new Date().toISOString()}); $('productFormMsg').textContent='Product সফলভাবে সংরক্ষণ হয়েছে।'; resetProductForm(); showPage('productsPage'); }
-  catch(err){toast('Product save হয়নি: '+err.message);} finally{$('productSaveBtn').disabled=false;}
-});
-window.editProduct=id=>{
-  const p=products.find(x=>x.id===id);if(!p)return;
-  $('productId').value=p.id;$('productName').value=p.name||'';$('productCategory').value=p.category||'';
-  const strips=Math.max(1,Number(p.stripsPerBox||100));const stripQty=Math.max(1,Number(p.stripQty||strips));const stripPrice=Number(p.stripPrice??p.mrp??p.price??0);
-  $('stripsPerBox').value=strips;if($('stripQty'))$('stripQty').value=stripQty;$('boxPrice').value=Number(p.boxPrice??(stripPrice*stripQty));$('productDiscount').value=Number(p.stripDiscount??p.discount??0);$('boxDiscount').value=Number(p.boxDiscount||0);$('productStock').value=Number(p.stock||0);$('productImage').value=p.image||'';$('productStatus').value=isActive(p)?'Active':'Inactive';
-  $('productFormTitle').textContent='✎ Edit Product';$('productSaveBtn').textContent='Update Product';calcProductPrices();showPage('productFormPage');
-};
-window.deleteProduct=async id=>{const p=products.find(x=>x.id===id);if(!p||!confirm(`“${p.name}” Product Delete করবেন?`))return;try{await deleteDoc(doc(db,'products',id));}catch(e){toast('Delete হয়নি: '+e.message);}};
-window.setProductStatus=async(id,status)=>{try{await updateDoc(doc(db,'products',id),{status,active:status==='Active',isActive:status==='Active',updatedAt:new Date().toISOString()});}catch(e){toast('Status change হয়নি: '+e.message);}};
-window.renderProductsTable=()=>{
-  const q=($('productSearch')?.value||'').trim().toLowerCase(), filter=$('productStatusFilter')?.value||'All';
-  const total=products.length, activeCount=products.reduce((n,p)=>n+(isActive(p)?1:0),0), inactiveCount=total-activeCount;
-  $('totalProducts').textContent=String(total);$('activeProducts').textContent=String(activeCount);$('inactiveProducts').textContent=String(inactiveCount);
-  const rows=products.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q)).filter(p=>filter==='All'||(isActive(p)?'Active':'Inactive')===filter);
-  if(!rows.length){$('productsGrid').innerHTML='<div class="panel empty">কোনো Product পাওয়া যায়নি।</div>';return;}
-  const groups=new Map();rows.forEach(p=>{const c=(p.category||'অন্যান্য').trim()||'অন্যান্য';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(p);});
-  $('productsGrid').innerHTML=[...groups].map(([cat,items])=>`<h3 class="category-heading">${esc(cat)} · ${items.length} Product</h3>${items.map(p=>{const active=isActive(p),mrp=Number(p.mrp??p.price??0),strips=Number(p.stripsPerBox||100),price=Number(p.price??mrp),stockNum=Number(p.stock||0),discPct=Number(p.stripDiscount??p.discount??0);return `<article class="product-card ${active?'':'is-dim'}"><div class="product-photo">${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.outerHTML='💊'">`:'<span style="font-size:3rem">💊</span>'}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="dim">${esc(p.category||'')}</div><div class="price-line"><b>${money(price)} / Strip</b><span class="status ${active?'on':'off'}">${active?'Active':'Inactive'}</span></div><div class="dim" style="font-size:.82rem">Box: ${money(p.boxPrice??mrp*strips)} · Pack ${strips} · ${stockNum<=0?'<b style="color:#dc2626">Stock Out</b>':'Stock '+stockNum}</div><div class="dim" style="font-size:.82rem">Disc. ${discPct}% · Box Disc. ${Number(p.boxDiscount||0)}%</div><div class="form-actions"><button class="btn blue sm" onclick="editProduct('${p.id}')">Edit</button><button class="btn ${active?'alt':'green'} sm" onclick="setProductStatus('${p.id}','${active?'Inactive':'Active'}')">${active?'Inactive':'Active'}</button><button class="btn red sm" onclick="deleteProduct('${p.id}')">Delete</button></div></div></article>`;}).join('')}`).join('');
-};
-
-function statusClass(s){if(s==='Delivered')return'delivered';if(s==='Cancelled')return'cancelled';if(s==='Ready for Delivery')return'ready';if(s==='Confirmed'||s==='Delivering')return'confirmed';return'pending';}
-function orderItemsText(o){return (o.items||[]).map(i=>`<span class="chip">${esc(i.name)} × ${Number(i.qty||1)}</span>`).join('');}
-function orderCard(o,extra=''){
- const status=o.status||'Pending';
- return `<article class="order-card"><div class="order-top"><div><b>${esc(o.invoiceNo||o.id)}</b> · ${esc(o.customer||'Customer')} ${o.customerId?`<span class="chip">${esc(o.customerId)}</span>`:''}<div class="dim" style="font-size:.8rem">${esc(o.phone||'')} · ${esc(o.createdAt?new Date(o.createdAt).toLocaleString('en-GB'):'')}</div></div><div class="row"><span class="status ${statusClass(status)}">${esc(status)}</span><b>${money(o.total)}</b></div></div><div class="order-items">${orderItemsText(o)}</div><div class="dim" style="font-size:.8rem">${esc(o.address||'')}</div>${o.deliveryStaffName?`<div class="table-note">Delivery Man: <b>${esc(o.deliveryStaffName)}</b> · ${esc(o.deliveryStaffPhone||'')} · ${esc(o.deliveryStaffID||o.deliveryStaffId||'')} · ${esc(o.deliveryStatus||'')}</div>`:''}${extra}</article>`;
-}
-function inDateRange(v,from,to){const d=normalDate(v);return (!from||d>=from)&&(!to||d<=to);}
-function normalDate(v){if(v?.toDate)return v.toDate().toISOString().slice(0,10);if(typeof v?.seconds==='number')return new Date(v.seconds*1000).toISOString().slice(0,10);const s=String(v||'');if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v||0);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);}
-function confirmedEditBox(o){const options=products.filter(p=>isActive(p)).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.price??p.mrp)}</option>`).join('');return `<div class="panel" style="margin-top:10px"><b>Confirmed Order Items (Ready করার আগে Edit করা যাবে)</b>${(o.items||[]).map((it,i)=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0"><span>${esc(it.name)} × ${Number(it.qty||1)}</span><button class="btn red sm" onclick="removeConfirmedItem('${o.id}',${i})">Delete Item</button></div>`).join('')}<div class="row" style="margin-top:10px"><select id="addItemProd_${o.id}" style="max-width:330px" class="table-input"><option value="">Product নির্বাচন</option>${options}</select><input id="addItemQty_${o.id}" type="number" min="1" value="1" class="table-input" style="width:90px"><button class="btn green sm" onclick="addConfirmedItem('${o.id}')">+ Add Item</button></div></div>`;}
-window.openInvoice=orderId=>{
- const o=orders.find(x=>x.id===orderId);if(!o)return;
- const items=Array.isArray(o.items)?o.items:[];let subtotal=0,discountTotal=0;
- const canEdit=o.status==='Confirmed';
- const rows=items.map((it,i)=>{
-  const p=products.find(x=>x.id===it.id),qty=Number(it.qty||1);
-  const mrp=Number(it.mrp??p?.mrp??it.price??0),discount=Number(it.discount??it.stripDiscount??p?.stripDiscount??p?.discount??0);
-  const unitPrice=Number(it.price??mrp*(1-discount/100)),lineMrp=mrp*qty,linePay=unitPrice*qty,lineDiscount=lineMrp-linePay;
-  subtotal+=lineMrp;discountTotal+=lineDiscount;
-  return `<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${qty}</td><td>${money(mrp)}</td><td>${discount.toFixed(2)}%</td><td>${money(linePay)}</td>${canEdit?`<td><button class="btn sm" onclick="removeConfirmedItem('${o.id}',${i})">Delete</button></td>`:''}</tr>`;
- }).join('');
- const payable=items.length?Math.max(0,subtotal-discountTotal):Number(o.total||0);
- const productOptions=products.filter(isActive).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.price??p.mrp)}</option>`).join('');
- const editPanel=canEdit?`<div class="panel" style="margin-top:14px"><b>Confirmed Order — Add / Delete Items</b><p class="help">Ready for Delivery করার আগে পর্যন্ত item edit করা যাবে। Ready হলে এই option বন্ধ হবে।</p><div class="row"><select id="invoiceAddProduct" class="table-input" style="max-width:360px"><option value="">Product নির্বাচন করুন</option>${productOptions}</select><input id="invoiceAddQty" class="table-input" type="number" min="1" step="1" value="1" style="width:95px"><button class="btn" onclick="addConfirmedItem('${o.id}')">＋ Add Item</button></div></div>`:`<div class="notice" style="margin-top:12px">${o.status==='Ready for Delivery'||['Delivering','Delivered'].includes(o.status)?'Ready for Delivery হওয়ার পর Item Edit বন্ধ।':'এই Order-এর Item Edit বন্ধ।'}</div>`;
- $('invoiceBody').innerHTML=`<div style="font-family:Arial,sans-serif;color:#172033"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0;color:#123b70">💊 ✚</h2><b>MEGHNA DRUG HOUSE</b><br><small>Medicine & Healthcare</small></div><div style="text-align:right"><b>INVOICE</b><br>${esc(o.invoiceNo||o.id)}<br>${esc(new Date(o.createdAt||Date.now()).toLocaleString('en-GB'))}</div></div><hr><p><b>Customer:</b> ${esc(o.customer||'')} ${o.customerId?`(${esc(o.customerId)})`:''}<br><b>Phone:</b> ${esc(o.phone||'')}<br><b>Address:</b> ${esc(o.address||'')}<br><b>Status:</b> ${esc(o.status||'Pending')}</p><div class="table-wrap"><table class="invoice-table"><thead><tr><th>SL</th><th>Item Name</th><th>Qnty</th><th>MRP</th><th>Discount %</th><th>Discountable Price</th>${canEdit?'<th>Action</th>':''}</tr></thead><tbody>${rows||`<tr><td colspan="${canEdit?7:6}" class="empty">No items</td></tr>`}</tbody></table></div><div class="invoice-total"><div>Subtotal (MRP): <b>${money(subtotal)}</b></div><div>Discount Amount: <b>− ${money(discountTotal)}</b></div><div style="font-size:1.1rem;border-top:1px solid #bfdbfe;padding-top:6px"><b>Payable Amount: ${money(payable)}</b></div></div>${editPanel}<p style="margin-top:25px">Thank you for shopping with Meghna Drug House.</p></div>`;
- if(!$('invoiceDialog').open)$('invoiceDialog').showModal();
-};
-window.printInvoice=()=>{const w=window.open('','_blank');if(!w)return toast('Print window খুলতে Popup allow করুন।');w.document.write(`<html><head><title>MDH Invoice</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#172033}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}.invoice-total{margin:15px 0 0 auto;max-width:350px;line-height:1.8}@media print{button{display:none}}</style></head><body>${$('invoiceBody').innerHTML}</body></html>`);w.document.close();w.focus();w.print();};
-window.addConfirmedItem=async orderId=>{
- const productId=$('invoiceAddProduct')?.value||$('addItemProd_'+orderId)?.value;
- const qty=Number($('invoiceAddQty')?.value||$('addItemQty_'+orderId)?.value||1);
- const prod=products.find(p=>p.id===productId);
- if(!prod||!Number.isInteger(qty)||qty<1)return toast('সঠিক Product ও Quantity নির্বাচন করুন।');
- try{
-  await runTransaction(db,async tx=>{
-   const orderRef=doc(db,'orders',orderId),productRef=doc(db,'products',productId),os=await tx.get(orderRef),ps=await tx.get(productRef);
-   if(!os.exists()||!ps.exists())throw new Error('Order বা Product পাওয়া যায়নি।');
-   const od=os.data(),pd=ps.data();if(od.status!=='Confirmed')throw new Error('শুধু Confirmed Order-এ item add করা যাবে।');
-   if(!isActive(pd))throw new Error('Inactive Product order-এ যোগ করা যাবে না।');
-   const stock=Number(pd.stock||0);if(stock<qty)throw new Error('পর্যাপ্ত Stock নেই।');
-   const items=Array.isArray(od.items)?[...od.items]:[],index=items.findIndex(x=>x.id===productId);
-   const mrp=Number(pd.stripPrice??pd.mrp??pd.price??0),discount=Number(pd.stripDiscount??pd.discount??0),price=Number(pd.price??mrp*(1-discount/100));
-   if(index>=0)items[index]={...items[index],qty:Number(items[index].qty||0)+qty};else items.push({id:productId,name:pd.name,price,mrp,discount,image:pd.image||'',qty});
-   const total=items.reduce((sum,it)=>sum+Number(it.price||0)*Number(it.qty||1),0);
-   tx.update(productRef,{stock:stock-qty});tx.update(orderRef,{items,total:Number(total.toFixed(2)),updatedAt:new Date().toISOString()});
-  });
-  await addDoc(collection(db,'stockTransactions'),{date:today(),type:'SELL_ORDER_EDIT',productId,productName:prod.name,reference:orderId,qtyOut:qty,qtyIn:0,amount:Number(prod.price??prod.mrp??0)*qty,createdAt:new Date().toISOString()});
-  await syncSheetsEvent({type:'SELL_ORDER_EDIT',date:today(),productName:prod.name,reference:orderId,qtyOut:qty,amount:Number(prod.price??prod.mrp??0)*qty});
-  toast('Order-এ Product যোগ হয়েছে।');const latest=orders.find(x=>x.id===orderId);if(latest)openInvoice(orderId);else $('invoiceDialog').close();
- }catch(e){toast(e.message);}
-};
-window.removeConfirmedItem=async(orderId,index)=>{
- let removed=null;
- try{
-  await runTransaction(db,async tx=>{
-   const orderRef=doc(db,'orders',orderId),os=await tx.get(orderRef);if(!os.exists())throw new Error('Order পাওয়া যায়নি।');
-   const od=os.data();if(od.status!=='Confirmed')throw new Error('শুধু Confirmed Order থেকে item বাদ দেওয়া যাবে।');
-   const items=Array.isArray(od.items)?[...od.items]:[];removed=items[index];if(!removed)throw new Error('Item পাওয়া যায়নি।');
-   let productRef=null,ps=null;if(removed.id){productRef=doc(db,'products',removed.id);ps=await tx.get(productRef);}
-   items.splice(index,1);const total=items.reduce((sum,it)=>sum+Number(it.price||0)*Number(it.qty||1),0);
-   if(ps?.exists())tx.update(productRef,{stock:Number(ps.data().stock||0)+Number(removed.qty||1)});
-   tx.update(orderRef,{items,total:Number(total.toFixed(2)),updatedAt:new Date().toISOString()});
-  });
-  if(removed?.id)await addDoc(collection(db,'stockTransactions'),{date:today(),type:'ORDER_ITEM_REMOVED',productId:removed.id,productName:removed.name||'',reference:orderId,qtyIn:Number(removed.qty||1),qtyOut:0,createdAt:new Date().toISOString()});
-  await syncSheetsEvent({type:'ORDER_ITEM_REMOVED',date:today(),productName:removed?.name||'',reference:orderId,qtyIn:Number(removed?.qty||1)});
-  toast('Order Item বাদ দেওয়া হয়েছে এবং stock ফেরত গেছে।');openInvoice(orderId);
- }catch(e){toast(e.message);}
-};
-window.moveOrderReady=async id=>{try{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Confirmed')return toast('শুধু Confirmed Order Ready করা যাবে।');await updateDoc(doc(db,'orders',id),{status:'Ready for Delivery',deliveryStatus:'Ready for Delivery',readyForDeliveryAt:new Date().toISOString(),updatedAt:new Date().toISOString()});toast('Order Ready for Delivery হয়েছে। এখন আর Item Edit করা যাবে না।');}catch(e){toast(e.message);}};
-
-window.renderOrders=()=>{
- const q=($('orderSearch')?.value||'').toLowerCase(), filter=$('orderStatusFilter')?.value||'All';
- const from=$('orderFrom')?.value||'',to=$('orderTo')?.value||'';
- const rows=orders.filter(o=>[o.invoiceNo,o.customer,o.phone,o.customerId,o.id].join(' ').toLowerCase().includes(q)).filter(o=>filter==='All'||(o.status||'Pending')===filter).filter(o=>inDateRange(o.createdAt||o.deliveredAt,from,to));
- $('ordersList').innerHTML=rows.length?rows.map(o=>{
-  const status=o.status||'Pending';let actions='';
-  if(status==='Pending')actions=`<button class="btn green sm" onclick="confirmOrder('${o.id}')">Confirm Order</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
-  else if(status==='Confirmed'&&o.deliveryStatus==='Ready for Delivery')actions=`<span class="status ready">Ready for Delivery</span><button class="btn blue sm" onclick="showPage('readyPage')">Assign Delivery</button>`;
-  else if(status==='Confirmed')actions=`<button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice / Edit Items</button><button class="btn green sm" onclick="moveOrderReady('${o.id}')">Mark Ready for Delivery</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
-  else if(status==='Ready for Delivery')actions=`<button class="btn blue sm" onclick="showPage('readyPage')">Assign Delivery</button>`;
-  return orderCard(o,`<div class="form-actions"><button class="btn alt sm" onclick="openInvoice('${o.id}')">Invoice</button>${actions}</div>${status==='Confirmed'?confirmedEditBox(o):''}`);
- }).join(''):'<div class="panel empty">কোনো Order পাওয়া যায়নি।</div>';
-};
-window.confirmOrder=async id=>{try{await updateDoc(doc(db,'orders',id),{status:'Confirmed',deliveryStatus:'Confirmed - item edit allowed',confirmedAt:new Date().toISOString(),updatedAt:new Date().toISOString()});toast('Order Confirm হয়েছে। Item Edit করুন, তারপর Ready for Delivery করুন।');}catch(e){toast('Confirm হয়নি: '+e.message);}};
-window.cancelOrder=async id=>{
- if(!confirm('Order Cancel করবেন?'))return;
- const restocked=[];
- try{
-  await runTransaction(db,async tx=>{
-   restocked.length=0;
-   const ref=doc(db,'orders',id),snap=await tx.get(ref);
-   if(!snap.exists())throw new Error('Order পাওয়া যায়নি');
-   const o=snap.data();if(o.status==='Cancelled')return;
-   const shouldRestock=o.stockDeducted!==false&&o.restockedOnCancel!==true;
-   const refs=(shouldRestock?(o.items||[]).filter(i=>i.id):[]).map(i=>({item:i,ref:doc(db,'products',i.id)}));
-   const snaps=[];for(const x of refs)snaps.push({...x,snap:await tx.get(x.ref)});
-   for(const x of snaps)if(x.snap.exists()){const qty=Number(x.item.qty||1);tx.update(x.ref,{stock:Number(x.snap.data().stock||0)+qty});restocked.push({id:x.item.id,name:x.item.name||'',qty});}
-   tx.update(ref,{status:'Cancelled',cancelledAt:new Date().toISOString(),updatedAt:new Date().toISOString(),restockedOnCancel:shouldRestock,restockApproved:shouldRestock});
-  });
-  for(const x of restocked){await addDoc(collection(db,'stockTransactions'),{date:today(),type:'CANCEL_RESTOCK',productId:x.id,productName:x.name,reference:id,qtyIn:x.qty,qtyOut:0,createdAt:new Date().toISOString()});await syncSheetsEvent({type:'CANCEL_RESTOCK',date:today(),productName:x.name,reference:id,qtyIn:x.qty});}
-  toast('Order Cancel হয়েছে।');
- }catch(e){toast('Cancel হয়নি: '+e.message);}
-};
-window.renderReadyOrders=()=>{
- const activeStaff=staff.filter(s=>String(s.status||'Active').toLowerCase()!=='inactive');
- $('bulkDeliveryStaff').innerHTML='<option value="">Delivery Man নির্বাচন করুন</option>'+activeStaff.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.phone||'')}</option>`).join('');
- const q=($('readySearch')?.value||'').toLowerCase(),from=$('readyFrom')?.value||'',to=$('readyTo')?.value||'';
- const rows=orders.filter(o=>(o.status==='Ready for Delivery'||(o.status==='Confirmed'&&o.deliveryStatus==='Ready for Delivery')) && !o.deliveryStaffId).filter(o=>[o.invoiceNo,o.customer,o.phone,o.id].join(' ').toLowerCase().includes(q)).filter(o=>inDateRange(o.readyForDeliveryAt||o.updatedAt||o.createdAt,from,to));
- $('readyOrders').innerHTML=rows.length?rows.map(o=>{const options=activeStaff.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} · ${esc(s.phone||'')}</option>`).join('');return orderCard(o,`<div class="row"><label class="row" style="gap:6px;font-weight:700"><input class="ready-order-select" data-order-id="${esc(o.id)}" type="checkbox" style="width:auto"> Mark Order</label><select id="assign_${esc(o.id)}" class="table-input" style="max-width:280px"><option value="">Delivery Man নির্বাচন করুন</option>${options}</select><button class="btn green sm" onclick="assignDelivery('${esc(o.id)}')" ${activeStaff.length?'':'disabled'}>Assign Delivery Man</button></div>`);}).join(''):'<div class="panel empty">এখন কোনো unassigned Ready for Delivery Order নেই। Order List থেকে Pending Order Confirm করুন।</div>';
-};
-window.assignDelivery=async orderId=>{const staffId=$('assign_'+orderId)?.value,s=staff.find(x=>x.id===staffId);if(!s||String(s.status||'Active').toLowerCase()==='inactive')return toast('Active Delivery Man নির্বাচন করুন।');const order=orders.find(x=>x.id===orderId);if(!order||!(order.status==='Ready for Delivery'||(order.status==='Confirmed'&&order.deliveryStatus==='Ready for Delivery'))||order.deliveryStaffId)return toast('এই Order এখন আর Assign করার জন্য প্রস্তুত নয়।');try{await updateDoc(doc(db,'orders',orderId),{status:'Ready for Delivery',deliveryStaffId:s.id,deliveryStaffName:s.name,deliveryStaffPhone:s.phone||'',deliveryStatus:'Assigned',deliveryAssignedAt:new Date().toISOString(),updatedAt:new Date().toISOString()});toast('Delivery Man Assign হয়েছে।');}catch(e){toast('Assign হয়নি: '+e.message);}};
-window.bulkAssignReadyOrders=async()=>{const staffId=$('bulkDeliveryStaff')?.value,s=staff.find(x=>x.id===staffId);const ids=[...document.querySelectorAll('.ready-order-select:checked')].map(el=>el.dataset.orderId).filter(Boolean);if(!s||String(s.status||'Active').toLowerCase()==='inactive')return toast('Active Delivery Man নির্বাচন করুন।');if(!ids.length)return toast('কমপক্ষে একটি Order mark করুন।');const valid=ids.filter(id=>{const o=orders.find(x=>x.id===id);return o&&(o.status==='Ready for Delivery'||(o.status==='Confirmed'&&o.deliveryStatus==='Ready for Delivery'))&&!o.deliveryStaffId;});if(!valid.length)return toast('Mark করা Order আর Ready অবস্থায় নেই।');try{const now=new Date().toISOString();await Promise.all(valid.map(id=>updateDoc(doc(db,'orders',id),{status:'Ready for Delivery',deliveryStaffId:s.id,deliveryStaffName:s.name,deliveryStaffPhone:s.phone||'',deliveryStatus:'Assigned',deliveryAssignedAt:now,updatedAt:now})));toast(valid.length+'টি Order '+s.name+'-কে Assign করা হয়েছে।');}catch(e){toast('সব Order Assign করা যায়নি: '+e.message);}};
-window.renderDeliveryOrders=()=>{
- const q=($('deliverySearch')?.value||'').toLowerCase(),from=$('deliveryFrom')?.value||'',to=$('deliveryTo')?.value||'';const rows=orders.filter(o=>o.deliveryStaffId&&['Ready for Delivery','Delivering'].includes(o.status)).filter(o=>[o.invoiceNo,o.customer,o.phone,o.deliveryStaffName,o.deliveryStaffPhone].join(' ').toLowerCase().includes(q)).filter(o=>inDateRange(o.deliveryAssignedAt||o.updatedAt||o.createdAt,from,to));
- $('deliveryOrders').innerHTML=rows.length?rows.map(o=>orderCard(o,`<div class="form-actions">${o.status==='Ready for Delivery'?`<button class="btn blue sm" onclick="markPickedUp('${o.id}')">Start Delivery</button>`:`<button class="btn green sm" onclick="markDelivered('${o.id}')">Mark Delivered</button>`}<button class="btn alt sm" onclick="unassignDelivery('${o.id}')">Change Delivery Man</button></div>`)).join(''):'<div class="panel empty">কোনো Assigned / Active Delivery নেই।</div>';
-};
-window.renderDeliveredHistory=()=>{const q=($('historySearch')?.value||'').toLowerCase(),from=$('historyFrom')?.value||'',to=$('historyTo')?.value||'';const rows=orders.filter(o=>o.status==='Delivered').filter(o=>[o.invoiceNo,o.customer,o.phone,o.deliveryStaffName,o.deliveryStaffPhone,o.id].join(' ').toLowerCase().includes(q)).filter(o=>inDateRange(o.deliveredAt||o.updatedAt,from,to));$('deliveredHistoryList').innerHTML=rows.length?rows.map(o=>orderCard(o,`<div class="table-note">Delivered: ${esc(o.deliveredAt?new Date(o.deliveredAt).toLocaleString('en-GB'):'')} · ${esc(o.deliveryStaffName||'')}</div><div class="form-actions"><button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice / PDF</button></div>`)).join(''):'<div class="panel empty">এই তারিখে Delivered Order নেই।</div>';};
-window.markPickedUp=async id=>{try{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Ready for Delivery'||!o.deliveryStaffId)throw new Error('Assigned Ready Order পাওয়া যায়নি।');await updateDoc(doc(db,'orders',id),{status:'Delivering',deliveryStatus:'Picked Up',pickedUpAt:new Date().toISOString(),updatedAt:new Date().toISOString()});}catch(e){toast(e.message);}};
-window.markDelivered=async id=>{try{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Delivering')throw new Error('শুধু Delivering Order Delivered করা যাবে।');const now=new Date().toISOString();await updateDoc(doc(db,'orders',id),{status:'Delivered',deliveryStatus:'Delivered',deliveredAt:now,updatedAt:now});await syncSheetsEvent({type:'SELL',date:now,reference:o.invoiceNo||id,customer:o.customer,amount:Number(o.total||0),deliveryStaffName:o.deliveryStaffName||'',deliveryStaffId:o.deliveryStaffId||''});toast('Order Delivered হয়েছে। Cash Collection-এ দেখা যাবে।');}catch(e){toast('Delivered update হয়নি: '+e.message);}};
-window.unassignDelivery=async id=>{if(!confirm('এই Order-এর Delivery Man পরিবর্তন করবেন?'))return;try{await updateDoc(doc(db,'orders',id),{deliveryStaffId:'',deliveryStaffName:'',deliveryStaffPhone:'',deliveryStatus:'Ready for Delivery',updatedAt:new Date().toISOString()});}catch(e){toast(e.message);}};
-
-function makeDeliveryEmail(staffId){return staffId.toLowerCase()+'@delivery.meghnadrughouse.local';}
-$('staffForm').addEventListener('submit',async e=>{e.preventDefault();if(!isAdmin||!auth.currentUser)return toast('Admin login ছাড়া Delivery Account তৈরি করা যাবে না।');const name=$('staffName').value.trim(),phone=$('staffPhone').value.trim(),password=$('staffPassword').value,status=$('staffStatus').value;if(!name||!phone||password.length<6)return toast('নাম, ফোন ও কমপক্ষে ৬ অক্ষরের Password দিন।');const staffId='MDH-D-'+String(Math.floor(100000+Math.random()*900000));const authEmail=makeDeliveryEmail(staffId);try{await createUserWithEmailAndPassword(deliveryAuth,authEmail,password);const user=deliveryAuth.currentUser;if(!user)throw new Error('Delivery login account তৈরি হয়নি।');await addDoc(collection(db,'deliveryStaff'),{uid:user.uid,staffId,name,phone,status,authEmail,createdAt:new Date().toISOString(),createdBy:auth.currentUser.uid});$('staffForm').reset();alert(`Delivery Account তৈরি হয়েছে।\nDelivery ID: ${staffId}\nPhone: ${phone}\nএই ID ও Password Delivery App-এ ব্যবহার করবেন। Password নিরাপত্তার জন্য এখানে সংরক্ষণ করা হয়নি।`);}catch(err){toast('Delivery account create হয়নি: '+err.message);}finally{await signOut(deliveryAuth).catch(()=>{});}});
-window.renderStaff=()=>{$('staffTable').innerHTML=staff.length?staff.map(s=>`<tr><td><b>${esc(s.staffId||'ID pending')}</b></td><td><b>${esc(s.name)}</b></td><td>${esc(s.phone||'')}</td><td><span class="status ${s.status==='Inactive'?'off':'on'}">${esc(s.status||'Active')}</span></td><td><button class="btn ${s.status==='Inactive'?'green':'alt'} sm" onclick="toggleStaff('${s.id}','${s.status==='Inactive'?'Active':'Inactive'}')">${s.status==='Inactive'?'Activate':'Deactivate'}</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Delivery Man যোগ করা হয়নি।</td></tr>';};
-window.toggleStaff=async(id,status)=>{try{await updateDoc(doc(db,'deliveryStaff',id),{status,updatedAt:new Date().toISOString()});}catch(e){toast(e.message);}};
-
-window.renderCashCollections=()=>{
- const q=($('cashSearch')?.value||'').toLowerCase(),filter=$('cashFilter')?.value||'All',from=$('cashFrom')?.value||'',to=$('cashTo')?.value||'';
- const delivered=orders.filter(o=>o.status==='Delivered').filter(o=>inDateRange(o.deliveredAt||o.createdAt,from,to));
- let total=0,collected=0;delivered.forEach(o=>{total+=Number(o.total||0);collected+=Number(o.cashCollectedAmount||cashData.find(c=>c.orderId===o.id)?.collectedAmount||0);});
- $('cashTotal').textContent=money(total);$('cashCollected').textContent=money(collected);$('cashDue').textContent=money(Math.max(0,total-collected));
- const staffCards=staff.map(st=>{const assigned=delivered.filter(o=>o.deliveryStaffId===st.id);const cod=assigned.reduce((a,o)=>a+Number(o.cashCollectedAmount||0),0);const received=cashReceipts.filter(r=>r.staffId===st.id&&inDateRange(r.receivedAt||r.createdAt,from,to)).reduce((a,r)=>a+Number(r.amount||0),0);const due=Math.max(0,cod-received);return {st,assigned,cod,received,due};}).filter(x=>x.assigned.length||x.received>0).filter(x=>[x.st.name,x.st.phone,x.st.staffId].join(' ').toLowerCase().includes(q)||!q);
- $('staffCashOverview').innerHTML=staffCards.length?staffCards.map(x=>`<article class="staff-card"><div class="row" style="justify-content:space-between"><div><b>${esc(x.st.name)}</b><div class="meta">${esc(x.st.staffId||'')} · ${esc(x.st.phone||'')}</div></div><span class="status ${x.due>0?'partial':'on'}">${x.due>0?'Cash Due':'Cleared'}</span></div><div class="staff-balance"><div class="row" style="justify-content:space-between"><span>Total COD Collected</span><b>${money(x.cod)}</b></div><div class="row" style="justify-content:space-between"><span>Already Received by Admin</span><b>${money(x.received)}</b></div><div class="row" style="justify-content:space-between"><span>Cash Due to Admin</span><b>${money(x.due)}</b></div></div><div class="form-actions"><button class="btn blue sm" onclick="openStaffCash('${x.st.id}')">View Delivery / Cash History</button>${x.due>0?`<input id="staffReceive_${x.st.id}" type="number" min="0.01" max="${x.due}" step="0.01" value="${x.due.toFixed(2)}" class="table-input" style="max-width:150px"><button class="btn green sm" onclick="receiveStaffCash('${x.st.id}')">Receive Cash</button>`:''}</div></article>`).join(''):'<div class="panel empty">এই তারিখে Delivery Man-এর কোনো COD history পাওয়া যায়নি।</div>';
- const rows=delivered.filter(o=>[o.invoiceNo,o.customer,o.phone,o.id,o.deliveryStaffName,o.deliveryStaffPhone].join(' ').toLowerCase().includes(q)).filter(o=>{const c=Number(o.cashCollectedAmount||cashData.find(x=>x.orderId===o.id)?.collectedAmount||0),s=c>=Number(o.total||0)?'Paid':c>0?'Partial':'Due';return filter==='All'||filter===s;});
- $('cashTable').innerHTML=rows.length?rows.map(o=>{const c=Number(o.cashCollectedAmount||cashData.find(x=>x.orderId===o.id)?.collectedAmount||0),due=Math.max(0,Number(o.total||0)-c),s=c>=Number(o.total||0)?'Paid':c>0?'Partial':'Due';return `<tr><td><b>${esc(o.invoiceNo||o.id)}</b><br><small>${esc(o.customer||'')} · ${esc(o.deliveryStaffName||'Unassigned')} (${esc(o.deliveryStaffPhone||'')})</small></td><td>${money(o.total)}</td><td>${money(c)}</td><td><b>${money(due)}</b><br><span class="status ${s==='Paid'?'on':s==='Partial'?'partial':'off'}">${s}</span></td><td>${esc(o.cashCollector||'—')}</td><td>${due>0?`<div class="row"><input id="cashAmt_${o.id}" class="table-input" style="width:105px" type="number" min="0.01" max="${due}" step="0.01" value="${due.toFixed(2)}"><input id="cashBy_${o.id}" class="table-input" style="width:130px" placeholder="Collected by"><button class="btn green sm" onclick="collectCash('${o.id}')">Collect</button></div>`:'<span class="status on">Fully Paid</span>'}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">Delivered Order / Cash record পাওয়া যায়নি।</td></tr>';
- $('cashReceiptsHistory').innerHTML=cashReceipts.filter(r=>inDateRange(r.receivedAt||r.createdAt,from,to)).filter(r=>[r.staffName,r.staffId,r.receivedBy].join(' ').toLowerCase().includes(q)).map(r=>`<div class="row" style="justify-content:space-between;padding:8px;border-bottom:1px solid #e2e8f0"><span><b>${esc(r.staffName||'Delivery Man')}</b> · ${esc(r.staffId||'')}<small class="dim"> · ${esc(new Date(r.receivedAt||r.createdAt||Date.now()).toLocaleString('en-GB'))} · Received by ${esc(r.receivedBy||'Admin')}</small></span><b>${money(r.amount)}</b></div>`).join('')||'<div class="dim">Cash Receive History নেই।</div>';
-};
-window.openStaffCash=id=>{
- const st=staff.find(x=>x.id===id);if(!st)return;
- const from=$('staffDetailFrom')?.value||$('cashFrom')?.value||'',to=$('staffDetailTo')?.value||$('cashTo')?.value||'';
- const rows=orders.filter(o=>o.deliveryStaffId===id&&['Delivering','Delivered'].includes(o.status)).filter(o=>inDateRange(o.deliveredAt||o.pickedUpAt||o.deliveryAssignedAt||o.createdAt,from,to)).sort((a,b)=>dateValue(b.deliveredAt||b.pickedUpAt||b.createdAt)-dateValue(a.deliveredAt||a.pickedUpAt||a.createdAt));
- const receipts=cashReceipts.filter(r=>r.staffId===id&&inDateRange(r.receivedAt||r.createdAt,from,to));
- const cod=rows.reduce((a,o)=>a+Number(o.cashCollectedAmount||0),0),received=receipts.reduce((a,r)=>a+Number(r.amount||0),0),due=Math.max(0,cod-received);
- $('staffCashDialogBody').innerHTML=`<div class="page-head"><div><h2>${esc(st.name)} — Cash & Delivery Account</h2><p>Delivery ID: ${esc(st.staffId||'')} · Phone: ${esc(st.phone||'')}</p></div></div><div class="filter-dates"><label>From <input id="staffDetailFrom" type="date" value="${esc(from)}" onchange="openStaffCash('${id}')"></label><label>To <input id="staffDetailTo" type="date" value="${esc(to)}" onchange="openStaffCash('${id}')"></label></div><div class="stats" style="margin-top:12px"><div class="stat"><span>COD Total</span><b>${money(cod)}</b></div><div class="stat active"><span>Received by Admin</span><b>${money(received)}</b></div><div class="stat inactive"><span>Cash Due</span><b>${money(due)}</b></div></div><h3>Delivering / Delivered Order History</h3><div class="table-wrap"><table><thead><tr><th>Invoice / Order</th><th>Customer</th><th>Status</th><th>Delivery Date & Time</th><th>Cash</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.invoiceNo||o.id)}</td><td>${esc(o.customer||'')}<br>${esc(o.phone||'')}</td><td>${esc(o.status)}</td><td>${esc(o.deliveredAt?new Date(o.deliveredAt).toLocaleString('en-GB'):o.pickedUpAt?new Date(o.pickedUpAt).toLocaleString('en-GB'):'—')}</td><td>${money(o.cashCollectedAmount||0)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">এই তারিখে কোনো Delivery নেই।</td></tr>'}</tbody></table></div><h3>Admin Cash Receive History</h3>${receipts.map(r=>`<div class="row" style="justify-content:space-between;padding:8px;border-bottom:1px solid #e2e8f0"><span>${esc(r.receivedAt?new Date(r.receivedAt).toLocaleString('en-GB'):'')} · Received by ${esc(r.receivedBy||'Admin')}</span><b>${money(r.amount)}</b></div>`).join('')||'<div class="dim">কোনো Cash Receive record নেই।</div>'}`;
- if(!$('staffCashDialog').open)$('staffCashDialog').showModal();
-};
-window.receiveStaffCash=async staffId=>{const st=staff.find(x=>x.id===staffId),amount=Number($('staffReceive_'+staffId)?.value||0);if(!st||amount<=0)return toast('Receive amount দিন।');const from=$('cashFrom')?.value||'',to=$('cashTo')?.value||'';const delivered=orders.filter(o=>o.status==='Delivered'&&o.deliveryStaffId===staffId&&inDateRange(o.deliveredAt||o.createdAt,from,to));const cod=delivered.reduce((a,o)=>a+Number(o.cashCollectedAmount||0),0);const received=cashReceipts.filter(r=>r.staffId===staffId&&inDateRange(r.receivedAt||r.createdAt,from,to)).reduce((a,r)=>a+Number(r.amount||0),0);const due=Math.max(0,cod-received);if(amount>due+0.001)return toast('Receive amount selected date-এর due cash-এর বেশি হতে পারবে না।');try{await addDoc(collection(db,'cashReceipts'),{staffId,staffID:st.staffId||'',staffName:st.name,staffPhone:st.phone||'',amount,receivedBy:auth.currentUser?.email||'Admin',receivedAt:new Date().toISOString(),createdAt:new Date().toISOString()});await syncSheetsEvent({type:'DELIVERY_CASH_RECEIVED',date:today(),reference:st.staffId||staffId,staffName:st.name,amount,receivedBy:auth.currentUser?.email||'Admin'});toast('Delivery Man-এর Cash Account update হয়েছে।');}catch(e){toast('Cash receive হয়নি: '+e.message);}};
-
-window.collectCash=async orderId=>{
- const amount=Number($('cashAmt_'+orderId)?.value||0),collector=$('cashBy_'+orderId)?.value.trim()||'Admin';const order=orders.find(o=>o.id===orderId);if(!order||amount<=0)return toast('সঠিক collection amount দিন।');
- const orderRef=doc(db,'orders',orderId),cashRef=doc(db,'cashCollections',orderId);
- try{await runTransaction(db,async tx=>{const os=await tx.get(orderRef),cs=await tx.get(cashRef);if(!os.exists())throw new Error('Order পাওয়া যায়নি');const od=os.data(),old=cs.exists()?Number(cs.data().collectedAmount||0):Number(od.cashCollectedAmount||0),next=old+amount,total=Number(od.total||0);if(next>total+0.001)throw new Error('Collected amount order total-এর চেয়ে বেশি হতে পারবে না।');const record={orderId,invoiceNo:od.invoiceNo||orderId,customer:od.customer||'',totalAmount:total,collectedAmount:next,dueAmount:Math.max(0,total-next),collector,updatedAt:new Date().toISOString(),lastCollectionAmount:amount,lastCollectedAt:new Date().toISOString()};tx.set(cashRef,record,{merge:true});tx.update(orderRef,{cashCollectedAmount:next,cashCollectionStatus:next>=total?'Paid':'Partial',cashCollector:collector,cashCollectedAt:new Date().toISOString()});});await syncSheetsEvent({type:'CASH_COLLECTION',date:today(),reference:order.invoiceNo||orderId,customer:order.customer,amount});toast('Cash Collection সংরক্ষণ হয়েছে।');}catch(e){toast('Cash save হয়নি: '+e.message);}
-};
-
-window.renderStock=()=>{
- const q=($('stockSearch')?.value||'').toLowerCase(),from=$('stockFrom')?.value||'',to=$('stockTo')?.value||'';
- const low=products.filter(p=>Number(p.stock||0)<=2);$('lowStockList').innerHTML=low.length?low.map(p=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf1f5"><span><b>${esc(p.name)}</b> · Stock ${Number(p.stock||0)}</span><button class="btn green sm" onclick="quickPurchase('${p.id}')">Purchase Now</button></div>`).join(''):'<div class="dim">কোনো Low Stock পণ্য নেই।</div>';
- const inv=products.filter(p=>[p.name,p.category].join(' ').toLowerCase().includes(q));$('stockTable').innerHTML=inv.length?inv.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.category||'')}</td><td><b>${Number(p.stock||0)}</b></td><td><span class="status ${isActive(p)?'on':'off'}">${isActive(p)?'Active':'Inactive'}</span></td><td><button class="btn blue sm" onclick="quickPurchase('${p.id}')">Purchase Now</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">কোনো Product নেই।</td></tr>';
- const events=stockEvents.filter(t=>inDateRange(t.date||t.createdAt,from,to)).filter(t=>[t.type,t.productName,t.reference].join(' ').toLowerCase().includes(q));$('stockEventsTable').innerHTML=events.length?events.map(t=>`<tr><td>${esc(normalDate(t.date||t.createdAt))}</td><td>${esc(t.type||'')}</td><td>${esc(t.productName||'')}</td><td>${esc(t.reference||'')}</td><td>${Number(t.qtyIn||0)}</td><td>${Number(t.qtyOut||0)}</td><td>${t.currentStock??'—'}</td><td>${money(t.amount||0)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">এই তারিখে Stock Movement নেই।</td></tr>';
-};
-
-window.renderSell=()=>{const q=($('sellSearch')?.value||'').toLowerCase(),from=$('sellFrom')?.value||'',to=$('sellTo')?.value||'';const rows=orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)).filter(o=>[o.invoiceNo,o.customer,o.phone,o.deliveryStaffName].join(' ').toLowerCase().includes(q));const total=rows.reduce((s,o)=>s+Number(o.total||0),0),cash=rows.reduce((s,o)=>s+Number(o.cashCollectedAmount||0),0);$('sellCount').textContent=rows.length;$('sellAmount').textContent=money(total);$('sellCash').textContent=money(cash);$('sellList').innerHTML=rows.length?rows.map(o=>orderCard(o,`<div class="form-actions"><button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice</button></div>`)).join(''):'<div class="panel empty">এই তারিখে Sell record নেই।</div>';};
-window.quickPurchase=id=>{showPage('purchasesPage');populatePurchaseProducts();$('purchaseProduct').value=id;};
-window.populatePurchaseProducts=()=>{$('purchaseProduct').innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${Number(p.stock||0)}</option>`).join('')||'<option value="">No products</option>';};
-$('purchaseDate').value=today();
-window.savePurchase=async()=>{
- const id=$('purchaseProduct').value,p=products.find(x=>x.id===id),qty=Number($('purchaseQty').value||0),company=$('purchaseCompany').value.trim(),paid=Number($('purchasePaid').value||0),date=$('purchaseDate').value||today();
- if(!p||!Number.isInteger(qty)||qty<1||!company||paid<=0)return toast('Product, quantity, Company Name ও Paid Amount পূরণ করুন।');
- const invoiceNo='PUR-'+Date.now().toString().slice(-8),item={id:p.id,name:p.name,mrp:Number(p.mrp??p.price??0),qty};
- try{await addDoc(collection(db,'purchases'),{invoiceNo,company,date,items:[item],totalMrp:item.mrp*qty,collectedAmount:paid,createdAt:new Date().toISOString()});await updateDoc(doc(db,'products',p.id),{stock:increment(qty)});await addDoc(collection(db,'stockTransactions'),{date,type:'PURCHASE',productId:p.id,productName:p.name,reference:invoiceNo,qtyIn:qty,qtyOut:0,amount:paid,currentStock:Number(p.stock||0)+qty,createdAt:new Date().toISOString()});await syncSheetsEvent({type:'PURCHASE',date,productName:p.name,reference:invoiceNo,qtyIn:qty,amount:paid,company});$('purchaseQty').value='1';$('purchaseCompany').value='';$('purchasePaid').value='';toast('Purchase save ও stock update হয়েছে।');}catch(e){toast('Purchase save হয়নি: '+e.message);}
-};
-window.renderPurchases=()=>{const q=($('purchaseSearch')?.value||'').toLowerCase(),from=$('purchaseFrom')?.value||'',to=$('purchaseTo')?.value||'';const rows=purchases.filter(p=>[p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q)).filter(p=>inDateRange(p.date||p.createdAt,from,to));$('purchaseTable').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.date||'')}</td><td>${esc(p.invoiceNo||p.id)}</td><td>${esc(p.company||'')}</td><td>${(p.items||[]).map(i=>`${esc(i.name)} × ${Number(i.qty||1)}`).join(', ')}</td><td>${money(p.collectedAmount)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">কোনো Purchase record নেই।</td></tr>';};
-
-window.renderReturns=()=>{const q=($('returnSearch')?.value||'').toLowerCase(),from=$('returnFrom')?.value||'',to=$('returnTo')?.value||'';const rows=returnsData.filter(r=>[r.id,r.orderId,r.invoiceNo,r.medicineName,r.deliveryStaffName,r.customer].join(' ').toLowerCase().includes(q)).filter(r=>inDateRange(r.createdAt,from,to));$('returnsList').innerHTML=rows.length?rows.map(r=>`<article class="order-card"><div class="order-top"><div><b>Return ID: ${esc(r.returnId||r.id)}</b> · ${esc(r.medicineName||'Medicine')} · Qty ${Number(r.qty||0)}<div class="dim" style="font-size:.8rem">Order: ${esc(r.invoiceNo||r.orderId||'')} · ${esc(r.deliveryStaffName||'')} · ${esc(r.createdAt||'')}</div></div><div>${r.status==='Approved'?'<span class="status on">Approved / Restocked</span>':`<button class="btn green sm" onclick="approveReturn('${r.id}')">Approve & Restock</button>`}</div></div></article>`).join(''):'<div class="panel empty">কোনো Return Medicine request নেই।</div>';};
-window.approveReturn=async id=>{
- const r=returnsData.find(x=>x.id===id);if(!r||r.status==='Approved')return;
- const p=products.find(x=>x.id===r.productId)||products.find(x=>x.name===r.medicineName);let didApprove=false;
- try{
-  if(p)await runTransaction(db,async tx=>{const rr=doc(db,'returns',id),pr=doc(db,'products',p.id),rs=await tx.get(rr),ps=await tx.get(pr);if(!rs.exists()||rs.data().status==='Approved')return;if(ps.exists())tx.update(pr,{stock:Number(ps.data().stock||0)+Number(r.qty||0)});tx.update(rr,{status:'Approved',returnId:r.returnId||r.id,approvedAt:new Date().toISOString()});didApprove=true;});
-  else {await updateDoc(doc(db,'returns',id),{status:'Approved',approvedAt:new Date().toISOString(),stockNote:'Product record not found; no stock update'});didApprove=true;}
-  if(p&&didApprove){await addDoc(collection(db,'stockTransactions'),{date:today(),type:'RETURN',productId:p.id,productName:p.name,reference:r.returnId||id,qtyIn:Number(r.qty||0),qtyOut:0,currentStock:Number(p.stock||0)+Number(r.qty||0),createdAt:new Date().toISOString()});await syncSheetsEvent({type:'RETURN',returnId:r.returnId||id,productName:p.name,qtyIn:Number(r.qty||0),date:today()});}
-  toast(didApprove?'Return approval complete.':'Return was already approved.');
- }catch(e){toast('Return approve হয়নি: '+e.message);}
-};
-
-window.saveSheetsUrl=async()=>{const url=$('sheetsUrl')?.value.trim()||'';if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(url))return toast('সঠিক Google Apps Script Web App URL দিন।');try{await setDoc(doc(db,'settings','integrations'),{sheetsWebAppUrl:url,updatedAt:new Date().toISOString()},{merge:true});sheetsWebAppUrl=url;$('sheetsStatus').textContent=url?'Google Sheets URL saved.':'Google Sheets Sync বন্ধ।';toast('Sheets URL সংরক্ষণ হয়েছে।');}catch(e){toast('URL save হয়নি: '+e.message);}};
-window.testSheetsUrl=async()=>{if(!sheetsWebAppUrl)return toast('আগে Google Sheets URL Save করুন।');await syncSheetsEvent({type:'TEST',date:today(),reference:'MDH-SHEETS-TEST'});toast('Test sync request পাঠানো হয়েছে। Sheet-এ TEST row পরীক্ষা করুন।');};
-async function syncSheetsEvent(event){if(!sheetsWebAppUrl)return;if($('sheetsStatus'))$('sheetsStatus').textContent='Google Sheets sync request পাঠানো হচ্ছে...';try{await fetch(sheetsWebAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...event,source:'Meghna Drug House',date:event.date||new Date().toISOString(),sentAt:new Date().toISOString()})});if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets sync request পাঠানো হয়েছে · '+new Date().toLocaleString('en-GB');}catch(e){if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets Sync Error: '+e.message;}}
-
-window.renderReports=()=>{const q=($('reportSearch')?.value||'').toLowerCase(),from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'';const events=stockEvents.filter(t=>inDateRange(t.date||t.createdAt,from,to)).filter(t=>[t.type,t.productName,t.reference].join(' ').toLowerCase().includes(q));const delivered=orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)&&[o.invoiceNo,o.customer,o.phone].join(' ').toLowerCase().includes(q));const pur=purchases.filter(p=>inDateRange(p.date||p.createdAt,from,to)&&[p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q));$('reportEvents').textContent=events.length;$('reportDelivered').textContent=delivered.length;$('reportPurchases').textContent=pur.length;const sums={};delivered.forEach(o=>{const key=normalDate(o.deliveredAt||o.createdAt).slice(0,7);sums[key]=(sums[key]||0)+Number(o.total||0);});$('monthlyTotals').innerHTML=Object.keys(sums).sort().reverse().map(k=>`<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf1f5"><b>${k}</b><b>${money(sums[k])}</b></div>`).join('')||'<div class="dim">এই date range-এ Delivered order নেই।</div>';};
-window.exportLedger=()=>{
- const active=document.querySelector('.page.active')?.id||'reportsPage';let from='',to='',q='';
- if(active==='sellPage'){from=$('sellFrom')?.value||'';to=$('sellTo')?.value||'';q=($('sellSearch')?.value||'').toLowerCase();}
- else if(active==='purchasesPage'){from=$('purchaseFrom')?.value||'';to=$('purchaseTo')?.value||'';q=($('purchaseSearch')?.value||'').toLowerCase();}
- else if(active==='stockPage'){from=$('stockFrom')?.value||'';to=$('stockTo')?.value||'';q=($('stockSearch')?.value||'').toLowerCase();}
- else if(active==='cashPage'){from=$('cashFrom')?.value||'';to=$('cashTo')?.value||'';q=($('cashSearch')?.value||'').toLowerCase();}
- else if(active==='returnsPage'){from=$('returnFrom')?.value||'';to=$('returnTo')?.value||'';q=($('returnSearch')?.value||'').toLowerCase();}
- else {from=$('reportFrom')?.value||'';to=$('reportTo')?.value||'';q=($('reportSearch')?.value||'').toLowerCase();}
- const quote=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',');
- const lines=[quote(['DATE','TRANSACTION','PRODUCT / CUSTOMER','REFERENCE','QTY IN','QTY OUT','CURRENT STOCK','AMOUNT BDT','DETAIL'])];
- const add=(a)=>lines.push(quote(a));
- const include=(text)=>String(text||'').toLowerCase().includes(q);
- if(['reportsPage','stockPage'].includes(active))stockEvents.filter(t=>inDateRange(t.date||t.createdAt,from,to)).filter(t=>include([t.type,t.productName,t.reference].join(' '))).forEach(t=>add([t.date||t.createdAt||'',t.type||'',t.productName||'',t.reference||'',t.qtyIn||0,t.qtyOut||0,t.currentStock??'',t.amount||0,'Stock Ledger']));
- if(['reportsPage','sellPage'].includes(active))orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)).filter(o=>include([o.invoiceNo,o.customer,o.phone,o.deliveryStaffName].join(' '))).forEach(o=>add([o.deliveredAt||o.createdAt,'SELL',o.customer,o.invoiceNo||o.id,'','','',o.total||0,'Cash: '+(o.cashCollectedAmount||0)+'; Delivery Man: '+(o.deliveryStaffName||'')+'; ID: '+(o.deliveryStaffID||o.deliveryStaffId||'')]));
- if(['reportsPage','purchasesPage'].includes(active))purchases.filter(p=>inDateRange(p.date||p.createdAt,from,to)).filter(p=>include([p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' '))).forEach(p=>add([p.date||p.createdAt,'PURCHASE',p.company,p.invoiceNo||p.id,'','','',p.collectedAmount||0,(p.items||[]).map(i=>i.name+' x '+i.qty).join('; ')]));
- if(['reportsPage','cashPage'].includes(active)){cashReceipts.filter(r=>inDateRange(r.receivedAt||r.createdAt,from,to)).filter(r=>include([r.staffName,r.staffId,r.receivedBy].join(' '))).forEach(r=>add([r.receivedAt,'CASH RECEIVED',r.staffName,r.staffId,'','','',r.amount||0,'Received By: '+(r.receivedBy||'Admin')]));}
- if(['reportsPage','returnsPage'].includes(active))returnsData.filter(r=>inDateRange(r.createdAt,from,to)).filter(r=>include([r.returnId,r.invoiceNo,r.medicineName,r.deliveryStaffName].join(' '))).forEach(r=>add([r.createdAt,'RETURN',r.medicineName,r.returnId||r.id,r.qty||0,0,'',0,'Order: '+(r.invoiceNo||r.orderId)+'; Status: '+(r.status||'Pending')]));
- if(!q&&['reportsPage','stockPage'].includes(active))products.forEach(p=>add([today(),'CLOSING STOCK',p.name||'',p.id,0,0,Number(p.stock||0),0,'Current Stock']));
- const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Meghna_Drug_House_'+active.replace('Page','')+'_Report_'+(from||'all')+'_'+(to||'all')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-};
-
-$('authPhotoFile')?.addEventListener('change',e=>{
- const file=e.target.files&&e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=ev=>{
-  uploadedAuthPhotoDataUrl=String(ev.target?.result||'');
-  if($('authPic'))$('authPic').value='';
- };
- reader.readAsDataURL(file);
-});
-
-$('authorizeForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const name=$('authName').value.trim(),post=$('authPost').value.trim(),urlPic=$('authPic').value.trim();
- const pic=uploadedAuthPhotoDataUrl||urlPic;
- if(!name||!post)return toast('Name ও designation দিন।');
- const next=[...authorizeProfiles];
- const profile={name,post,pic};
- if(editingAuthorizeIndex>=0)next[editingAuthorizeIndex]=profile;else next.push(profile);
- try{
-  await setDoc(doc(db,'settings','authorize'),{profiles:next,updatedAt:new Date().toISOString()});
-  editingAuthorizeIndex=-1;uploadedAuthPhotoDataUrl='';$('authorizeForm').reset();
- }catch(err){toast('Save হয়নি: '+err.message);}
-});
-window.renderAuthorize=()=>{$('authorizeList').innerHTML=authorizeProfiles.length?authorizeProfiles.map((p,i)=>`<div class="order-card"><div class="row">${p.pic?`<img src="${esc(p.pic)}" alt="Authorize" style="width:64px;height:64px;object-fit:cover;border-radius:50%" onerror="this.style.display='none'">`:''}<div style="flex:1"><b>${esc(p.name)}</b><div class="dim">${esc(p.post)}</div></div><button class="btn blue sm" onclick="editAuthorize(${i})">Edit</button><button class="btn red sm" onclick="deleteAuthorize(${i})">Delete</button></div></div>`).join(''):'<div class="dim">কোনো Authorize Profile নেই।</div>';};
-window.editAuthorize=i=>{const p=authorizeProfiles[i];if(!p)return;$('authName').value=p.name||'';$('authPost').value=p.post||'';$('authPic').value=p.pic&&!p.pic.startsWith('data:')?p.pic:'';uploadedAuthPhotoDataUrl=p.pic&&p.pic.startsWith('data:')?p.pic:'';editingAuthorizeIndex=i;};
-window.deleteAuthorize=async i=>{if(!confirm('Authorize profile delete করবেন?'))return;const next=authorizeProfiles.filter((_,x)=>x!==i);try{await setDoc(doc(db,'settings','authorize'),{profiles:next,updatedAt:new Date().toISOString()});}catch(e){toast(e.message);}};
-
-calcProductPrices();
-</script>
 </body>
 </html>
