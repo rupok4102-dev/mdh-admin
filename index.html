@@ -128,7 +128,7 @@
             <div class="field hide" id="productStockModeWrap"><label for="productStockMode">Edit Stock Option</label><select id="productStockMode" onchange="syncProductStockMode()"><option value="add">Add Stock to Current</option><option value="set">Set Total Stock</option></select><button class="btn red sm" type="button" style="margin-top:8px" onclick="setProductStockZeroNow()">Set Stock to 0 (Save Now)</button><small class="help">Add Stock আগের পরিমাণের সঙ্গে যোগ করবে। Set Total Stock দিলে নতুন মোট Stock বসবে; 0-ও দেওয়া যাবে।</small></div>
           </div>
           <div class="form-grid" style="margin-top:13px">
-            <div class="field" style="grid-column:1/-1"><label for="productImageUrl">Product Image URL</label><input id="productImageUrl" type="url" inputmode="url" placeholder="https://example.com/medicine.jpg" autocomplete="url" spellcheck="false"><small class="help">সঠিক ছবির Direct URL বসালে নিচে Preview দেখাবে এবং Save করলে Product List-এ ছবিটি আসবে। Google Drive share link-ও চেষ্টা করা হবে।</small><button class="btn alt sm" type="button" onclick="setProductImagePreview(document.getElementById('productImageUrl').value)">Preview Image URL</button></div>
+            <div class="field" style="grid-column:1/-1"><label for="productImageUrl">Product Image URL</label><input id="productImageUrl" type="text" inputmode="url" placeholder="https://example.com/medicine.jpg" autocomplete="url" spellcheck="false"><small class="help">সঠিক ছবির Direct URL বসালে নিচে Preview দেখাবে এবং Save করলে Product List-এ ছবিটি আসবে। Google Drive share link-ও চেষ্টা করা হবে।</small><button class="btn alt sm" type="button" onclick="setProductImagePreview(document.getElementById('productImageUrl').value)">Preview Image URL</button></div>
             <div class="field" style="grid-column:1/-1"><label>Image Preview</label><div id="productImagePreview" class="product-image-preview" aria-live="polite">Image Preview</div></div>
           </div>
           <div class="notice" style="margin-top:14px">Add Product-এ Opening Stock দিন। Edit Product-এ Add Stock Qty দিয়ে Stock যোগ করুন অথবা Set Total Stock দিয়ে মোট Stock নির্ধারণ করুন; Set Stock-এ 0 দেওয়া যাবে। Purchase করলেও Stock বাড়বে। সব Quantity নির্বাচিত Unit অনুযায়ী থাকবে।</div>
@@ -325,24 +325,26 @@ window.prepareZeroStock=()=>{
 };
 window.setProductStockZeroNow=async()=>{
  const productId=$('productId')?.value;
+ if(!isAdmin||!auth.currentUser||!ADMIN_UIDS.has(auth.currentUser.uid))return toast('অনুমোদিত Admin Login প্রয়োজন।');
  if(!productId)return toast('আগে Product List থেকে Edit খুলুন।');
  const product=products.find(x=>x.id===productId);
  if(!product)return toast('Product পাওয়া যায়নি। Refresh করে আবার Edit খুলুন।');
  const current=Number(product.stock||0);
  if(current===0){$('productStockMode').value='set';$('productStockQty').value='0';window.syncProductStockMode();return toast('এই Product-এর Stock আগেই 0 আছে।');}
- if(!confirm(`${product.name} এর Stock ${current} থেকে 0 করবেন? এই পরিবর্তন সঙ্গে সঙ্গে Save হবে।`))return;
+ if(!confirm(`${product.name} এর Stock ${current} থেকে 0 করবেন?`))return;
  const now=new Date().toISOString();
  const button=document.querySelector('#productStockModeWrap button[onclick="setProductStockZeroNow()"]');
  if(button)button.disabled=true;
  try{
-  await updateDoc(doc(db,'products',productId),{stock:0,updatedAt:now});
+  const productRef=doc(db,'products',productId);
+  await updateDoc(productRef,{stock:0,updatedAt:now});
   product.stock=0;product.updatedAt=now;
   $('productStockMode').value='set';$('productStockQty').value='0';window.syncProductStockMode();
-  $('productStockHelp').textContent='Stock এখন 0 '+productUnitLabel(product)+'. Save Now সম্পন্ন হয়েছে।';
-  try{await addDoc(collection(db,'stockTransactions'),{date:now,type:'MANUAL_STOCK_ZERO',productId,productName:product.name||'',reference:'Product Edit / Set Stock 0',qtyIn:0,qtyOut:current,currentStock:0,unitType:productUnitLabel(product),createdAt:now,createdBy:auth.currentUser?.uid||''});}
-  catch(logErr){console.warn('Stock 0 saved; optional stock history log could not be saved:',logErr);}
-  renderProductsTable();toast(`${product.name}: Stock ${current} থেকে 0 করা হয়েছে।`);
- }catch(err){console.error(err);toast('Stock 0 Save হয়নি: '+(err.message||err));}
+  $('productStockHelp').textContent='Stock এখন 0 '+productUnitLabel(product)+'. Firebase-এ Save হয়েছে।';
+  try{await addDoc(collection(db,'stockTransactions'),{date:now,type:'MANUAL_STOCK_ZERO',productId,productName:product.name||'',reference:'Product Edit / Set Stock 0',qtyIn:0,qtyOut:current,currentStock:0,unitType:productUnitLabel(product),createdAt:now,createdBy:auth.currentUser.uid});}
+  catch(logErr){console.warn('Stock 0 saved; optional stock history log failed:',logErr);}
+  renderProductsTable();renderStock();toast(`${product.name}: Stock ${current} থেকে 0 করা হয়েছে।`);
+ }catch(err){console.error('Set stock zero failed:',err);toast('Stock 0 Save হয়নি: '+(err?.message||err));}
  finally{if(button)button.disabled=false;}
 };
 window.toggleProductStripDisplay=()=>window.syncProductUnitControls();
@@ -605,9 +607,9 @@ function setProductImagePreview(rawUrl){
  img.src=value;box.appendChild(img);
 }
 window.setProductImagePreview=setProductImagePreview;
-['input','change','paste','blur'].forEach(eventName=>$('productImageUrl')?.addEventListener(eventName,e=>{
-  const value=e.target.value; if(eventName==='paste')setTimeout(()=>setProductImagePreview($('productImageUrl')?.value||''),0);else setProductImagePreview(value);
-}));
+$('productImageUrl')?.addEventListener('input',e=>setProductImagePreview(e.target.value));
+$('productImageUrl')?.addEventListener('change',e=>setProductImagePreview(e.target.value));
+$('productImageUrl')?.addEventListener('paste',()=>setTimeout(()=>setProductImagePreview($('productImageUrl')?.value||''),0));
 ['productMrp','productDiscount'].forEach(id=>$(id)?.addEventListener('input',calcProductPrices));
 function resetProductForm(){
  $('productForm').reset();$('productId').value='';$('productDiscount').value='0';$('productStockQty').value='0';$('productUnitType').value='Single';if($('productStockMode'))$('productStockMode').value='add';$('productShowStrip').checked=false;$('productImageUrl').value='';setProductImagePreview('');window.syncProductUnitControls();$('productFormTitle').textContent='＋ Add Product';$('productSaveBtn').textContent='Save Product';$('productFormMsg').textContent='';calcProductPrices();
@@ -622,41 +624,49 @@ $('productForm').addEventListener('submit',async e=>{
  const mrp=Number($('productMrp').value);
  const discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0)));
  const unitType=PRODUCT_UNITS.includes($('productUnitType')?.value)?$('productUnitType').value:'Single';
- const stockRaw=$('productStockQty')?.value;
+ const stockRaw=String($('productStockQty')?.value ?? '0').trim();
  const stockQty=stockRaw===''?0:Number(stockRaw);
- const imageRaw=$('productImageUrl')?.value.trim()||'';
+ const imageRaw=String($('productImageUrl')?.value ?? '').trim();
  const imageUrl=normalizeProductImageUrl(imageRaw);
+ const id=String($('productId')?.value||'').trim();
+ const stockMode=$('productStockMode')?.value==='set'?'set':'add';
  if(!name||!category||!Number.isFinite(mrp)||mrp<=0){toast('Product Name, Category ও সঠিক MRP দিন।');return;}
  if(!Number.isSafeInteger(stockQty)||stockQty<0){toast('Stock Quantity শূন্য বা ধনাত্মক পূর্ণসংখ্যা দিন।');return;}
- if(imageRaw&&!imageUrl){toast('Product Image URL সঠিক http:// অথবা https:// URL হতে হবে।');return;}
- const id=$('productId').value.trim();
- const now=new Date().toISOString();
- const stockMode=$('productStockMode')?.value==='set'?'set':'add';
+ if(imageRaw&&!imageUrl){toast('Image URL গ্রহণ করা যায়নি। সম্পূর্ণ https:// URL দিন।');return;}
  if(id&&stockMode==='set'&&stockQty===0){
   const current=Number(products.find(p=>p.id===id)?.stock||0);
   if(current>0&&!confirm(`${name} এর বর্তমান Stock ${current} থেকে 0 করবেন?`))return;
  }
+ const now=new Date().toISOString();
+ const oldProduct=id?products.find(p=>p.id===id):null;
+ // Blank image URL while editing means keep the previously saved image; paste a new URL to replace it.
+ const finalImageUrl=imageUrl || (id?productImageOf(oldProduct||{}):'');
  const payload={
-  name,category,mrp,stripPrice:null,stripMrp:mrp,discount,stripDiscount:discount,
+  name,category,mrp,stripMrp:mrp,discount,stripDiscount:discount,
   price:Number((mrp*(1-discount/100)).toFixed(2)),
   unitType,displayUnit:unitType,stockUnit:unitType,unitManuallySet:true,unitSelectionExplicit:true,
-  showStripPricing:false,image:imageUrl,imageUrl:imageUrl,imageURL:imageUrl,updatedAt:now
+  showStripPricing:false,image:finalImageUrl,imageUrl:finalImageUrl,imageURL:finalImageUrl,photoURL:finalImageUrl,
+  status:oldProduct?.status||'Active',active:oldProduct?.active!==false,isActive:oldProduct?.isActive!==false,
+  updatedAt:now
  };
  const btn=$('productSaveBtn');
  const msg=$('productFormMsg');
+ if(!btn)return toast('Save button পাওয়া যায়নি। Page reload করে আবার চেষ্টা করুন।');
  btn.disabled=true;btn.textContent=id?'Updating...':'Saving...';
  if(msg)msg.textContent='';
  try{
-  let oldStock=0,nextStock=stockQty;
+  let oldStock=0,nextStock=stockQty,productId=id;
   if(id){
    const productRef=doc(db,'products',id);
-   await runTransaction(db,async tx=>{
-    const snap=await tx.get(productRef);
-    if(!snap.exists())throw new Error('Product পাওয়া যায়নি। Product List refresh করে আবার Edit খুলুন।');
-    oldStock=Number(snap.data().stock||0);
-    nextStock=stockMode==='set'?stockQty:oldStock+stockQty;
-    tx.update(productRef,{...payload,stock:nextStock});
-   });
+   // Read fresh stock, then perform one direct update. The separate history log is best-effort
+   // so a history-rule mismatch cannot cancel the actual Product edit or stock update.
+   const fresh=await getDoc(productRef);
+   if(!fresh.exists())throw new Error('Product পাওয়া যায়নি। Product List refresh করে আবার Edit খুলুন।');
+   oldStock=Number(fresh.data().stock||0);
+   nextStock=stockMode==='set'?stockQty:oldStock+stockQty;
+   await updateDoc(productRef,{...payload,stock:nextStock});
+   const updated={id,...fresh.data(),...payload,stock:nextStock};
+   const ix=products.findIndex(p=>p.id===id);if(ix>=0)products[ix]=updated;else products.push(updated);
    const delta=nextStock-oldStock;
    if(delta!==0){
     try{await addDoc(collection(db,'stockTransactions'),{
@@ -664,34 +674,30 @@ $('productForm').addEventListener('submit',async e=>{
      productId:id,productName:name,reference:stockMode==='set'?'Product Edit / Set Total Stock':'Product Edit / Add Stock',
      qtyIn:Math.max(0,delta),qtyOut:Math.max(0,-delta),currentStock:nextStock,unitType,
      createdAt:now,createdBy:auth.currentUser.uid
-    });}catch(logErr){console.warn('Stock saved but optional stock history log failed:',logErr);}
+    });}catch(logErr){console.warn('Product/Stock saved; optional stock history log failed:',logErr);}
    }
-   const updated=products.find(p=>p.id===id);
-   if(updated)Object.assign(updated,payload,{stock:nextStock});
    toast(stockMode==='set'?`Product Update হয়েছে। Stock ${oldStock} থেকে ${nextStock} ${unitType} হয়েছে।`:
     `Product Update হয়েছে। Stock ${stockQty} ${unitType} যোগ হয়েছে। নতুন Stock ${nextStock}।`);
   }else{
-   const productRef=doc(collection(db,'products'));
-   await setDoc(productRef,{...payload,stock:stockQty,status:'Active',active:true,isActive:true,createdAt:now});
+   const productRef=doc(collection(db,'products'));productId=productRef.id;
+   await setDoc(productRef,{...payload,stock:stockQty,createdAt:now});
+   products.push({id:productId,...payload,stock:stockQty,createdAt:now});
    if(stockQty>0){
     try{await addDoc(collection(db,'stockTransactions'),{
-     date:now,type:'OPENING_STOCK',productId:productRef.id,productName:name,
-     reference:'Add Product / Opening Stock',qtyIn:stockQty,qtyOut:0,currentStock:stockQty,
-     unitType,createdAt:now,createdBy:auth.currentUser.uid
-    });}catch(logErr){console.warn('Product saved but optional opening stock history log failed:',logErr);}
+     date:now,type:'OPENING_STOCK',productId,productName:name,reference:'Add Product / Opening Stock',
+     qtyIn:stockQty,qtyOut:0,currentStock:stockQty,unitType,createdAt:now,createdBy:auth.currentUser.uid
+    });}catch(logErr){console.warn('Product saved; optional opening stock history log failed:',logErr);}
    }
-   toast(`Product তৈরি হয়েছে। Image URL ${imageUrl?'সংরক্ষিত হয়েছে':'দেওয়া হয়নি'}; Opening Stock ${stockQty} ${unitType}।`);
+   toast(`Product তৈরি হয়েছে। ${finalImageUrl?'Image URL সংরক্ষিত':'Image URL দেওয়া হয়নি'}; Opening Stock ${stockQty} ${unitType}।`);
   }
-  resetProductForm();
-  showPage('productsPage');
-  renderProductsTable();
+  resetProductForm();showPage('productsPage');renderProductsTable();renderCategories();renderStock();renderDashboardSummary();
  }catch(err){
   console.error('Product Add/Edit failed:',err);
-  const detail=err?.code==='permission-denied'?' Firebase Rules-এ Admin UID-এর products create/update permission পরীক্ষা করুন.':(err?.message||String(err));
+  const detail=err?.code==='permission-denied'?' Firebase Rules-এ Admin UID-এর products create/update permission নেই বা বর্তমান Login UID অনুমোদিত নয়.':(err?.message||String(err));
   if(msg)msg.textContent='Save হয়নি: '+detail;
   toast('Product save / Edit হয়নি: '+detail);
  }finally{
-  btn.disabled=false;btn.textContent=$('productId').value?'Update Product':'Save Product';
+  btn.disabled=false;btn.textContent=$('productId')?.value?'Update Product':'Save Product';
  }
 });
 window.editProduct=id=>{
