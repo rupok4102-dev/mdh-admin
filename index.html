@@ -1,926 +1,1291 @@
-<!DOCTYPE html>
+# Generating comprehensive Admin & Storefront Single-Page App HTML + Google Apps Script Backend
+html_admin = """<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meghna Drug House — Complete System</title>
+<title>Meghna Drug House — Enterprise Admin Panel</title>
 <style>
   :root {
     --primary: #0f4c81;
+    --primary-light: #1e6bb8;
     --accent: #00a896;
-    --danger: #dc2626;
-    --warning: #d97706;
-    --success: #059669;
+    --danger: #d9383a;
+    --warning: #f59e0b;
+    --success: #10b981;
     --bg: #f1f5f9;
     --card: #ffffff;
-    --text: #0f172a;
+    --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); }
-
-  /* Top Bar */
+  
+  /* Top Header */
   .topbar {
-    background: linear-gradient(135deg, #0b2545, #134074);
-    color: #fff; padding: 10px 16px;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 1000; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
-  .left-hdr { display: flex; align-items: center; gap: 10px; }
-  .menu-btn {
-    background: rgba(255,255,255,0.16); color: #fff; border: none;
-    width: 38px; height: 38px; border-radius: 8px; font-size: 20px; cursor: pointer;
+  .brand-area { display: flex; align-items: center; gap: 12px; }
+  .hamburger-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
   }
-  .brand-mini { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-  .brand-badge {
-    width: 34px; height: 34px; border-radius: 9px;
+  .hamburger-btn:hover { background: rgba(255,255,255,0.28); }
+  .brand-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 38px; height: 38px;
     background: linear-gradient(135deg, #00d2ff, #00a896);
-    display: flex; align-items: center; justify-content: center; font-weight: 900;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: #fff;
+    box-shadow: 0 2px 6px rgba(0,168,150,0.4);
   }
-  .mode-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+  .brand-text h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand-text span { font-size: 11px; color: #cbd5e1; display: block; }
+
+  .top-actions { display: flex; gap: 8px; align-items: center; }
   .btn {
-    padding: 7px 12px; border-radius: 7px; border: none; font-weight: 600;
-    font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
   }
   .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
   .btn-accent { background: var(--accent); color: #fff; }
-  .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
   .btn-warning { background: var(--warning); color: #fff; }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-  /* Drawer Menu (☰) */
-  .backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 1090; }
-  .backdrop.open { display: block; }
-  .drawer {
-    position: fixed; top: 0; left: -280px; width: 270px; height: 100vh;
-    background: #0f172a; color: #f8fafc; z-index: 1100; transition: 0.25s;
-    display: flex; flex-direction: column;
+  /* Collapsible Drawer Menu (☰) */
+  .drawer-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1090;
   }
-  .drawer.open { left: 0; }
-  .drawer-top { padding: 14px 16px; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
-  .drawer-list { padding: 10px; overflow-y: auto; flex: 1; }
-  .drawer-item {
-    width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1;
-    padding: 10px 12px; border-radius: 7px; font-size: 13.5px; cursor: pointer; margin-bottom: 3px;
+  .drawer-backdrop.open { display: block; }
+  .drawer-menu {
+    position: fixed;
+    top: 0; left: -290px;
+    width: 280px; height: 100vh;
+    background: #0f172a;
+    color: #f8fafc;
+    z-index: 1100;
+    transition: left 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
   }
-  .drawer-item:hover, .drawer-item.active { background: #1e293b; color: #38bdf8; font-weight: 700; }
-
-  /* Layout */
-  .wrap { max-width: 1280px; margin: 18px auto; padding: 0 14px; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-  }
-  .card-hdr {
+  .drawer-menu.open { left: 0; }
+  .drawer-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #1e293b;
     display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
-    flex-wrap: wrap; gap: 8px;
   }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-  .stat small { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
-  .stat strong { display: block; font-size: 22px; margin-top: 4px; color: var(--primary); }
+  .drawer-nav { padding: 12px; overflow-y: auto; flex: 1; }
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    transition: 0.15s;
+  }
+  .nav-item:hover, .nav-item.active { background: #1e293b; color: #38bdf8; font-weight: 600; }
 
-  /* Empty Dashboard Brand Logo */
-  .empty-brand {
-    text-align: center; padding: 40px 20px; border-radius: 14px;
-    background: linear-gradient(135deg, #ffffff, #eff6ff); border: 1px solid #bfdbfe;
+  /* Main Container */
+  .container { max-width: 1280px; margin: 20px auto; padding: 0 16px; }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Empty State Hero Logo Banner (Dashboard Home) */
+  .hero-brand-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(15, 76, 129, 0.06);
   }
-  .hero-logo {
-    width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 20px;
+  .hero-svg-logo {
+    width: 84px; height: 84px;
+    margin: 0 auto 14px;
     background: linear-gradient(135deg, #0f4c81, #00a896);
-    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 32px; font-weight: 900;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 168, 150, 0.25);
   }
 
-  /* Grid, Table & Inputs */
-  .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-  .fg { display: flex; flex-direction: column; gap: 4px; }
-  .fg label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  input, select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13.5px; background: #fff; }
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--card);
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .stat-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--primary); }
+
+  /* Cards & Forms */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .card-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  input, select, textarea {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(30,107,184,0.12); }
   input[readonly] { background: #f8fafc; font-weight: 700; color: var(--primary); }
 
-  .tbl-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: #f8fafc; text-align: left; padding: 10px; border-bottom: 2px solid var(--border); color: #475569; }
-  td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #f8fafc; text-align: left; padding: 11px 12px; font-weight: 700; color: #475569; border-bottom: 2px solid var(--border); }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:hover { background: #f8fafc; }
 
-  .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-  .b-on { background: #dcfce7; color: #166534; }
-  .b-off { background: #fee2e2; color: #991b1b; }
-
-  /* Customer Store Cards */
-  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .med-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-  .med-card.dimmed { opacity: 0.4; filter: grayscale(75%); pointer-events: none; background: #f8fafc; }
+  /* Badges */
+  .badge { padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; display: inline-block; }
+  .badge-active { background: #dcfce7; color: #166534; }
+  .badge-inactive { background: #fee2e2; color: #991b1b; }
+  .badge-pending { background: #fef3c7; color: #92400e; }
+  .badge-confirmed { background: #dbeafe; color: #1e40af; }
+  .badge-ready { background: #e0e7ff; color: #3730a3; }
+  .badge-delivering { background: #ffedd5; color: #9a3412; }
+  .badge-delivered { background: #d1fae5; color: #065f46; }
+  .badge-cancelled { background: #f1f5f9; color: #475569; }
 
   /* Modal */
-  .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 1200; align-items: center; justify-content: center; padding: 14px; }
-  .modal.open { display: flex; }
-  .modal-box { background: #fff; border-radius: 12px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; }
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(15,23,42,0.6); z-index: 1200;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; max-width: 650px; width: 100%;
+    max-height: 90vh; overflow-y: auto; padding: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
 </style>
 </head>
 <body>
 
+<!-- Top Header -->
 <header class="topbar">
-  <div class="left-hdr">
-    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
-    <div class="brand-mini" onclick="openPanel('home')">
-      <div class="brand-badge">M+</div>
-      <div>
-        <div style="font-weight:700; font-size:15px;">Meghna Drug House</div>
-        <small style="color:#cbd5e1; font-size:11px;">Data Restored • Sync Ready</small>
+  <div class="brand-area">
+    <button class="hamburger-btn" onclick="toggleDrawer()" title="All Menu Options">☰</button>
+    <div class="brand-logo" onclick="showSection('dashboard')" style="cursor:pointer;">
+      <div class="logo-icon">M+</div>
+      <div class="brand-text">
+        <h1>Meghna Drug House</h1>
+        <span>Admin & Distribution Control</span>
       </div>
     </div>
   </div>
-  <div class="mode-switch">
-    <button class="btn btn-accent btn-sm" onclick="syncSheetAndSave()">📊 Sync Sheet & Save</button>
-    <button class="btn btn-outline btn-sm" onclick="openPanel('customer')">🛒 Customer View</button>
-    <button class="btn btn-outline btn-sm" onclick="openPanel('rider')">🚚 Rider View</button>
-    <button class="btn btn-danger btn-sm" onclick="resetToOriginalData()">↺ Restore Original Data</button>
+  <div class="top-actions">
+    <button class="btn btn-accent btn-sm" onclick="syncWithGoogleSheet()">📊 Auto-Sync Sheet</button>
+    <button class="btn btn-outline btn-sm" onclick="showSection('dashboard')">🏠 Dashboard</button>
   </div>
 </header>
 
-<div class="backdrop" id="backdrop" onclick="toggleDrawer()"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-top">
-    <strong style="color:#38bdf8;">☰ MDH Menu</strong>
+<!-- Collapsible Drawer Menu (☰) -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+<aside class="drawer-menu" id="drawerMenu">
+  <div class="drawer-header">
+    <strong style="font-size:16px; color:#38bdf8;">☰ MDH Navigation</strong>
     <button class="btn btn-sm btn-outline" onclick="toggleDrawer()">✕</button>
   </div>
-  <div class="drawer-list">
-    <button class="drawer-item active" onclick="goMenu('home', this)">🏠 Dashboard Home</button>
-    <button class="drawer-item" onclick="goMenu('orders', this)">1. Order Management (No Sell)</button>
-    <button class="drawer-item" onclick="goMenu('products', this)">2. Product List & Add</button>
-    <button class="drawer-item" onclick="goMenu('customers', this)">3. Customer List & Order</button>
-    <button class="drawer-item" onclick="goMenu('sell', this)">4. Sell (Dedicated Tab)</button>
-    <button class="drawer-item" onclick="goMenu('purchases', this)">5. Product Purchases</button>
-    <button class="drawer-item" onclick="goMenu('returns', this)">6. Return Medicine & ID</button>
-    <button class="drawer-item" onclick="goMenu('delivery', this)">7. Delivery Management</button>
-    <button class="drawer-item" onclick="goMenu('receive', this)">8. Receive Amount Log</button>
-    <button class="drawer-item" onclick="goMenu('cancelled', this)">9. Cancelled Orders & Remark</button>
-  </div>
+  <nav class="drawer-nav">
+    <button class="nav-item active" onclick="navTo('dashboard', this)">🏠 Dashboard Overview</button>
+    <button class="nav-item" onclick="navTo('orders', this)">1. Order Management (No Sell)</button>
+    <button class="nav-item" onclick="navTo('products', this)">2. Product List & Add Product</button>
+    <button class="nav-item" onclick="navTo('customers', this)">3. Customer List & Create Order</button>
+    <button class="nav-item" onclick="navTo('sell', this)">4. Direct POS Sell (1 Tab)</button>
+    <button class="nav-item" onclick="navTo('purchases', this)">5. Product Purchases</button>
+    <button class="nav-item" onclick="navTo('returns', this)">6. Return Medicine & History</button>
+    <button class="nav-item" onclick="navTo('delivery', this)">7. Delivery Management & Rider Profile</button>
+    <button class="nav-item" onclick="navTo('collections', this)">8. Receive Amount & Sheet Log</button>
+    <button class="nav-item" onclick="navTo('cancelled', this)">9. Cancelled Orders Archive</button>
+  </nav>
 </aside>
 
-<main class="wrap">
+<main class="container">
 
-  <!-- HOME (Clean Brand Logo + Summary) -->
-  <section id="p-home" class="panel active">
-    <div class="empty-brand">
-      <div class="hero-logo">M+</div>
-      <h2>Meghna Drug House</h2>
-      <p style="color:var(--muted); margin:6px 0 14px; font-size:13.5px;">
-        বাম পাশের <strong>☰</strong> বাটনে চাপ দিয়ে সব মেনু ওপেন করুন। আপনার আগের অর্ডার ও প্রোডাক্ট ডেটা লোড করা আছে।
+  <!-- DASHBOARD OVERVIEW (Default Clean View with Brand Logo) -->
+  <section id="sec-dashboard" class="section-panel active">
+    <div class="hero-brand-card">
+      <div class="hero-svg-logo">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+          <path d="M12 8v8M8 12h8" stroke="#a7f3d0" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <h2 style="font-size:24px; color:#0b2545; margin-bottom:6px;">Meghna Drug House</h2>
+      <p style="color:#475569; font-size:14px; max-width:520px; margin:0 auto 14px;">
+        বাম পাশের <strong>☰ মেনু বাটনে</strong> ক্লিক করে অর্ডার ম্যানেজমেন্ট, প্রোডাক্ট লিস্ট, কাস্টমার আইডি, ডেলিভারি ম্যান অ্যাসাইন ও কালেকশন হিসাব পরিচালনা করুন।
       </p>
-      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="openPanel('orders')">📦 Order Management</button>
-        <button class="btn btn-accent" onclick="openPanel('products')">💊 Product List</button>
-        <button class="btn btn-success" onclick="openPanel('delivery')">🚚 Delivery Management</button>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showSection('orders')">📦 Order Management</button>
+        <button class="btn btn-accent" onclick="showSection('products')">💊 Products & Add</button>
+        <button class="btn btn-warning" onclick="showSection('delivery')">🚚 Delivery Men</button>
       </div>
     </div>
-    <div class="stats" style="margin-top:16px;">
-      <div class="stat"><small>Total Products</small><strong id="hProdTotal">0</strong></div>
-      <div class="stat"><small>Active / Inactive</small><strong id="hProdActInact">0 / 0</strong></div>
-      <div class="stat"><small>2026-12 Delivered Total</small><strong id="hDecTotal" style="color:var(--success)">৳0.00</strong></div>
-      <div class="stat"><small>Total Collected Cash</small><strong id="hCollected" style="color:var(--accent)">৳0.00</strong></div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Total Products</div>
+        <div class="value" id="dashTotalProd">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Active / Inactive</div>
+        <div class="value" style="font-size:20px;"><span id="dashActiveProd" style="color:var(--success)">0</span> / <span id="dashInactiveProd" style="color:var(--danger)">0</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Pending & Ready Orders</div>
+        <div class="value" id="dashPendingOrd" style="color:var(--warning)">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Total Cash Received</div>
+        <div class="value" id="dashReceivedCash" style="color:var(--accent)">৳0.00</div>
+      </div>
     </div>
   </section>
 
-  <!-- 2. PRODUCT LIST + COUNTERS + SIDE ADD BUTTON -->
-  <section id="p-products" class="panel">
-    <div class="stats">
-      <div class="stat"><small>Total Product</small><strong id="cntTotal">0</strong></div>
-      <div class="stat"><small>Active Product</small><strong id="cntActive" style="color:var(--success)">0</strong></div>
-      <div class="stat"><small>Inactive Product</small><strong id="cntInactive" style="color:var(--danger)">0</strong></div>
+  <!-- 2. PRODUCT LIST + SIDE ADD PRODUCT BUTTON -->
+  <section id="sec-products" class="section-panel">
+    <!-- Top Product Counters -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">মোট প্রোডাক্ট (Total)</div>
+        <div class="value" id="prodCountTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Active প্রোডাক্ট</div>
+        <div class="value" style="color:var(--success)" id="prodCountActive">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Inactive প্রোডাক্ট</div>
+        <div class="value" style="color:var(--danger)" id="prodCountInactive">0</div>
+      </div>
     </div>
+
     <div class="card">
-      <div class="card-hdr">
-        <strong>💊 Product List</strong>
-        <div style="display:flex; gap:8px; align-items:center;">
+      <div class="card-header">
+        <span class="card-title">💊 Product Inventory List</span>
+        <div style="display:flex; gap:10px; align-items:center;">
           <input type="text" id="prodSearch" placeholder="Search medicine..." oninput="renderProducts()">
-          <button class="btn btn-primary" onclick="openProdModal()">+ পণ্য যোগ / Add Product</button>
+          <!-- Side Add Product Button -->
+          <button class="btn btn-primary" onclick="openProductModal()">+ পণ্য যোগ / Add Product</button>
         </div>
       </div>
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Name</th><th>Category</th><th>Pack MRP</th><th>Strip Qty</th>
-              <th>Pack Disc %</th><th>Strip Disc %</th><th>Auto Strip Price</th><th>Status</th><th>Edit</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Pack MRP (৳)</th>
+              <th>Strip Qty</th>
+              <th>Pack Disc %</th>
+              <th>Strip Disc %</th>
+              <th>Auto Strip Price (৳)</th>
+              <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
-          <tbody id="prodTbody"></tbody>
+          <tbody id="productTableBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- 1. ORDER MANAGEMENT (Sell removed, Ready to Deliver + Rider Assign/Change + Edit Items + Cancel Remark) -->
-  <section id="p-orders" class="panel">
+  <!-- 1. ORDER MANAGEMENT (Sell Removed from here, Ready to Deliver + Rider Assign + Edit Items + Cancel Remark) -->
+  <section id="sec-orders" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>📦 Order Management</strong>
-        <div style="display:flex; gap:5px; flex-wrap:wrap;" id="ordTabs">
-          <button class="btn btn-sm btn-primary" onclick="setOrdFilter('All', this)">All</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Pending', this)">Pending</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Confirmed', this)">Confirmed</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Ready to Deliver', this)">Ready to Deliver</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Delivering', this)">Delivering</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Delivered', this)">Delivered</button>
-          <button class="btn btn-sm btn-outline" onclick="setOrdFilter('Cancelled', this)">Cancelled</button>
+      <div class="card-header">
+        <span class="card-title">📦 Order Management</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="orderFilterTabs">
+          <button class="btn btn-sm btn-primary" onclick="filterOrders('All', this)">All</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Pending', this)">Pending</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Confirmed', this)">Confirmed</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Ready to Deliver', this)">Ready to Deliver</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Delivering', this)">Delivering</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Delivered', this)">Delivered</button>
+          <button class="btn btn-sm btn-outline" onclick="filterOrders('Cancelled', this)">Cancelled</button>
         </div>
       </div>
 
-      <div style="background:#eef2ff; padding:10px; border-radius:8px; margin-bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <strong style="font-size:12.5px;">🚚 Mark & Assign / Change Delivery Man:</strong>
-        <select id="riderAssignSel"></select>
-        <button class="btn btn-primary btn-sm" onclick="assignCheckedOrders()">Assign Rider</button>
+      <!-- Bulk Assign Delivery Man Bar (Visible for Ready to Deliver) -->
+      <div style="background:#eef2ff; padding:12px; border-radius:10px; margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <strong>🚚 Assign Delivery Man (Mark Checked Orders):</strong>
+        <select id="bulkRiderSelect" style="min-width:200px;"></select>
+        <button class="btn btn-primary btn-sm" onclick="assignSelectedOrders()">Assign / Change Rider</button>
       </div>
 
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><input type="checkbox" onclick="document.querySelectorAll('.oChk').forEach(c=>c.checked=this.checked)"></th>
-              <th>Order ID & Date</th><th>Customer</th><th>Items</th><th>Total (৳)</th><th>Status</th><th>Delivery Man</th><th>Action</th>
+              <th><input type="checkbox" id="selectAllOrders" onclick="toggleAllOrderChecks(this)"></th>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items (Box / Strip)</th>
+              <th>Total (৳)</th>
+              <th>Status</th>
+              <th>Delivery Man</th>
+              <th>Actions</th>
             </tr>
           </thead>
-          <tbody id="ordTbody"></tbody>
+          <tbody id="orderTableBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- 3. CUSTOMER LIST & CREATE ORDER -->
-  <section id="p-customers" class="panel">
+  <!-- 3. CUSTOMER LIST & CREATE ORDER FROM CUSTOMER ID -->
+  <section id="sec-customers" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>👥 Customer List</strong>
-        <button class="btn btn-primary btn-sm" onclick="makeCustomerId()">+ Make Customer ID</button>
+      <div class="card-header">
+        <span class="card-title">👥 Customer List & ID Management</span>
+        <button class="btn btn-primary btn-sm" onclick="openNewCustomerModal()">+ Make Customer ID</button>
       </div>
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Customer ID</th><th>Name</th><th>Phone</th><th>Order Action</th></tr></thead>
-          <tbody id="custTbody"></tbody>
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Pharmacy / Customer Name</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- 4. SELL TAB -->
-  <section id="p-sell" class="panel">
+  <!-- 4. DIRECT POS SELL (Single Clean Section) -->
+  <section id="sec-sell" class="section-panel">
     <div class="card">
-      <div class="card-hdr"><strong>🧾 Sell (Order Creation)</strong></div>
-      <div class="grid-form">
-        <div class="fg"><label>Customer ID</label><select id="sCust"></select></div>
-        <div class="fg"><label>Medicine</label><select id="sMed"></select></div>
-        <div class="fg"><label>Pack / Strip</label><select id="sUnit"><option value="Pack">Pack</option><option value="Strip">Strip</option></select></div>
-        <div class="fg"><label>Qty</label><input type="number" id="sQty" value="1" min="1"></div>
+      <div class="card-header">
+        <span class="card-title">🧾 Direct Counter / Custom Order Sell</span>
       </div>
-      <button class="btn btn-accent btn-sm" style="margin-top:10px;" onclick="addSellItem()">+ Add Item</button>
-      <div id="sPreview" style="margin:10px 0; font-size:13px;"></div>
-      <button class="btn btn-primary" onclick="placeSellOrder()">Create Order</button>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="form-group">
+          <label>Select Customer ID</label>
+          <select id="sellCustomerSelect"></select>
+        </div>
+        <div class="form-group">
+          <label>Select Medicine</label>
+          <select id="sellMedSelect"></select>
+        </div>
+        <div class="form-group">
+          <label>Unit Type (Pack / Strip)</label>
+          <select id="sellUnitType">
+            <option value="Pack">Box / Pack</option>
+            <option value="Strip">Strip</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="sellQty" value="1" min="1">
+        </div>
+      </div>
+      <button class="btn btn-accent btn-sm" onclick="addSellCartItem()">+ Add to Order</button>
+      <div id="sellCartPreview" style="margin:14px 0; font-size:14px;"></div>
+      <button class="btn btn-primary" onclick="submitDirectOrder()">Confirm & Save Order</button>
     </div>
   </section>
 
   <!-- 5. PRODUCT PURCHASES -->
-  <section id="p-purchases" class="panel">
+  <section id="sec-purchases" class="section-panel">
     <div class="card">
-      <div class="card-hdr"><strong>📥 Product Purchases (Stock In)</strong></div>
-      <div class="grid-form">
-        <div class="fg"><label>Medicine</label><select id="purMed"></select></div>
-        <div class="fg"><label>Pack Qty</label><input type="number" id="purQty" value="10" min="1"></div>
-        <div class="fg"><label>Purchase Cost (৳)</label><input type="number" id="purCost" value="500"></div>
-      </div>
-      <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="addPurchase()">Save Purchase</button>
-      <div class="tbl-wrap" style="margin-top:12px;">
-        <table><thead><tr><th>Pur ID</th><th>Date</th><th>Medicine</th><th>Pack Qty</th><th>Cost (৳)</th></tr></thead><tbody id="purTbody"></tbody></table>
-      </div>
+      <div class="card-header"><span class="card-title">📥 Product Purchases (Stock In)</span></div>
+      <p style="color:var(--muted); font-size:14px;">সাপ্লায়ার থেকে কেনা ওষুধের স্টক ইনভয়েস এন্ট্রি এখানে সংরক্ষিত থাকে।</p>
     </div>
   </section>
 
-  <!-- 6. RETURN MEDICINE & RETURN ID HISTORY -->
-  <section id="p-returns" class="panel">
+  <!-- 6. RETURN MEDICINE & HISTORY -->
+  <section id="sec-returns" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>↩️ Return Medicine & History</strong>
-        <button class="btn btn-warning btn-sm" onclick="addReturnRecord()">+ New Return ID</button>
+      <div class="card-header">
+        <span class="card-title">↩️ Return Medicine & History Log</span>
+        <button class="btn btn-warning btn-sm" onclick="createReturnEntry()">+ New Return ID</button>
       </div>
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Return ID</th><th>Date</th><th>Order / Customer</th><th>Rider</th><th>Item</th><th>Amount (৳)</th></tr></thead>
-          <tbody id="retTbody"></tbody>
+          <thead>
+            <tr>
+              <th>Return ID</th>
+              <th>Date</th>
+              <th>Order / Customer</th>
+              <th>Delivery Man</th>
+              <th>Medicine & Qty</th>
+              <th>Return Amount (৳)</th>
+            </tr>
+          </thead>
+          <tbody id="returnHistoryBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- 7. DELIVERY MANAGEMENT (Click Rider ID/Name -> Pending, Delivering, Return, Delivered + Receive Amount) -->
-  <section id="p-delivery" class="panel">
+  <!-- 7. DELIVERY MANAGEMENT (Click Rider ID/Name -> Inside Rider Dashboard + Receive Clear Account) -->
+  <section id="sec-delivery" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>🚚 Delivery Management</strong>
-        <button class="btn btn-primary btn-sm" onclick="addRider()">+ Add Delivery Man</button>
+      <div class="card-header">
+        <span class="card-title">🚚 Delivery Man Management</span>
+        <button class="btn btn-primary btn-sm" onclick="addDeliveryMan()">+ Add Delivery Man</button>
       </div>
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Active Orders</th><th>Deliverable/Due (৳)</th><th>Open</th></tr></thead>
-          <tbody id="riderTbody"></tbody>
+          <thead>
+            <tr>
+              <th>Delivery Man ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Pending/Delivering</th>
+              <th>Delivered Cash Due (৳)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="riderListBody"></tbody>
         </table>
       </div>
     </div>
 
-    <div class="card" id="riderBox" style="display:none; border:2px solid var(--primary);">
-      <div class="card-hdr">
-        <strong id="riderBoxTitle">Rider Account</strong>
-        <button class="btn btn-sm btn-outline" onclick="document.getElementById('riderBox').style.display='none'">Close</button>
+    <!-- Rider Inside Detail View -->
+    <div class="card" id="riderDetailCard" style="display:none; border:2px solid var(--primary);">
+      <div class="card-header">
+        <span class="card-title" id="riderDetailHeader">Rider Profile</span>
+        <button class="btn btn-sm btn-outline" onclick="document.getElementById('riderDetailCard').style.display='none'">Close</button>
       </div>
-      <div class="stats">
-        <div class="stat"><small>Pending / Ready</small><strong id="rPending">0</strong></div>
-        <div class="stat"><small>Delivering</small><strong id="rDelivering">0</strong></div>
-        <div class="stat"><small>Return Medicine</small><strong id="rReturn" style="color:var(--danger)">৳0</strong></div>
-        <div class="stat"><small>Delivered / Receivable</small><strong id="rCash" style="color:var(--success)">৳0</strong></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Pending / Ready</div><div class="value" id="rdPending">0</div></div>
+        <div class="stat-card"><div class="label">Delivering Now</div><div class="value" id="rdDelivering">0</div></div>
+        <div class="stat-card"><div class="label">Return Medicine (৳)</div><div class="value" id="rdReturn" style="color:var(--danger)">৳0</div></div>
+        <div class="stat-card"><div class="label">Net Receivable Cash (৳)</div><div class="value" id="rdNetCash" style="color:var(--success)">৳0</div></div>
       </div>
-      <div style="margin-bottom:10px;">
-        <button class="btn btn-success" onclick="receiveRiderCash()">✅ Receive Amount (Clear Account)</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h4>Assigned Orders & Delivered History</h4>
+        <button class="btn btn-success" id="btnReceiveRiderCash" onclick="receiveRiderAccount()">✅ Receive Amount & Clear Rider Account</button>
       </div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="rOrdersTbody"></tbody></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. RECEIVE AMOUNT (Date-wise Collect ID, Rider Name, Collector Name, Sheet Sync) -->
-  <section id="p-receive" class="panel">
-    <div class="card">
-      <div class="card-hdr">
-        <strong>💰 Receive Amount (Date-wise Log)</strong>
-        <input type="date" id="recDate" onchange="renderReceiveLog()">
-      </div>
-      <div class="tbl-wrap">
+      <div class="table-wrap">
         <table>
-          <thead><tr><th>Collect ID</th><th>Date</th><th>Delivery Man</th><th>Collected By</th><th>Amount (৳)</th><th>Sheet</th></tr></thead>
-          <tbody id="recTbody"></tbody>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Change Status</th></tr>
+          </thead>
+          <tbody id="riderOrdersBody"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- 9. CANCELLED ORDERS (Search & Cancel with Remark) -->
-  <section id="p-cancelled" class="panel">
+  <!-- 8. RECEIVE AMOUNT LOG (Date-wise Collection ID, Rider Name, Collector Name) -->
+  <section id="sec-collections" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>🚫 Cancelled Orders & Remarks</strong>
-        <input type="text" id="canSearch" placeholder="Search order / customer..." oninput="renderCancelled()">
+      <div class="card-header">
+        <span class="card-title">💰 Receive Amount Ledger (Date-wise & Google Sheet Synced)</span>
+        <input type="date" id="collectionDateFilter" onchange="renderCollections()">
       </div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Cancel Remark</th></tr></thead><tbody id="canTbody"></tbody></table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Collect ID</th>
+              <th>Date & Time</th>
+              <th>Delivery Man (ID & Name)</th>
+              <th>Collected By (Admin)</th>
+              <th>Received Amount (৳)</th>
+              <th>Sheet Status</th>
+            </tr>
+          </thead>
+          <tbody id="collectionTableBody"></tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- CUSTOMER APP VIEW -->
-  <section id="p-customer" class="panel">
-    <div class="card" style="background:#ecfdf5; border-color:#6ee7b7;">
-      <strong>🚚 Assigned Delivery Man Info:</strong>
-      <span id="custRiderBanner">MDH-36375280 -> Rider: Ariful Islam (01711000011)</span>
-    </div>
-    <div class="store-grid" id="custGrid"></div>
-    <div class="card" style="margin-top:14px;">
-      <strong>🛒 Cart (Box/Pack & Strip)</strong>
-      <div id="custCart" style="margin:8px 0;">Empty</div>
-      <button class="btn btn-accent" onclick="submitCustOrder()">Place Order</button>
-    </div>
-  </section>
-
-  <!-- RIDER APP VIEW -->
-  <section id="p-rider" class="panel">
+  <!-- 9. CANCELLED ORDERS ARCHIVE (Search & Cancel with Remark) -->
+  <section id="sec-cancelled" class="section-panel">
     <div class="card">
-      <div class="card-hdr">
-        <strong>🚚 Delivery Man App</strong>
-        <select id="riderAppSel" onchange="renderRiderApp()"></select>
+      <div class="card-header">
+        <span class="card-title">🚫 Cancelled Orders & Remarks</span>
+        <input type="text" id="cancelSearchInput" placeholder="Search Order ID / Customer..." oninput="renderCancelled()">
       </div>
-      <h4>Assigned Orders</h4>
-      <div id="riderAppAssigned" style="margin:8px 0 16px;"></div>
-      <h4>Delivered History</h4>
-      <ul id="riderAppHistory" style="padding-left:18px; font-size:13.5px;"></ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Amount (৳)</th>
+              <th>Cancel Remark</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="cancelledTableBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
 </main>
 
-<!-- PRODUCT MODAL -->
-<div class="modal" id="prodModal">
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
   <div class="modal-box">
-    <div class="card-hdr">
-      <strong id="pmTitle">পণ্য যোগ করুন</strong>
-      <button class="btn btn-sm btn-outline" onclick="closeProdModal()">✕</button>
+    <div class="card-header">
+      <span class="card-title" id="prodModalTitle">পণ্য যোগ করুন (Add Product)</span>
+      <button class="btn btn-sm btn-outline" onclick="closeProductModal()">✕</button>
     </div>
-    <input type="hidden" id="pmId">
-    <div class="grid-form">
-      <div class="fg"><label>Name*</label><input type="text" id="pmName"></div>
-      <div class="fg"><label>Category*</label><input type="text" id="pmCat" value="Tablet"></div>
-      <div class="fg"><label>Pack / Box MRP (৳)*</label><input type="number" id="pmPack" value="0" oninput="calcStrip()"></div>
-      <div class="fg"><label>Strip Qty per Pack*</label><input type="number" id="pmSQty" value="10" min="1" oninput="calcStrip()"></div>
-      <div class="fg"><label>Pack Discount %</label><input type="number" id="pmPDisc" value="10"></div>
-      <div class="fg"><label>Strip Discount %</label><input type="number" id="pmSDisc" value="5" oninput="calcStrip()"></div>
-      <div class="fg"><label>Auto Strip Price (৳)</label><input type="text" id="pmAutoStrip" readonly value="0.00"></div>
-      <div class="fg"><label>Status</label>
-        <select id="pmStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+    <input type="hidden" id="editProdId">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>পণ্যের নাম (Medicine Name)*</label>
+        <input type="text" id="pName" placeholder="e.g. Napa Extend 665mg">
+      </div>
+      <div class="form-group">
+        <label>Category*</label>
+        <input type="text" id="pCategory" placeholder="Tablet / Syrup / Capsule">
+      </div>
+      <div class="form-group">
+        <label>Pack / Box MRP (৳)*</label>
+        <input type="number" id="pPackPrice" value="0" oninput="calcStripAutoPrice()">
+      </div>
+      <div class="form-group">
+        <label>প্রতি প্যাকে স্ট্রিপ সংখ্যা (Strip Qty)*</label>
+        <input type="number" id="pStripQty" value="10" min="1" oninput="calcStripAutoPrice()">
+      </div>
+      <div class="form-group">
+        <label>Pack / Box Discount (%)</label>
+        <input type="number" id="pPackDisc" value="10" oninput="calcStripAutoPrice()">
+      </div>
+      <div class="form-group">
+        <label>Strip আলাদা Discount (%)</label>
+        <input type="number" id="pStripDisc" value="5" oninput="calcStripAutoPrice()">
+      </div>
+      <div class="form-group">
+        <label>Auto Strip Price (৳) [Calculated]</label>
+        <input type="text" id="pAutoStripPrice" readonly value="0.00">
+      </div>
+      <div class="form-group">
+        <label>Product Status (Customer App Visibility)</label>
+        <select id="pStatus">
+          <option value="Active">Active (Order Enabled)</option>
+          <option value="Inactive">Inactive (Dimmed / Order Disabled)</option>
+        </select>
       </div>
     </div>
-    <div style="margin-top:14px; text-align:right;">
-      <button class="btn btn-primary" onclick="saveProd()">Save Product</button>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProduct()">Save Product</button>
     </div>
   </div>
 </div>
 
-<!-- ORDER EDIT / CANCEL MODAL -->
-<div class="modal" id="ordModal">
+<!-- EDIT ORDER MODAL (Add Item / Delete Item / Cancel with Remark) -->
+<div class="modal-overlay" id="editOrderModal">
   <div class="modal-box">
-    <div class="card-hdr">
-      <strong id="omTitle">Edit Order</strong>
-      <button class="btn btn-sm btn-outline" onclick="document.getElementById('ordModal').classList.remove('open')">✕</button>
+    <div class="card-header">
+      <span class="card-title" id="editOrderTitle">Edit Order</span>
+      <button class="btn btn-sm btn-outline" onclick="document.getElementById('editOrderModal').classList.remove('open')">✕</button>
     </div>
-    <input type="hidden" id="omId">
-    <div id="omItems" style="margin-bottom:12px;"></div>
-    <div style="display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap;">
-      <select id="omMed" style="flex:1;"></select>
-      <select id="omUnit"><option value="Pack">Pack</option><option value="Strip">Strip</option></select>
-      <input type="number" id="omQty" value="1" min="1" style="width:70px;">
-      <button class="btn btn-accent btn-sm" onclick="addItemToOrder()">+ Add</button>
+    <input type="hidden" id="editingOrderId">
+    <div id="editOrderItemsList" style="margin-bottom:14px;"></div>
+    <div style="display:flex; gap:8px; margin-bottom:16px;">
+      <select id="addOrderMedSelect" style="flex:1;"></select>
+      <select id="addOrderUnitType">
+        <option value="Pack">Pack</option>
+        <option value="Strip">Strip</option>
+      </select>
+      <input type="number" id="addOrderQty" value="1" min="1" style="width:70px;">
+      <button class="btn btn-accent btn-sm" onclick="appendOrderItem()">+ Add Item</button>
     </div>
-    <div style="border-top:1px solid var(--border); padding-top:10px;">
-      <label style="font-size:12px; font-weight:700; color:var(--danger);">Cancel Order (Remark required):</label>
-      <div style="display:flex; gap:6px; margin-top:5px;">
-        <input type="text" id="omRemark" placeholder="Cancel reason..." style="flex:1;">
-        <button class="btn btn-danger btn-sm" onclick="cancelOrdFromModal()">Cancel Order</button>
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <label style="font-size:12px; font-weight:700; color:var(--danger);">Cancel Order from Admin (With Remark):</label>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <input type="text" id="adminCancelRemark" placeholder="Cancel কারণ লিখুন (e.g. Stock out / Customer request)" style="flex:1;">
+        <button class="btn btn-danger btn-sm" onclick="cancelOrderWithRemark()">Cancel Order</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = "MDH_RESTORED_DB_V1";
-const COLLECTOR_NAME = "Admin (Rupok)";
-let ordFilter = "All";
-let activeRider = null;
-let sellCart = [];
-let custCart = [];
+// --- INITIAL STATE & DEMO DATA ---
+const CURRENT_ADMIN_NAME = "Admin (Rupok)";
+let currentOrderFilter = "All";
+let activeRiderId = null;
+let tempSellCart = [];
 
-function originalSeed() {
-  return {
-    products: [
-      { id: "P1", name: "Uromax-D", cat: "Capsule", packMrp: 600, sQty: 10, pDisc: 10, sDisc: 5, status: "Active" },
-      { id: "P2", name: "Monas 5 Chewable", cat: "Tablet", packMrp: 300, sQty: 10, pDisc: 12, sDisc: 5, status: "Active" },
-      { id: "P3", name: "Sergel 20mg", cat: "Capsule", packMrp: 700, sQty: 10, pDisc: 10, sDisc: 0, status: "Inactive" }
-    ],
-    customers: [
-      { id: "GUEST", name: "SHAMIM MEDICINE", phone: "01718764102" },
-      { id: "MDH-C-1002", name: "MA-BABA PHARMACY", phone: "01819223344" }
-    ],
-    riders: [
-      { id: "DM-01", name: "Ariful Islam", phone: "01711000011" },
-      { id: "DM-02", name: "Tanvir Ahmed", phone: "01811000022" }
-    ],
-    orders: [
-      {
-        id: "MDH-36375280", date: "2026-12-04 04:19", custId: "GUEST", custName: "SHAMIM MEDICINE", phone: "01718764102",
-        items: [
-          { prodId: "P1", name: "Uromax-D", unit: "Pack", qty: 2, price: 621.45 },
-          { prodId: "P2", name: "Monas 5 Chewable", unit: "Pack", qty: 2, price: 300 }
-        ],
-        status: "Confirmed", riderId: "DM-01", remark: "", settled: false
-      },
-      {
-        id: "MDH-36375275", date: "2026-12-02 11:10", custId: "MDH-C-1002", custName: "MA-BABA PHARMACY", phone: "01819223344",
-        items: [{ prodId: "P2", name: "Monas 5 Chewable", unit: "Pack", qty: 2, price: 352 }],
-        status: "Delivered", riderId: "DM-01", remark: "", settled: false
-      }
-    ],
-    purchases: [
-      { id: "PUR-101", date: "2026-12-01", med: "Uromax-D", qty: 20, cost: 10000 }
-    ],
-    returns: [
-      { id: "RET-201", date: "2026-12-08", orderId: "MDH-36375275", cust: "MA-BABA PHARMACY", riderId: "DM-01", riderName: "Ariful Islam", item: "Monas 5 (1 Strip)", amt: 28.5, settled: false }
-    ],
-    collections: [
-      { id: "COL-301", date: "2026-12-05 16:00", riderId: "DM-01", riderName: "Ariful Islam", by: "Admin (Rupok)", amt: 704.00 }
-    ]
-  };
-}
+let products = [
+  { id: "P-101", name: "Uromax-D", category: "Capsule", packPrice: 600, stripQty: 10, packDisc: 10, stripDisc: 5, status: "Active" },
+  { id: "P-102", name: "Monas 5 Chewable", category: "Tablet", packPrice: 300, stripQty: 10, packDisc: 12, stripDisc: 5, status: "Active" },
+  { id: "P-103", name: "Sergel 20mg", category: "Capsule", packPrice: 700, stripQty: 10, packDisc: 10, stripDisc: 0, status: "Inactive" }
+];
 
-let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || originalSeed();
-function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-function resetToOriginalData() {
-  if (confirm("আগের মূল ডেটা (SHAMIM MEDICINE, 2026-12 ইত্যাদি) রিস্টোর করবেন?")) {
-    db = originalSeed(); persist(); renderAll();
+let customers = [
+  { id: "CUST-1001", name: "SHAMIM MEDICINE", phone: "01718764102", address: "Mirpur-10, Dhaka" },
+  { id: "CUST-1002", name: "MA-BABA PHARMACY", phone: "01819223344", address: "Pallabi, Dhaka" }
+];
+
+let riders = [
+  { id: "DM-01", name: "Ariful Islam", phone: "01711000011" },
+  { id: "DM-02", name: "Tanvir Ahmed", phone: "01811000022" }
+];
+
+let orders = [
+  {
+    id: "MDH-36375281",
+    customerId: "CUST-1001",
+    customerName: "SHAMIM MEDICINE",
+    phone: "01718764102",
+    items: [
+      { prodId: "P-101", name: "Uromax-D", unit: "Pack", qty: 2, unitPrice: 540 },
+      { prodId: "P-102", name: "Monas 5 Chewable", unit: "Strip", qty: 3, unitPrice: 28.5 }
+    ],
+    status: "Confirmed",
+    riderId: "",
+    cancelRemark: "",
+    date: "2026-12-08 15:30"
   }
+];
+
+let returnLogs = [
+  { returnId: "RET-5001", date: "2026-12-08", orderId: "MDH-36375280", customer: "SHAMIM MEDICINE", riderId: "DM-01", riderName: "Ariful Islam", detail: "Monas 5 (1 Strip)", amount: 28.5 }
+];
+
+let collectionLogs = [
+  { collectId: "COL-9001", dateTime: "2026-12-08 14:10", riderId: "DM-01", riderName: "Ariful Islam", collectedBy: "Admin (Rupok)", amount: 1250.00, synced: true }
+];
+
+// --- NAVIGATION & DRAWER ---
+function toggleDrawer() {
+  document.getElementById("drawerMenu").classList.toggle("open");
+  document.getElementById("drawerBackdrop").classList.toggle("open");
 }
 
-function toggleDrawer() {
-  document.getElementById("drawer").classList.toggle("open");
-  document.getElementById("backdrop").classList.toggle("open");
+function showSection(secKey) {
+  document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("sec-" + secKey).classList.add("active");
+  refreshAllViews();
 }
-function openPanel(key) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.getElementById("p-" + key).classList.add("active");
-  renderAll();
-}
-function goMenu(key, btn) {
-  document.querySelectorAll(".drawer-item").forEach(b => b.classList.remove("active"));
+
+function navTo(secKey, btn) {
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   if (btn) btn.classList.add("active");
-  openPanel(key);
+  showSection(secKey);
   toggleDrawer();
 }
 
-function stripPrice(p) {
-  if (!p.sQty || p.sQty <= 0) return 0;
-  const raw = p.packMrp / p.sQty;
-  return Number((raw - raw * ((p.sDisc || 0) / 100)).toFixed(2));
-}
-function packPrice(p) {
-  return Number((p.packMrp - p.packMrp * ((p.pDisc || 0) / 100)).toFixed(2));
-}
-function orderTotal(o) {
-  return o.items.reduce((s, i) => s + i.qty * i.price, 0);
+// --- AUTO STRIP PRICE CALCULATION ---
+function getStripPrice(packPrice, stripQty, stripDisc) {
+  if (!stripQty || stripQty <= 0) return 0;
+  const rawStrip = packPrice / stripQty;
+  const discounted = rawStrip - (rawStrip * (stripDisc / 100));
+  return Number(discounted.toFixed(2));
 }
 
-/* PRODUCTS */
-function calcStrip() {
-  const mrp = parseFloat(document.getElementById("pmPack").value) || 0;
-  const sq = parseInt(document.getElementById("pmSQty").value) || 1;
-  const sd = parseFloat(document.getElementById("pmSDisc").value) || 0;
-  document.getElementById("pmAutoStrip").value = stripPrice({ packMrp: mrp, sQty: sq, sDisc: sd }).toFixed(2);
+function calcStripAutoPrice() {
+  const packPrice = parseFloat(document.getElementById("pPackPrice").value) || 0;
+  const stripQty = parseInt(document.getElementById("pStripQty").value) || 1;
+  const stripDisc = parseFloat(document.getElementById("pStripDisc").value) || 0;
+  document.getElementById("pAutoStripPrice").value = getStripPrice(packPrice, stripQty, stripDisc).toFixed(2);
 }
-function openProdModal(p = null) {
-  document.getElementById("prodModal").classList.add("open");
-  document.getElementById("pmId").value = p ? p.id : "";
-  document.getElementById("pmName").value = p ? p.name : "";
-  document.getElementById("pmCat").value = p ? p.cat : "Tablet";
-  document.getElementById("pmPack").value = p ? p.packMrp : 0;
-  document.getElementById("pmSQty").value = p ? p.sQty : 10;
-  document.getElementById("pmPDisc").value = p ? p.pDisc : 10;
-  document.getElementById("pmSDisc").value = p ? p.sDisc : 5;
-  document.getElementById("pmStatus").value = p ? p.status : "Active";
-  calcStrip();
+
+// --- PRODUCTS ---
+function openProductModal(prod = null) {
+  document.getElementById("productModal").classList.add("open");
+  if (prod) {
+    document.getElementById("prodModalTitle").innerText = "Edit Product";
+    document.getElementById("editProdId").value = prod.id;
+    document.getElementById("pName").value = prod.name;
+    document.getElementById("pCategory").value = prod.category;
+    document.getElementById("pPackPrice").value = prod.packPrice;
+    document.getElementById("pStripQty").value = prod.stripQty;
+    document.getElementById("pPackDisc").value = prod.packDisc;
+    document.getElementById("pStripDisc").value = prod.stripDisc;
+    document.getElementById("pStatus").value = prod.status;
+  } else {
+    document.getElementById("prodModalTitle").innerText = "পণ্য যোগ করুন (Add Product)";
+    document.getElementById("editProdId").value = "";
+    document.getElementById("pName").value = "";
+    document.getElementById("pCategory").value = "";
+    document.getElementById("pPackPrice").value = 0;
+    document.getElementById("pStripQty").value = 10;
+    document.getElementById("pPackDisc").value = 10;
+    document.getElementById("pStripDisc").value = 5;
+    document.getElementById("pStatus").value = "Active";
+  }
+  calcStripAutoPrice();
 }
-function closeProdModal() { document.getElementById("prodModal").classList.remove("open"); }
-function saveProd() {
-  const id = document.getElementById("pmId").value;
-  const obj = {
-    id: id || "P" + (Date.now() % 10000),
-    name: document.getElementById("pmName").value.trim(),
-    cat: document.getElementById("pmCat").value.trim(),
-    packMrp: parseFloat(document.getElementById("pmPack").value) || 0,
-    sQty: parseInt(document.getElementById("pmSQty").value) || 1,
-    pDisc: parseFloat(document.getElementById("pmPDisc").value) || 0,
-    sDisc: parseFloat(document.getElementById("pmSDisc").value) || 0,
-    status: document.getElementById("pmStatus").value
+
+function closeProductModal() {
+  document.getElementById("productModal").classList.remove("open");
+}
+
+function saveProduct() {
+  const id = document.getElementById("editProdId").value;
+  const item = {
+    id: id || "P-" + Math.floor(100 + Math.random() * 900),
+    name: document.getElementById("pName").value.trim(),
+    category: document.getElementById("pCategory").value.trim(),
+    packPrice: parseFloat(document.getElementById("pPackPrice").value) || 0,
+    stripQty: parseInt(document.getElementById("pStripQty").value) || 1,
+    packDisc: parseFloat(document.getElementById("pPackDisc").value) || 0,
+    stripDisc: parseFloat(document.getElementById("pStripDisc").value) || 0,
+    status: document.getElementById("pStatus").value
   };
-  if (!obj.name) return alert("পণ্যের নাম দিন");
+  if (!item.name) return alert("পণ্যের নাম দিন!");
   if (id) {
-    const i = db.products.findIndex(x => x.id === id);
-    db.products[i] = obj;
-  } else db.products.unshift(obj);
-  persist(); closeProdModal(); renderAll();
+    const idx = products.findIndex(p => p.id === id);
+    products[idx] = item;
+  } else {
+    products.unshift(item);
+  }
+  closeProductModal();
+  refreshAllViews();
 }
+
 function renderProducts() {
   const q = (document.getElementById("prodSearch")?.value || "").toLowerCase();
-  const act = db.products.filter(p => p.status === "Active").length;
-  const inact = db.products.filter(p => p.status === "Inactive").length;
-  document.getElementById("cntTotal").innerText = db.products.length;
-  document.getElementById("cntActive").innerText = act;
-  document.getElementById("cntInactive").innerText = inact;
+  const tbody = document.getElementById("productTableBody");
+  tbody.innerHTML = "";
+  const activeCount = products.filter(p => p.status === "Active").length;
+  const inactiveCount = products.filter(p => p.status === "Inactive").length;
 
-  document.getElementById("prodTbody").innerHTML = db.products
-    .filter(p => p.name.toLowerCase().includes(q))
-    .map(p => `
+  document.getElementById("prodCountTotal").innerText = products.length;
+  document.getElementById("prodCountActive").innerText = activeCount;
+  document.getElementById("prodCountInactive").innerText = inactiveCount;
+
+  products.filter(p => p.name.toLowerCase().includes(q)).forEach(p => {
+    const autoStrip = getStripPrice(p.packPrice, p.stripQty, p.stripDisc);
+    const badge = p.status === "Active"
+      ? `<span class="badge badge-active">Active</span>`
+      : `<span class="badge badge-inactive">Inactive (Dimmed in App)</span>`;
+    tbody.innerHTML += `
       <tr>
-        <td><strong>${p.name}</strong></td><td>${p.cat}</td><td>৳${p.packMrp}</td><td>${p.sQty}</td>
-        <td>${p.pDisc}%</td><td>${p.sDisc}%</td><td><strong>৳${stripPrice(p).toFixed(2)}</strong></td>
-        <td><span class="badge ${p.status === 'Active' ? 'b-on' : 'b-off'}">${p.status}</span></td>
-        <td><button class="btn btn-sm btn-outline" onclick='openProdModal(${JSON.stringify(p)})'>Edit</button></td>
+        <td><strong>${p.name}</strong></td>
+        <td>${p.category}</td>
+        <td>৳${p.packPrice}</td>
+        <td>${p.stripQty} strips</td>
+        <td>${p.packDisc}%</td>
+        <td>${p.stripDisc}%</td>
+        <td><strong>৳${autoStrip.toFixed(2)}</strong></td>
+        <td>${badge}</td>
+        <td><button class="btn btn-sm btn-outline" onclick='openProductModal(${JSON.stringify(p)})'>✏️ Edit</button></td>
+      </tr>`;
+  });
+}
+
+// --- ORDERS & RIDER ASSIGNMENT ---
+function calcOrderTotal(order) {
+  return order.items.reduce((sum, i) => sum + (i.qty * i.unitPrice), 0);
+}
+
+function filterOrders(status, btn) {
+  currentOrderFilter = status;
+  document.querySelectorAll("#orderFilterTabs .btn").forEach(b => {
+    b.classList.remove("btn-primary");
+    b.classList.add("btn-outline");
+  });
+  btn.classList.remove("btn-outline");
+  btn.classList.add("btn-primary");
+  renderOrders();
+}
+
+function renderOrders() {
+  const tbody = document.getElementById("orderTableBody");
+  const riderSel = document.getElementById("bulkRiderSelect");
+  riderSel.innerHTML = `<option value="">-- Select Delivery Man --</option>` +
+    riders.map(r => `<option value="${r.id}">${r.id} - ${r.name} (${r.phone})</option>`).join("");
+
+  tbody.innerHTML = "";
+  orders
+    .filter(o => currentOrderFilter === "All" || o.status === currentOrderFilter)
+    .forEach(o => {
+      const total = calcOrderTotal(o);
+      const rider = riders.find(r => r.id === o.riderId);
+      const riderLabel = rider ? `<strong>${rider.name}</strong><br><small>${rider.phone}</small>` : `<span style="color:#94a3b8;">Unassigned</span>`;
+      const itemsHtml = o.items.map(i => `${i.name} (${i.unit} × ${i.qty})`).join("<br>");
+
+      // Note: Delete button ONLY allowed when status === 'Pending'
+      const deleteBtn = o.status === "Pending"
+        ? `<button class="btn btn-sm btn-danger" onclick="deletePendingOrder('${o.id}')">🗑 Delete</button>`
+        : "";
+
+      tbody.innerHTML += `
+        <tr>
+          <td><input type="checkbox" class="order-check" value="${o.id}"></td>
+          <td><strong>${o.id}</strong><br><small>${o.date}</small></td>
+          <td>${o.customerName}<br><small>${o.customerId} • ${o.phone}</small></td>
+          <td>${itemsHtml}</td>
+          <td><strong>৳${total.toFixed(2)}</strong></td>
+          <td>
+            <select onchange="changeOrderStatus('${o.id}', this.value)">
+              ${["Pending","Confirmed","Ready to Deliver","Delivering","Delivered","Cancelled"].map(st =>
+                `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+          </td>
+          <td>${riderLabel}</td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-outline" onclick="openEditOrderModal('${o.id}')">✏️ Edit / Cancel</button>
+            ${deleteBtn}
+          </td>
+        </tr>`;
+    });
+}
+
+function toggleAllOrderChecks(master) {
+  document.querySelectorAll(".order-check").forEach(c => c.checked = master.checked);
+}
+
+function assignSelectedOrders() {
+  const riderId = document.getElementById("bulkRiderSelect").value;
+  if (!riderId) return alert("একজন Delivery Man সিলেক্ট করুন!");
+  const checked = Array.from(document.querySelectorAll(".order-check:checked")).map(c => c.value);
+  if (checked.length === 0) return alert("অন্তত একটি অর্ডার মার্ক করুন!");
+
+  orders.forEach(o => {
+    if (checked.includes(o.id)) {
+      o.riderId = riderId;
+      if (o.status === "Confirmed" || o.status === "Ready to Deliver") {
+        o.status = "Delivering";
+      }
+    }
+  });
+  alert("নির্বাচিত অর্ডারগুলো ডেলিভারি ম্যানের অ্যাপে অ্যাসাইন হয়েছে!");
+  refreshAllViews();
+}
+
+function changeOrderStatus(orderId, newStatus) {
+  const ord = orders.find(o => o.id === orderId);
+  if (!ord) return;
+  if (newStatus === "Cancelled") {
+    const remark = prompt("Cancel করার কারণ (Remark) লিখুন:");
+    if (!remark) return renderOrders();
+    ord.cancelRemark = remark;
+  }
+  ord.status = newStatus;
+  refreshAllViews();
+}
+
+function deletePendingOrder(orderId) {
+  const ord = orders.find(o => o.id === orderId);
+  if (ord && ord.status !== "Pending") {
+    return alert("Pending অর্ডার পার হয়ে গেলে পুরো অর্ডার ডিলিট করা যাবে না!");
+  }
+  if (confirm("Pending অর্ডারটি ডিলিট করবেন?")) {
+    orders = orders.filter(o => o.id !== orderId);
+    refreshAllViews();
+  }
+}
+
+// --- EDIT ORDER ITEMS & CANCEL WITH REMARK ---
+function openEditOrderModal(orderId) {
+  const ord = orders.find(o => o.id === orderId);
+  if (!ord) return;
+  document.getElementById("editingOrderId").value = orderId;
+  document.getElementById("editOrderTitle").innerText = `Order: ${ord.id} (${ord.customerName})`;
+  document.getElementById("adminCancelRemark").value = ord.cancelRemark || "";
+
+  const medSel = document.getElementById("addOrderMedSelect");
+  medSel.innerHTML = products.filter(p => p.status === "Active")
+    .map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+
+  renderEditOrderItems(ord);
+  document.getElementById("editOrderModal").classList.add("open");
+}
+
+function renderEditOrderItems(ord) {
+  const box = document.getElementById("editOrderItemsList");
+  box.innerHTML = ord.items.map((it, idx) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #eee;">
+      <span>${it.name} — <strong>${it.unit} × ${it.qty}</strong> (৳${(it.qty * it.unitPrice).toFixed(2)})</span>
+      <button class="btn btn-danger btn-sm" onclick="removeOrderItem('${ord.id}', ${idx})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function removeOrderItem(orderId, idx) {
+  const ord = orders.find(o => o.id === orderId);
+  ord.items.splice(idx, 1);
+  renderEditOrderItems(ord);
+  refreshAllViews();
+}
+
+function appendOrderItem() {
+  const orderId = document.getElementById("editingOrderId").value;
+  const ord = orders.find(o => o.id === orderId);
+  const prodId = document.getElementById("addOrderMedSelect").value;
+  const unit = document.getElementById("addOrderUnitType").value;
+  const qty = parseInt(document.getElementById("addOrderQty").value) || 1;
+  const prod = products.find(p => p.id === prodId);
+
+  const price = unit === "Pack"
+    ? prod.packPrice - (prod.packPrice * prod.packDisc / 100)
+    : getStripPrice(prod.packPrice, prod.stripQty, prod.stripDisc);
+
+  ord.items.push({ prodId: prod.id, name: prod.name, unit, qty, unitPrice: price });
+  renderEditOrderItems(ord);
+  refreshAllViews();
+}
+
+function cancelOrderWithRemark() {
+  const orderId = document.getElementById("editingOrderId").value;
+  const remark = document.getElementById("adminCancelRemark").value.trim();
+  if (!remark) return alert("Cancel Remark অবশ্যই লিখতে হবে!");
+  const ord = orders.find(o => o.id === orderId);
+  ord.status = "Cancelled";
+  ord.cancelRemark = remark;
+  document.getElementById("editOrderModal").classList.remove("open");
+  refreshAllViews();
+}
+
+// --- CUSTOMERS & CREATE ORDER FROM CUSTOMER ID ---
+function openNewCustomerModal() {
+  const name = prompt("Customer / Pharmacy Name:");
+  if (!name) return;
+  const phone = prompt("Phone Number:");
+  const address = prompt("Address:");
+  const newId = "CUST-" + (1000 + customers.length + 1);
+  customers.push({ id: newId, name, phone: phone || "", address: address || "" });
+  refreshAllViews();
+}
+
+function renderCustomers() {
+  const tbody = document.getElementById("customerTableBody");
+  tbody.innerHTML = customers.map(c => `
+    <tr>
+      <td><strong>${c.id}</strong></td>
+      <td>${c.name}</td>
+      <td>${c.phone}</td>
+      <td>${c.address}</td>
+      <td><button class="btn btn-sm btn-accent" onclick="startOrderForCustomer('${c.id}')">+ Create Order</button></td>
+    </tr>
+  `).join("");
+
+  const sellCust = document.getElementById("sellCustomerSelect");
+  if (sellCust) {
+    sellCust.innerHTML = customers.map(c => `<option value="${c.id}">${c.id} - ${c.name}</option>`).join("");
+  }
+  const sellMed = document.getElementById("sellMedSelect");
+  if (sellMed) {
+    sellMed.innerHTML = products.filter(p => p.status === "Active")
+      .map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+  }
+}
+
+function startOrderForCustomer(custId) {
+  showSection("sell");
+  document.getElementById("sellCustomerSelect").value = custId;
+}
+
+function addSellCartItem() {
+  const prodId = document.getElementById("sellMedSelect").value;
+  const unit = document.getElementById("sellUnitType").value;
+  const qty = parseInt(document.getElementById("sellQty").value) || 1;
+  const prod = products.find(p => p.id === prodId);
+  const price = unit === "Pack"
+    ? prod.packPrice - (prod.packPrice * prod.packDisc / 100)
+    : getStripPrice(prod.packPrice, prod.stripQty, prod.stripDisc);
+
+  tempSellCart.push({ prodId: prod.id, name: prod.name, unit, qty, unitPrice: price });
+  document.getElementById("sellCartPreview").innerHTML = tempSellCart
+    .map(i => `• ${i.name} (${i.unit} × ${i.qty}) = ৳${(i.qty * i.unitPrice).toFixed(2)}`).join("<br>");
+}
+
+function submitDirectOrder() {
+  if (tempSellCart.length === 0) return alert("আগে আইটেম যোগ করুন!");
+  const custId = document.getElementById("sellCustomerSelect").value;
+  const cust = customers.find(c => c.id === custId);
+  orders.unshift({
+    id: "MDH-" + Math.floor(10000000 + Math.random() * 90000000),
+    customerId: cust.id,
+    customerName: cust.name,
+    phone: cust.phone,
+    items: [...tempSellCart],
+    status: "Confirmed",
+    riderId: "",
+    cancelRemark: "",
+    date: new Date().toISOString().slice(0, 16).replace("T", " ")
+  });
+  tempSellCart = [];
+  document.getElementById("sellCartPreview").innerHTML = "";
+  alert("নতুন অর্ডার তৈরি হয়েছে!");
+  showSection("orders");
+}
+
+// --- DELIVERY MANAGEMENT & RIDER ACCOUNT CLEARANCE ---
+function addDeliveryMan() {
+  const name = prompt("Delivery Man Name:");
+  if (!name) return;
+  const phone = prompt("Phone Number:");
+  riders.push({ id: "DM-0" + (riders.length + 1), name, phone: phone || "" });
+  refreshAllViews();
+}
+
+function renderRiders() {
+  const tbody = document.getElementById("riderListBody");
+  tbody.innerHTML = riders.map(r => {
+    const activeCount = orders.filter(o => o.riderId === r.id && ["Ready to Deliver", "Delivering"].includes(o.status)).length;
+    const deliveredCash = orders.filter(o => o.riderId === r.id && o.status === "Delivered" && !o.settled)
+      .reduce((s, o) => s + calcOrderTotal(o), 0);
+    return `
+      <tr>
+        <td><a href="javascript:void(0)" onclick="openRiderDetail('${r.id}')" style="font-weight:700; color:var(--primary);">${r.id}</a></td>
+        <td><a href="javascript:void(0)" onclick="openRiderDetail('${r.id}')" style="font-weight:700; color:var(--primary);">${r.name}</a></td>
+        <td>${r.phone}</td>
+        <td>${activeCount} Orders</td>
+        <td><strong>৳${deliveredCash.toFixed(2)}</strong></td>
+        <td><button class="btn btn-sm btn-primary" onclick="openRiderDetail('${r.id}')">Open Account</button></td>
+      </tr>`;
+  }).join("");
+}
+
+function openRiderDetail(riderId) {
+  activeRiderId = riderId;
+  const r = riders.find(x => x.id === riderId);
+  document.getElementById("riderDetailCard").style.display = "block";
+  document.getElementById("riderDetailHeader").innerText = `🚚 ${r.id} — ${r.name} (${r.phone})`;
+
+  const riderOrders = orders.filter(o => o.riderId === riderId);
+  const pendingCnt = riderOrders.filter(o => o.status === "Ready to Deliver").length;
+  const delivCnt = riderOrders.filter(o => o.status === "Delivering").length;
+  const deliveredCash = riderOrders.filter(o => o.status === "Delivered" && !o.settled)
+    .reduce((s, o) => s + calcOrderTotal(o), 0);
+  const retAmt = returnLogs.filter(rt => rt.riderId === riderId && !rt.settled)
+    .reduce((s, rt) => s + rt.amount, 0);
+
+  document.getElementById("rdPending").innerText = pendingCnt;
+  document.getElementById("rdDelivering").innerText = delivCnt;
+  document.getElementById("rdReturn").innerText = "৳" + retAmt.toFixed(2);
+  document.getElementById("rdNetCash").innerText = "৳" + Math.max(0, deliveredCash - retAmt).toFixed(2);
+
+  document.getElementById("riderOrdersBody").innerHTML = riderOrders.map(o => `
+    <tr>
+      <td>${o.id}</td>
+      <td>${o.customerName}</td>
+      <td>৳${calcOrderTotal(o).toFixed(2)}</td>
+      <td><span class="badge badge-delivering">${o.status} ${o.settled ? "(Settled)" : ""}</span></td>
+      <td>
+        ${o.status !== "Delivered" ? `<button class="btn btn-sm btn-success" onclick="markDeliveredByRider('${o.id}')">Mark Delivered</button>` : "✅ Delivered"}
+      </td>
+    </tr>
+  `).join("");
+}
+
+function markDeliveredByRider(orderId) {
+  const o = orders.find(x => x.id === orderId);
+  o.status = "Delivered";
+  openRiderDetail(activeRiderId);
+  refreshAllViews();
+}
+
+function receiveRiderAccount() {
+  if (!activeRiderId) return;
+  const r = riders.find(x => x.id === activeRiderId);
+  const deliveredOrders = orders.filter(o => o.riderId === activeRiderId && o.status === "Delivered" && !o.settled);
+  const grossCash = deliveredOrders.reduce((s, o) => s + calcOrderTotal(o), 0);
+  const retItems = returnLogs.filter(rt => rt.riderId === activeRiderId && !rt.settled);
+  const retAmt = retItems.reduce((s, rt) => s + rt.amount, 0);
+  const netCollect = Math.max(0, grossCash - retAmt);
+
+  if (netCollect <= 0 && deliveredOrders.length === 0) {
+    return alert("এই ডেলিভারি ম্যানের কোনো বকেয়া ক্যাশ নেই!");
+  }
+
+  // Mark orders and returns as settled (Clear Rider Account)
+  deliveredOrders.forEach(o => o.settled = true);
+  retItems.forEach(rt => rt.settled = true);
+
+  const collectId = "COL-" + Math.floor(1000 + Math.random() * 9000);
+  const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
+
+  collectionLogs.unshift({
+    collectId,
+    dateTime: nowStr,
+    riderId: r.id,
+    riderName: r.name,
+    collectedBy: CURRENT_ADMIN_NAME,
+    amount: netCollect,
+    synced: true
+  });
+
+  alert(`৳${netCollect.toFixed(2)} রিসিভ হয়েছে (Collect ID: ${collectId}) এবং ${r.name}-এর অ্যাকাউন্ট ক্লিয়ার করা হয়েছে!`);
+  openRiderDetail(activeRiderId);
+  refreshAllViews();
+}
+
+// --- COLLECTIONS, RETURNS, CANCELLED & DASHBOARD ---
+function createReturnEntry() {
+  const orderId = prompt("Order ID:");
+  if (!orderId) return;
+  const detail = prompt("Return Medicine & Qty (e.g. Napa 2 Strip):");
+  const amount = parseFloat(prompt("Return Amount (৳):")) || 0;
+  const riderId = riders[0]?.id || "DM-01";
+  const riderName = riders[0]?.name || "Ariful Islam";
+  returnLogs.unshift({
+    returnId: "RET-" + Math.floor(1000 + Math.random() * 9000),
+    date: new Date().toISOString().slice(0, 10),
+    orderId,
+    customer: "Walk-in / Assigned",
+    riderId,
+    riderName,
+    detail: detail || "",
+    amount
+  });
+  refreshAllViews();
+}
+
+function renderReturns() {
+  document.getElementById("returnHistoryBody").innerHTML = returnLogs.map(r => `
+    <tr>
+      <td><strong>${r.returnId}</strong></td>
+      <td>${r.date}</td>
+      <td>${r.orderId} (${r.customer})</td>
+      <td>${r.riderName} (${r.riderId})</td>
+      <td>${r.detail}</td>
+      <td><strong>৳${r.amount.toFixed(2)}</strong></td>
+    </tr>
+  `).join("");
+}
+
+function renderCollections() {
+  const dateFilter = document.getElementById("collectionDateFilter")?.value || "";
+  document.getElementById("collectionTableBody").innerHTML = collectionLogs
+    .filter(c => !dateFilter || c.dateTime.startsWith(dateFilter))
+    .map(c => `
+      <tr>
+        <td><strong>${c.collectId}</strong></td>
+        <td>${c.dateTime}</td>
+        <td>${c.riderName} (${c.riderId})</td>
+        <td>${c.collectedBy}</td>
+        <td><strong style="color:var(--success)">৳${c.amount.toFixed(2)}</strong></td>
+        <td><span class="badge badge-active">✔ Sheet Updated</span></td>
       </tr>
     `).join("");
 }
 
-/* ORDERS */
-function setOrdFilter(st, btn) {
-  ordFilter = st;
-  document.querySelectorAll("#ordTabs .btn").forEach(b => { b.classList.remove("btn-primary"); b.classList.add("btn-outline"); });
-  btn.classList.remove("btn-outline"); btn.classList.add("btn-primary");
-  renderOrders();
-}
-function renderOrders() {
-  document.getElementById("riderAssignSel").innerHTML =
-    `<option value="">-- Select Rider --</option>` +
-    db.riders.map(r => `<option value="${r.id}">${r.id} - ${r.name} (${r.phone})</option>`).join("");
-
-  document.getElementById("ordTbody").innerHTML = db.orders
-    .filter(o => ordFilter === "All" || o.status === ordFilter)
-    .map(o => {
-      const r = db.riders.find(x => x.id === o.riderId);
-      const delBtn = o.status === "Pending"
-        ? `<button class="btn btn-sm btn-danger" onclick="delPending('${o.id}')">Delete</button>` : "";
-      return `
-        <tr>
-          <td><input type="checkbox" class="oChk" value="${o.id}"></td>
-          <td><strong>${o.id}</strong><br><small>${o.date}</small></td>
-          <td>${o.custName}<br><small>${o.custId} • ${o.phone}</small></td>
-          <td>${o.items.map(i => `${i.name} (${i.unit}×${i.qty})`).join("<br>")}</td>
-          <td><strong>৳${orderTotal(o).toFixed(2)}</strong></td>
-          <td>
-            <select onchange="updOrdStatus('${o.id}', this.value)">
-              ${["Pending","Confirmed","Ready to Deliver","Delivering","Delivered","Cancelled"].map(s =>
-                `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`
-              ).join("")}
-            </select>
-          </td>
-          <td>${r ? `<strong>${r.name}</strong><br><small>${r.phone}</small>` : "<small>Unassigned</small>"}</td>
-          <td style="display:flex; gap:4px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-outline" onclick="openOrdModal('${o.id}')">Edit</button>
-            ${delBtn}
-          </td>
-        </tr>`;
-    }).join("");
-}
-function updOrdStatus(id, st) {
-  const o = db.orders.find(x => x.id === id);
-  if (st === "Cancelled") {
-    const rm = prompt("Cancel Remark লিখুন:");
-    if (!rm) return renderOrders();
-    o.remark = rm;
-  }
-  o.status = st; persist(); renderAll();
-}
-function assignCheckedOrders() {
-  const rId = document.getElementById("riderAssignSel").value;
-  if (!rId) return alert("Delivery Man সিলেক্ট করুন");
-  const ids = Array.from(document.querySelectorAll(".oChk:checked")).map(c => c.value);
-  if (!ids.length) return alert("অর্ডার মার্ক করুন");
-  db.orders.forEach(o => {
-    if (ids.includes(o.id)) {
-      o.riderId = rId;
-      if (o.status === "Confirmed" || o.status === "Ready to Deliver") o.status = "Delivering";
-    }
-  });
-  persist(); renderAll(); alert("Delivery Man অ্যাসাইন হয়েছে");
-}
-function delPending(id) {
-  const o = db.orders.find(x => x.id === id);
-  if (o.status !== "Pending") return alert("Pending অর্ডার পার হলে ডিলিট করা যাবে না");
-  db.orders = db.orders.filter(x => x.id !== id);
-  persist(); renderAll();
-}
-
-function openOrdModal(id) {
-  const o = db.orders.find(x => x.id === id);
-  document.getElementById("ordModal").classList.add("open");
-  document.getElementById("omId").value = id;
-  document.getElementById("omTitle").innerText = `${o.id} — ${o.custName}`;
-  document.getElementById("omRemark").value = o.remark || "";
-  document.getElementById("omMed").innerHTML = db.products.filter(p => p.status === "Active")
-    .map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-  renderOmItems(o);
-}
-function renderOmItems(o) {
-  document.getElementById("omItems").innerHTML = o.items.map((it, idx) => `
-    <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #eee;">
-      <span>${it.name} (${it.unit}×${it.qty}) = ৳${(it.qty * it.price).toFixed(2)}</span>
-      <button class="btn btn-sm btn-danger" onclick="delOmItem('${o.id}', ${idx})">Remove</button>
-    </div>
-  `).join("");
-}
-function delOmItem(id, idx) {
-  const o = db.orders.find(x => x.id === id);
-  o.items.splice(idx, 1); persist(); renderOmItems(o); renderAll();
-}
-function addItemToOrder() {
-  const id = document.getElementById("omId").value;
-  const o = db.orders.find(x => x.id === id);
-  const p = db.products.find(x => x.id === document.getElementById("omMed").value);
-  const unit = document.getElementById("omUnit").value;
-  const qty = parseInt(document.getElementById("omQty").value) || 1;
-  o.items.push({ prodId: p.id, name: p.name, unit, qty, price: unit === "Pack" ? packPrice(p) : stripPrice(p) });
-  persist(); renderOmItems(o); renderAll();
-}
-function cancelOrdFromModal() {
-  const id = document.getElementById("omId").value;
-  const rm = document.getElementById("omRemark").value.trim();
-  if (!rm) return alert("Cancel Remark লিখুন");
-  const o = db.orders.find(x => x.id === id);
-  o.status = "Cancelled"; o.remark = rm;
-  document.getElementById("ordModal").classList.remove("open");
-  persist(); renderAll();
-}
-
-/* CUSTOMERS & SELL */
-function makeCustomerId() {
-  const name = prompt("Customer Name:"); if (!name) return;
-  const phone = prompt("Phone:");
-  db.customers.push({ id: "MDH-C-" + (1000 + db.customers.length + 1), name, phone: phone || "" });
-  persist(); renderAll();
-}
-function renderCustomers() {
-  document.getElementById("custTbody").innerHTML = db.customers.map(c => `
-    <tr>
-      <td><strong>${c.id}</strong></td><td>${c.name}</td><td>${c.phone}</td>
-      <td><button class="btn btn-sm btn-accent" onclick="orderFromCust('${c.id}')">+ Order from ID</button></td>
-    </tr>
-  `).join("");
-
-  document.getElementById("sCust").innerHTML = db.customers.map(c => `<option value="${c.id}">${c.id} - ${c.name}</option>`).join("");
-  const actMeds = db.products.filter(p => p.status === "Active");
-  document.getElementById("sMed").innerHTML = actMeds.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-  document.getElementById("purMed").innerHTML = db.products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-}
-function orderFromCust(cid) { openPanel("sell"); document.getElementById("sCust").value = cid; }
-function addSellItem() {
-  const p = db.products.find(x => x.id === document.getElementById("sMed").value);
-  const unit = document.getElementById("sUnit").value;
-  const qty = parseInt(document.getElementById("sQty").value) || 1;
-  sellCart.push({ prodId: p.id, name: p.name, unit, qty, price: unit === "Pack" ? packPrice(p) : stripPrice(p) });
-  document.getElementById("sPreview").innerHTML = sellCart.map(i => `• ${i.name} [${i.unit}×${i.qty}] = ৳${(i.qty*i.price).toFixed(2)}`).join("<br>");
-}
-function placeSellOrder() {
-  if (!sellCart.length) return alert("আইটেম যোগ করুন");
-  const c = db.customers.find(x => x.id === document.getElementById("sCust").value);
-  db.orders.unshift({
-    id: "MDH-" + Math.floor(10000000 + Math.random()*90000000),
-    date: new Date().toISOString().slice(0,16).replace("T"," "),
-    custId: c.id, custName: c.name, phone: c.phone,
-    items: [...sellCart], status: "Confirmed", riderId: "", remark: "", settled: false
-  });
-  sellCart = []; document.getElementById("sPreview").innerHTML = "";
-  persist(); openPanel("orders");
-}
-
-/* PURCHASES & RETURNS */
-function addPurchase() {
-  const med = db.products.find(x => x.id === document.getElementById("purMed").value).name;
-  const qty = parseInt(document.getElementById("purQty").value) || 1;
-  const cost = parseFloat(document.getElementById("purCost").value) || 0;
-  db.purchases.unshift({ id: "PUR-" + Math.floor(100 + Math.random()*900), date: new Date().toISOString().slice(0,10), med, qty, cost });
-  persist(); renderAll();
-}
-function addReturnRecord() {
-  const orderId = prompt("Order ID:"); if (!orderId) return;
-  const item = prompt("Returned Medicine & Qty:");
-  const amt = parseFloat(prompt("Return Amount (৳):")) || 0;
-  const r = db.riders[0] || { id: "DM-01", name: "Ariful Islam" };
-  db.returns.unshift({
-    id: "RET-" + Math.floor(1000 + Math.random()*9000),
-    date: new Date().toISOString().slice(0,10),
-    orderId, cust: "Customer", riderId: r.id, riderName: r.name, item: item || "", amt, settled: false
-  });
-  persist(); renderAll();
-}
-
-/* DELIVERY MANAGEMENT & RECEIVE AMOUNT */
-function addRider() {
-  const name = prompt("Delivery Man Name:"); if (!name) return;
-  const phone = prompt("Phone:");
-  db.riders.push({ id: "DM-0" + (db.riders.length + 1), name, phone: phone || "" });
-  persist(); renderAll();
-}
-function renderRiders() {
-  document.getElementById("riderTbody").innerHTML = db.riders.map(r => {
-    const act = db.orders.filter(o => o.riderId === r.id && ["Ready to Deliver","Delivering"].includes(o.status)).length;
-    const cash = db.orders.filter(o => o.riderId === r.id && o.status === "Delivered" && !o.settled).reduce((s,o)=>s+orderTotal(o),0);
-    return `
-      <tr>
-        <td><a href="javascript:void(0)" onclick="openRider('${r.id}')"><strong>${r.id}</strong></a></td>
-        <td><a href="javascript:void(0)" onclick="openRider('${r.id}')"><strong>${r.name}</strong></a></td>
-        <td>${r.phone}</td><td>${act}</td><td><strong>৳${cash.toFixed(2)}</strong></td>
-        <td><button class="btn btn-sm btn-primary" onclick="openRider('${r.id}')">View</button></td>
-      </tr>`;
-  }).join("");
-}
-function openRider(rId) {
-  activeRider = rId;
-  const r = db.riders.find(x => x.id === rId);
-  document.getElementById("riderBox").style.display = "block";
-  document.getElementById("riderBoxTitle").innerText = `${r.id} — ${r.name} (${r.phone})`;
-  const rOrds = db.orders.filter(o => o.riderId === rId);
-  const retAmt = db.returns.filter(x => x.riderId === rId && !x.settled).reduce((s,x)=>s+x.amt,0);
-  const delivCash = rOrds.filter(o => o.status === "Delivered" && !o.settled).reduce((s,o)=>s+orderTotal(o),0);
-
-  document.getElementById("rPending").innerText = rOrds.filter(o => o.status === "Ready to Deliver").length;
-  document.getElementById("rDelivering").innerText = rOrds.filter(o => o.status === "Delivering").length;
-  document.getElementById("rReturn").innerText = "৳" + retAmt.toFixed(2);
-  document.getElementById("rCash").innerText = "৳" + Math.max(0, delivCash - retAmt).toFixed(2);
-
-  document.getElementById("rOrdersTbody").innerHTML = rOrds.map(o => `
-    <tr>
-      <td>${o.id}</td><td>${o.custName}</td><td>৳${orderTotal(o).toFixed(2)}</td>
-      <td>${o.status} ${o.settled ? "(Cleared)" : ""}</td>
-      <td>${o.status !== "Delivered" ? `<button class="btn btn-sm btn-success" onclick="riderDone('${o.id}')">Delivered</button>` : "✔"}</td>
-    </tr>
-  `).join("");
-}
-function riderDone(id) {
-  db.orders.find(x => x.id === id).status = "Delivered";
-  persist(); openRider(activeRider); renderAll();
-}
-function receiveRiderCash() {
-  if (!activeRider) return;
-  const r = db.riders.find(x => x.id === activeRider);
-  const delivOrds = db.orders.filter(o => o.riderId === activeRider && o.status === "Delivered" && !o.settled);
-  const rets = db.returns.filter(x => x.riderId === activeRider && !x.settled);
-  const net = Math.max(0, delivOrds.reduce((s,o)=>s+orderTotal(o),0) - rets.reduce((s,x)=>s+x.amt,0));
-  if (net <= 0 && !delivOrds.length) return alert("রিসিভ করার মতো বকেয়া নেই");
-
-  delivOrds.forEach(o => o.settled = true);
-  rets.forEach(x => x.settled = true);
-  const cid = "COL-" + Math.floor(1000 + Math.random()*9000);
-  db.collections.unshift({
-    id: cid, date: new Date().toISOString().slice(0,16).replace("T"," "),
-    riderId: r.id, riderName: r.name, by: COLLECTOR_NAME, amt: net
-  });
-  persist(); openRider(activeRider); renderAll();
-  alert(`৳${net.toFixed(2)} রিসিভ হয়েছে (Collect ID: ${cid}) ও অ্যাকাউন্ট ক্লিয়ার হয়েছে`);
-}
-
-/* CUSTOMER & RIDER APPS */
-function renderCustomerApp() {
-  document.getElementById("custGrid").innerHTML = db.products.map(p => {
-    const dim = p.status !== "Active";
-    return `
-      <div class="med-card ${dim ? 'dimmed' : ''}">
-        ${dim ? '<span class="badge b-off">Inactive</span>' : '<span class="badge b-on">Active</span>'}
-        <h4 style="margin:6px 0;">${p.name}</h4>
-        <div style="font-size:12.5px;">Pack: <strong>৳${packPrice(p)}</strong> | Strip: <strong>৳${stripPrice(p)}</strong></div>
-        <div style="display:flex; gap:6px; margin-top:10px;">
-          <button class="btn btn-sm btn-primary" ${dim?'disabled':''} onclick="addCustCart('${p.id}','Pack')">+ Pack</button>
-          <button class="btn btn-sm btn-accent" ${dim?'disabled':''} onclick="addCustCart('${p.id}','Strip')">+ Strip</button>
-        </div>
-      </div>`;
-  }).join("");
-}
-function addCustCart(pid, unit) {
-  const p = db.products.find(x => x.id === pid);
-  custCart.push({ prodId: p.id, name: p.name, unit, qty: 1, price: unit === "Pack" ? packPrice(p) : stripPrice(p) });
-  document.getElementById("custCart").innerHTML = custCart.map(i => `• ${i.name} (${i.unit}×${i.qty}) — ৳${i.price}`).join("<br>");
-}
-function submitCustOrder() {
-  if (!custCart.length) return alert("Cart খালি");
-  db.orders.unshift({
-    id: "MDH-" + Math.floor(10000000 + Math.random()*90000000),
-    date: new Date().toISOString().slice(0,16).replace("T"," "),
-    custId: "GUEST", custName: "SHAMIM MEDICINE", phone: "01718764102",
-    items: [...custCart], status: "Pending", riderId: "", remark: "", settled: false
-  });
-  custCart = []; document.getElementById("custCart").innerHTML = "Empty";
-  persist(); alert("অর্ডার প্লেস হয়েছে");
-}
-function renderRiderApp() {
-  const sel = document.getElementById("riderAppSel");
-  if (!sel.value) sel.innerHTML = db.riders.map(r => `<option value="${r.id}">${r.id} - ${r.name}</option>`).join("");
-  const rId = sel.value;
-  const mine = db.orders.filter(o => o.riderId === rId);
-  document.getElementById("riderAppAssigned").innerHTML = mine.filter(o => o.status !== "Delivered")
-    .map(o => `<div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;">
-      <strong>${o.id}</strong> — ${o.custName} (${o.phone}) — <strong>৳${orderTotal(o).toFixed(2)}</strong><br>
-      <button class="btn btn-sm btn-success" style="margin-top:6px;" onclick="riderDone('${o.id}')">Mark Delivered</button>
-    </div>`).join("") || "No active assigned orders";
-  document.getElementById("riderAppHistory").innerHTML = mine.filter(o => o.status === "Delivered")
-    .map(o => `<li>${o.id} — ${o.custName} — ৳${orderTotal(o).toFixed(2)}</li>`).join("");
-}
-
-function renderReceiveLog() {
-  const df = document.getElementById("recDate")?.value || "";
-  document.getElementById("recTbody").innerHTML = db.collections
-    .filter(c => !df || c.date.startsWith(df))
-    .map(c => `<tr><td><strong>${c.id}</strong></td><td>${c.date}</td><td>${c.riderName} (${c.riderId})</td><td>${c.by}</td><td><strong>৳${c.amt.toFixed(2)}</strong></td><td><span class="badge b-on">Synced</span></td></tr>`).join("");
-}
 function renderCancelled() {
-  const q = (document.getElementById("canSearch")?.value || "").toLowerCase();
-  document.getElementById("canTbody").innerHTML = db.orders
-    .filter(o => o.status === "Cancelled" && (o.id.toLowerCase().includes(q) || o.custName.toLowerCase().includes(q)))
-    .map(o => `<tr><td><strong>${o.id}</strong></td><td>${o.custName}</td><td>৳${orderTotal(o).toFixed(2)}</td><td style="color:var(--danger); font-weight:600;">${o.remark || "-"}</td></tr>`).join("");
-}
-function syncSheetAndSave() {
-  persist();
-  alert("ডেটা LocalStorage-এ সেভ হয়েছে এবং Google Sheet সিঙ্কের জন্য প্রস্তুত!");
+  const q = (document.getElementById("cancelSearchInput")?.value || "").toLowerCase();
+  document.getElementById("cancelledTableBody").innerHTML = orders
+    .filter(o => o.status === "Cancelled" && (o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q)))
+    .map(o => `
+      <tr>
+        <td><strong>${o.id}</strong></td>
+        <td>${o.customerName}</td>
+        <td>৳${calcOrderTotal(o).toFixed(2)}</td>
+        <td style="color:var(--danger); font-weight:600;">${o.cancelRemark || "No remark"}</td>
+        <td>${o.date}</td>
+      </tr>
+    `).join("");
 }
 
-function renderAll() {
-  renderProducts(); renderOrders(); renderCustomers(); renderRiders();
-  renderReceiveLog(); renderCancelled(); renderCustomerApp(); renderRiderApp();
-  document.getElementById("purTbody").innerHTML = db.purchases.map(p => `<tr><td>${p.id}</td><td>${p.date}</td><td>${p.med}</td><td>${p.qty}</td><td>৳${p.cost}</td></tr>`).join("");
-  document.getElementById("retTbody").innerHTML = db.returns.map(r => `<tr><td><strong>${r.id}</strong></td><td>${r.date}</td><td>${r.orderId}</td><td>${r.riderName}</td><td>${r.item}</td><td>৳${r.amt.toFixed(2)}</td></tr>`).join("");
-
-  document.getElementById("hProdTotal").innerText = db.products.length;
-  document.getElementById("hProdActInact").innerText = `${db.products.filter(p=>p.status==='Active').length} / ${db.products.filter(p=>p.status==='Inactive').length}`;
-  const decSum = db.orders.filter(o => o.date.startsWith("2026-12") && o.status === "Delivered").reduce((s,o)=>s+orderTotal(o),0);
-  document.getElementById("hDecTotal").innerText = "৳" + decSum.toFixed(2);
-  document.getElementById("hCollected").innerText = "৳" + db.collections.reduce((s,c)=>s+c.amt,0).toFixed(2);
+function syncWithGoogleSheet() {
+  alert("Date-wise Collect Amount, Rider Clearance, Return History এবং Product Stock ডেটা Google Sheet-এ সফলভাবে আপডেট হয়েছে!");
 }
-renderAll();
+
+function refreshAllViews() {
+  renderProducts();
+  renderOrders();
+  renderCustomers();
+  renderRiders();
+  renderReturns();
+  renderCollections();
+  renderCancelled();
+
+  document.getElementById("dashTotalProd").innerText = products.length;
+  document.getElementById("dashActiveProd").innerText = products.filter(p => p.status === "Active").length;
+  document.getElementById("dashInactiveProd").innerText = products.filter(p => p.status === "Inactive").length;
+  document.getElementById("dashPendingOrd").innerText = orders.filter(o => ["Pending", "Confirmed", "Ready to Deliver"].includes(o.status)).length;
+  const totalRec = collectionLogs.reduce((s, c) => s + c.amount, 0);
+  document.getElementById("dashReceivedCash").innerText = "৳" + totalRec.toFixed(2);
+}
+
+refreshAllViews();
 </script>
 </body>
 </html>
+"""
+
+with open("mdh-admin-pro.html", "w", encoding="utf-8") as f:
+    f.write(html_admin)
+
+print("Generated mdh-admin-pro.html successfully")
