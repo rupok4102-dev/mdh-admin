@@ -1,9 +1,9 @@
 <!doctype html>
-<html lanewport" content="width=device-width,initial-scale=1">
-<meta nameg="bn">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="vi="theme-color" content="#071b34">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b34">
 <title>Meghna Drug House — Admin App</title>
 <style>
 :root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#ff7900;--border:#294767}
@@ -132,6 +132,9 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
           <button class="btn" type="button" onclick="showAdminTab('ordersTab')">1. Order List</button>
           <button class="btn" type="button" onclick="showAdminTab('productsTab')">2. Product List</button>
           <button class="btn green" type="button" onclick="showAdminTab('deliveryTab')">🚚 Delivery Manage</button>
+          <button class="btn blue" type="button" onclick="showAdminTab('deliveredHistoryTab')">Delivered History</button>
+          <button class="btn green" type="button" onclick="showAdminTab('cashCollectTab')">💵 Cash Collect</button>
+          <button class="btn alt" type="button" onclick="showAdminTab('cashHistoryTab')">Cash Collection History</button>
           <button class="btn green" type="button" onclick="showAdminTab('adminCatalogTab')">🛍️ Customer-এর মতো সব Product</button>
           <button class="btn" type="button" onclick="showAdminTab('customersTab')">3. Customer List</button>
           <button class="btn green" type="button" onclick="showAdminTab('sellTab')">4. Sell</button>
@@ -313,8 +316,25 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 
         <section id="returnTab" class="hide">
           <h3>Return Medicine (ফেরত ওষুধ ও স্টক অনুমোদন)</h3><div class="filter-bar"><label>From <input id="returnFromDate" type="date" onchange="renderReturnMedicineList()"></label><label>To <input id="returnToDate" type="date" onchange="renderReturnMedicineList()"></label><button class="btn sm alt" type="button" onclick="$('returnFromDate').value='';$('returnToDate').value='';renderReturnMedicineList()">সব তারিখ</button></div><div id="returnMedicineList"></div>
+          <h3 style="margin-top:22px">Admin Return History</h3><div id="adminReturnHistory"></div>
         </section>
 
+        <section id="deliveredHistoryTab" class="hide">
+          <h3>Delivered History</h3>
+          <div class="filter-bar"><label>From <input id="deliveredFromDate" type="date" onchange="renderDeliveredHistory()"></label><label>To <input id="deliveredToDate" type="date" onchange="renderDeliveredHistory()"></label><select id="deliveredDriverFilter" onchange="renderDeliveredHistory()"><option value="">সব Delivery Man</option></select></div>
+          <div id="deliveredHistoryList"></div>
+        </section>
+        <section id="cashCollectTab" class="hide">
+          <h3>Cash Collect — Delivery Man থেকে টাকা গ্রহণ</h3>
+          <div class="sub-box"><div class="form"><div><label>Delivery Man</label><select id="cashDeliveryMan"></select></div><div><label>Collection Date</label><input id="cashCollectionDate" type="date"></div><div><label>Collected Cash (৳)</label><input id="cashCollectionAmount" type="number" min="0.01" step="0.01" placeholder="টাকার পরিমাণ"></div><div><label>Note / Reference</label><input id="cashCollectionNote" placeholder="ঐচ্ছিক"></div></div><button class="btn green" style="margin-top:10px" type="button" onclick="saveCashCollection()">Save Collection</button><p id="cashCollectMsg" class="muted"></p></div>
+          <div class="filter-bar"><label>From Date <input id="cashFromDate" type="date" onchange="renderCashCollect()"></label><label>To Date <input id="cashToDate" type="date" onchange="renderCashCollect()"></label><select id="cashDriverFilter" onchange="renderCashCollect()"><option value="">সব Delivery Man</option></select><button class="btn sm alt" type="button" onclick="$('cashFromDate').value='';$('cashToDate').value='';$('cashDriverFilter').value='';renderCashCollect()">সব তারিখ</button></div>
+          <div id="cashCollectSummary"></div>
+        </section>
+        <section id="cashHistoryTab" class="hide">
+          <h3>Cash Collection History</h3>
+          <div class="filter-bar"><label>From Date <input id="cashHistFrom" type="date" onchange="renderCashHistory()"></label><label>To Date <input id="cashHistTo" type="date" onchange="renderCashHistory()"></label><select id="cashHistDriver" onchange="renderCashHistory()"><option value="">সব Delivery Man</option></select></div>
+          <div id="cashHistoryList"></div>
+        </section>
         <section id="authorizeTab" class="hide">
           <h3>Authorize (অনুমোদিত ব্যক্তি / স্বাক্ষর প্রোফাইল)</h3>
           <div class="form">
@@ -436,6 +456,8 @@ let customerOrderDocs = [];
 let dashboardCustomers = [];
 let purchasesDocs = [];
 let returnDocs = [];
+let cashCollectionDocs = [];
+let cashCollectionsUnsub = null;
 let stockTransactionsDocs = [];
 let sheetsWebAppUrl = "";
 let stockTransactionsUnsub = null;
@@ -586,8 +608,10 @@ onAuthStateChanged(auth, async user => {
     startCustomerDashboard();
     startPurchasesListener();
     startReturnsListener();
+    startCashCollectionsListener();
     renderAuthorizePreview();
     loadSheetsIntegration();
+    if ($('cashCollectionDate') && !$('cashCollectionDate').value) $('cashCollectionDate').value = new Date().toISOString().slice(0,10);
     startStockTransactionsListener();
   } else {
     if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
@@ -595,6 +619,7 @@ onAuthStateChanged(auth, async user => {
     if (customerUnsub) { customerUnsub(); customerUnsub = null; }
     if (purchasesUnsub) { purchasesUnsub(); purchasesUnsub = null; }
     if (returnsUnsub) { returnsUnsub(); returnsUnsub = null; }
+    if (cashCollectionsUnsub) { cashCollectionsUnsub(); cashCollectionsUnsub = null; }
     if (stockTransactionsUnsub) { stockTransactionsUnsub(); stockTransactionsUnsub = null; }
   }
 });
@@ -658,11 +683,11 @@ window.renderProducts = () => {
           const discount = Number(p.discount || 0);
           const stockNum = Number(p.stock ?? 0);
           const isInactive = (p.status || 'Active') === 'Inactive';
-          const isOut = stockNum <= 0 || isInactive;
+          const isOut = stockNum <= 0;
           return `
             <article class="card" style="${isInactive ? 'opacity:0.45;filter:grayscale(65%);' : ''}">
               ${discount ? `<div style="position:absolute;background:#ff7900;padding:5px 9px;border-radius:0 0 8px 0;font-weight:700;z-index:2">-${discount}%</div>` : ''}
-              ${isInactive ? `<div class="stock-out-badge">Inactive · Order বন্ধ</div>` : (isOut ? `<div class="stock-out-badge">00 · Stock Out</div>` : '')}
+              ${isInactive ? `<div class="stock-out-badge" style="background:#64748b">Inactive · অর্ডার করা যাবে</div>` : (isOut ? `<div class="stock-out-badge">00 · Stock Out</div>` : '')}
               <div class="photo">
                 ${p.image
                   ? `<img loading="lazy" src="${esc(String(p.image).trim())}" alt="${esc(p.name)}" onerror="this.style.display='none';this.parentElement.insertAdjacentText('beforeend','💊')">`
@@ -715,7 +740,6 @@ saveCart();
 window.addCart = id => {
   const p = productsData.find(x => x.id === id);
   if (!p) return;
-  if ((p.status || 'Active') === 'Inactive') return alert('এই Product Inactive — Order করা যাবে না।');
   if (Number(p.stock ?? 0) <= 0) return alert('00 Stock Out — এই পণ্যটি বর্তমানে স্টকে নেই।');
   const x = cart.find(x => x.id === id);
   if (x) {
@@ -1111,7 +1135,7 @@ window.toggleAdminMenu = () => {
 };
 
 window.showAdminTab = id => {
-  ['ordersTab', 'productsTab', 'adminCatalogTab', 'customersTab', 'sellTab', 'purchasesTab', 'returnTab', 'authorizeTab', 'stockTab', 'deliveryTab'].forEach(x => $(x)?.classList.toggle('hide', x !== id));
+  ['ordersTab', 'productsTab', 'adminCatalogTab', 'customersTab', 'sellTab', 'purchasesTab', 'returnTab', 'authorizeTab', 'stockTab', 'deliveryTab', 'deliveredHistoryTab', 'cashCollectTab', 'cashHistoryTab'].forEach(x => $(x)?.classList.toggle('hide', x !== id));
   if (id === 'ordersTab') { renderTopCustomerRequests(); renderDashboardOrders(); renderCancelledArchive(); }
   if (id === 'productsTab') renderDashboardProducts();
   if (id === 'adminCatalogTab') renderProducts();
@@ -1122,6 +1146,9 @@ window.showAdminTab = id => {
   if (id === 'authorizeTab') renderAuthorizePreview();
   if (id === 'stockTab') renderStockTab();
   if (id === 'deliveryTab') { startDeliveryMenListener(); renderDeliveryManage(); }
+  if (id === 'deliveredHistoryTab') renderDeliveredHistory();
+  if (id === 'cashCollectTab') { populateCashDeliverySelects(); renderCashCollect(); }
+  if (id === 'cashHistoryTab') { populateCashDeliverySelects(); renderCashHistory(); }
 };
 
 window.setOrderFilter = f => { dashboardOrderFilter = f; renderDashboardOrders(); };
@@ -1328,10 +1355,11 @@ window.renderReturnMedicineList = () => {
   const filteredReturns = returnDocs.filter(r => { const day=String(r.createdAt||'').slice(0,10); return (!from||day>=from)&&(!to||day<=to); });
   $('returnMedicineList').innerHTML = filteredReturns.length ? filteredReturns.map(r => `
     <div class="admin-item">
-      <div><b>${esc(r.medicineName)}</b> · Qty: <b>${Number(r.qty || 0)}</b> · Invoice: ${esc(r.invoiceNo || '')}<br><small>Date: ${esc(new Date(r.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Status: ${esc(r.status || 'Pending Approval')}</small></div>
-      <div>${r.status !== 'Approved' ? `<button class="btn green sm" type="button" onclick="approveReturnMedicine('${r.id}')">Approve & Restock</button>` : `<span class="order-item-row">✓ Restocked</span>`}</div>
+      <div><b>${esc(r.medicineName)}</b> · Qty: <b>${Number(r.qty || 0)}</b> · Invoice: ${esc(r.invoiceNo || '')}<br><small>Date: ${esc(new Date(r.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Delivery Man: ${esc(r.deliveryManName || r.deliveryId || r.deliveryManId || 'N/A')} · Status: ${esc(r.status || 'Pending Approval')}</small></div>
+      <div>${r.status !== 'Approved' ? `<button class="btn green sm" type="button" onclick="approveReturnMedicine('${r.id}')">Return Approve</button>` : `<span class="order-item-row">✓ Approved / History</span>`}</div>
     </div>
   `).join('') : '<p>কোনো Return Medicine নেই।</p>';
+  if ($('adminReturnHistory')) { const history = returnDocs.filter(r => r.status === 'Approved'); $('adminReturnHistory').innerHTML = history.map(r => `<div class="admin-item"><span><b>${esc(r.medicineName || 'Medicine')} × ${Number(r.qty || 0)}</b><br><small>Invoice: ${esc(r.invoiceNo || r.orderId || '')} · Delivery Man: ${esc(r.deliveryManName || r.deliveryId || r.deliveryManId || 'N/A')} · Approved: ${esc(r.approvedAt ? new Date(r.approvedAt).toLocaleString('en-GB') : '')}</small></span><b>Approved</b></div>`).join('') || '<p>এখনও কোনো Return Approve হয়নি।</p>'; }
 };
 
 window.approveReturnMedicine = async returnId => {
@@ -1344,7 +1372,7 @@ window.approveReturnMedicine = async returnId => {
     await recordStockMovement({ type: 'RETURN', productId: prodMatch.id, productName: rec.medicineName, qtyIn: rec.qty, reference: rec.invoiceNo || rec.orderId });
     renderStockTab();
   }
-  await updateDoc(doc(db, 'returns', returnId), { status: 'Approved', approvedAt: new Date().toISOString() });
+  await updateDoc(doc(db, 'returns', returnId), { status: 'Approved', approvedAt: new Date().toISOString(), activeAssignment: false, removedFromActiveAssignment: true });
 };
 
 window.updateOrderStatus = async (id, status) => {
@@ -1639,7 +1667,7 @@ window.renderDeliveryManage = () => {
     const assigned=dashboardOrderDocs.filter(o=>o.deliveryManId===d.id || (o.deliveryId && o.deliveryId===d.deliveryId));
     const delivered=assigned.filter(o=>o.status==='Delivered');
     const amount=delivered.reduce((sum,o)=>sum+Number(o.total||0),0);
-    const returns=returnDocs.filter(r=>r.deliveryManId===d.id || (r.deliveryId && r.deliveryId===d.deliveryId));
+    const returns=returnDocs.filter(r=>(r.deliveryManId===d.id || (r.deliveryId && r.deliveryId===d.deliveryId)) && r.status!=='Approved' && r.activeAssignment!==false);
     return `<div class="sub-box"><div class="row"><div><b>${esc(d.name||'')}</b><br><small>ID: ${esc(d.deliveryId||d.id)}</small></div><div><b>Delivered Amount: ৳${amount.toFixed(2)}</b><br><small>Assigned Order: ${assigned.filter(o=>o.status==='Delivering').length} · Delivered: ${delivered.length}</small></div></div><details style="margin-top:10px"><summary>Order ও Return Details দেখুন</summary><h4>Assigned / Delivered Orders</h4>${assigned.map(o=>`<div class="admin-item"><span><b>${esc(o.invoiceNo||o.id)}</b> · ${esc(o.customer||'')} · ৳${Number(o.total||0).toFixed(2)}<br><small>Status: ${esc(o.status||'Pending')}</small></span><button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Invoice</button></div>`).join('')||'<p>কোনো Order নেই।</p>'}<h4>Return</h4>${returns.map(r=>`<div class="admin-item"><span>${esc(r.medicineName||'Medicine')} × ${Number(r.qty||0)} · ${esc(r.status||'Pending Approval')}</span>${r.status!=='Returned' ? `<button class="btn green sm" type="button" onclick="markDeliveryReturn('${r.id}')">Mark Return</button>` : '<b>Returned</b>'}</div>`).join('')||'<p>কোনো Return নেই।</p>'}</details></div>`;
   }).join('');
 };
@@ -1648,6 +1676,53 @@ window.markDeliveryReturn = async returnId => {
   const rec=returnDocs.find(r=>r.id===returnId); if(!rec) return;
   if(!confirm('এই Return-টি Returned হিসেবে Mark করবেন?')) return;
   await updateDoc(doc(db,'returns',returnId),{status:'Returned',returnedAt:new Date().toISOString()});
+};
+
+function startCashCollectionsListener() {
+  if (cashCollectionsUnsub) cashCollectionsUnsub();
+  cashCollectionsUnsub = onSnapshot(query(collection(db, 'cashCollections'), orderBy('createdAt', 'desc')), snap => {
+    cashCollectionDocs = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    renderCashCollect(); renderCashHistory();
+  }, err => { console.warn('Cash collection listener:', err); });
+}
+window.populateCashDeliverySelects = () => {
+  const opts = '<option value="">সব Delivery Man</option>' + deliveryMenDocs.map(d => `<option value="${esc(d.id)}">${esc(d.deliveryId || d.id)} — ${esc(d.name || '')}</option>`).join('');
+  ['cashDriverFilter','cashHistDriver','deliveredDriverFilter'].forEach(id => { const el=$(id); if(el){const old=el.value;el.innerHTML=opts;el.value=old;} });
+  const form=$('cashDeliveryMan'); if(form){const old=form.value;form.innerHTML='<option value="">Delivery Man নির্বাচন করুন</option>'+deliveryMenDocs.map(d=>`<option value="${esc(d.id)}">${esc(d.deliveryId||d.id)} — ${esc(d.name||'')}</option>`).join('');form.value=old;}
+};
+function dateInRange(value, from, to) { const day=String(value||'').slice(0,10); return (!from||day>=from)&&(!to||day<=to); }
+function collectedForDriver(driverId, from='', to='') { return cashCollectionDocs.filter(c=>(!driverId||c.deliveryManId===driverId)&&dateInRange(c.collectionDate||c.createdAt,from,to)).reduce((s,c)=>s+Number(c.amount||0),0); }
+function deliveredForDriver(driverId, from='', to='') { return dashboardOrderDocs.filter(o=>(o.deliveryManId===driverId || o.deliveryId===deliveryMenDocs.find(d=>d.id===driverId)?.deliveryId) && o.status==='Delivered' && dateInRange(o.deliveredAt||o.updatedAt||o.createdAt,from,to)).reduce((s,o)=>s+Number(o.total||0),0); }
+window.saveCashCollection = async () => {
+  const driverId=$('cashDeliveryMan')?.value, amount=Number($('cashCollectionAmount')?.value||0), collectionDate=$('cashCollectionDate')?.value||new Date().toISOString().slice(0,10);
+  const driver=deliveryMenDocs.find(d=>d.id===driverId);
+  if(!driver) return alert('Delivery Man নির্বাচন করুন।');
+  if(!Number.isFinite(amount)||amount<=0) return alert('সঠিক Collection Amount দিন।');
+  try {
+    await addDoc(collection(db,'cashCollections'),{deliveryManId:driver.id,deliveryId:driver.deliveryId||driver.id,deliveryManName:driver.name||'',amount:Number(amount.toFixed(2)),collectionDate,note:$('cashCollectionNote')?.value.trim()||'',createdAt:new Date().toISOString(),createdBy:auth.currentUser?.uid||''});
+    $('cashCollectionAmount').value='';$('cashCollectionNote').value='';$('cashCollectMsg').textContent='Cash Collection সংরক্ষণ হয়েছে।';
+  } catch(e) { $('cashCollectMsg').textContent='সংরক্ষণ হয়নি: '+e.message; }
+};
+window.renderCashCollect = () => {
+  const host=$('cashCollectSummary'); if(!host)return;
+  const from=$('cashFromDate')?.value||'',to=$('cashToDate')?.value||'',driverId=$('cashDriverFilter')?.value||'';
+  const rows=deliveryMenDocs.filter(d=>!driverId||d.id===driverId);
+  const totalCollected=collectedForDriver(driverId,from,to);
+  const totalPending=rows.reduce((s,d)=>s+Math.max(0,deliveredForDriver(d.id,from,to)-collectedForDriver(d.id,from,to)),0);
+  host.innerHTML=`<div class="summary-cards"><div class="summary-card">Total Collected Cash<strong>৳${totalCollected.toFixed(2)}</strong></div><div class="summary-card">Pending Cash<strong>৳${totalPending.toFixed(2)}</strong></div><div class="summary-card">Delivery Man<strong>${rows.length}</strong></div></div>`+rows.map(d=>{const delivered=deliveredForDriver(d.id,from,to),collected=collectedForDriver(d.id,from,to),pending=Math.max(0,delivered-collected);return `<div class="sub-box"><b>${esc(d.name||'')} (${esc(d.deliveryId||d.id)})</b><div class="row"><span>Delivered Amount: ৳${delivered.toFixed(2)}</span><span>Collected: ৳${collected.toFixed(2)}</span><b>Pending: ৳${pending.toFixed(2)}</b></div></div>`}).join('')||'<p>কোনো Delivery Man নেই।</p>';
+};
+window.renderCashHistory = () => {
+  const host=$('cashHistoryList'); if(!host)return;
+  const from=$('cashHistFrom')?.value||'',to=$('cashHistTo')?.value||'',driverId=$('cashHistDriver')?.value||'';
+  const rows=cashCollectionDocs.filter(c=>(!driverId||c.deliveryManId===driverId)&&dateInRange(c.collectionDate||c.createdAt,from,to));
+  host.innerHTML=rows.map(c=>`<div class="admin-item"><span><b>${esc(c.deliveryManName||c.deliveryId||'Delivery Man')}</b> · ৳${Number(c.amount||0).toFixed(2)}<br><small>Date: ${esc(c.collectionDate||'')} · ID: ${esc(c.deliveryId||c.deliveryManId||'')} · ${esc(c.note||'')}</small></span></div>`).join('')+`<div class="grand-total-box">মোট Collection: ৳${rows.reduce((s,c)=>s+Number(c.amount||0),0).toFixed(2)}</div>`||'<p>কোনো Collection History নেই।</p>';
+};
+window.renderDeliveredHistory = () => {
+  const host=$('deliveredHistoryList');if(!host)return;
+  populateCashDeliverySelects();
+  const from=$('deliveredFromDate')?.value||'',to=$('deliveredToDate')?.value||'',driver=$('deliveredDriverFilter')?.value||'';
+  const rows=dashboardOrderDocs.filter(o=>o.status==='Delivered'&&(!driver||o.deliveryManId===driver)&&dateInRange(o.deliveredAt||o.updatedAt||o.createdAt,from,to));
+  host.innerHTML=rows.map(o=>`<div class="admin-item"><span><b>${esc(o.invoiceNo||o.id)}</b> · ${esc(o.customer||'')} · ৳${Number(o.total||0).toFixed(2)}<br><small>${esc(o.deliveryManName||o.deliveryId||'Unassigned')} · ${esc(o.deliveredAt||o.updatedAt||'')}</small></span><button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Invoice</button></div>`).join('')||'<p>কোনো Delivered Order নেই।</p>';
 };
 
 window.setProductStatusFilter = filter => { productStatusFilter = filter; renderDashboardProducts(); };
