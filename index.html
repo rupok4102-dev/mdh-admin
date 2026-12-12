@@ -35,27 +35,31 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 
 .dashboard-hero{position:relative;overflow:hidden;border-radius:26px;padding:34px 38px;margin:0 0 22px;color:#fff;background:linear-gradient(115deg,#0b2b55,#1765b7);box-shadow:0 12px 28px #123b7025}.dashboard-hero h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 8px;color:#fff}.dashboard-hero p{font-size:clamp(.95rem,2vw,1.25rem);margin:0 0 18px;color:#e4efff}.dash-date{color:#d5e6ff;margin-bottom:22px}.dash-actions{display:flex;gap:12px;flex-wrap:wrap}.dash-actions button{border:0;border-radius:13px;background:#fff;color:#123b70;padding:13px 19px;font-size:1rem;font-weight:800}.hero-cross{position:absolute;right:8%;top:-35px;font-size:250px;line-height:1;color:#ffffff0d;font-weight:900;pointer-events:none}.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dash-stat{min-width:0;min-height:145px;border-radius:23px;padding:19px 21px;color:#fff;background:linear-gradient(130deg,#0c3b78,#1768bf);box-shadow:0 8px 18px #123b7020;border:1px solid #6aa7ed55}.dash-stat span,.dash-stat small{display:block;color:#dcecff}.dash-stat span{font-size:1rem}.dash-stat b{display:block;font-size:2rem;line-height:1.2;margin:8px 0 4px;color:#fff;overflow-wrap:anywhere}.dash-stat small{font-size:.85rem}.user-pill{max-width:min(42vw,390px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-pill::first-letter{color:#16a34a}@media(max-width:600px){.dashboard-hero{padding:27px 22px;border-radius:25px}.dash-actions{gap:9px}.dash-actions button{padding:12px 14px;font-size:.93rem}.dashboard-stats{gap:13px}.dash-stat{min-height:135px;padding:17px 15px;border-radius:22px}.dash-stat span{font-size:.88rem}.dash-stat b{font-size:1.75rem}.dash-stat small{font-size:.78rem}.user-pill{display:inline-block;max-width:38vw;font-size:.68rem;padding:6px 8px}.topbar{padding:0 10px;gap:6px}.top-right{gap:6px}}
 
-/* Screenshot-matched blue Product Add/Edit layout; all original field IDs and data logic retained */
-.product-form-page-head{align-items:flex-start}
-.product-form-page-head p{max-width:950px;line-height:1.55}
-.product-form-panel{background:#fff!important;border:1px solid #d8e6f8!important;border-radius:16px!important;padding:18px!important;box-shadow:0 8px 25px rgba(20,65,130,.08)!important}
-.product-form-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:start}
-.product-form-grid .field{min-width:0}
-.product-form-grid .field label{font-size:.78rem;font-weight:750;color:#334155;margin-bottom:6px}
-.product-form-grid .field input,.product-form-grid .field select{width:100%;min-height:38px;border:1px solid #d5deea;border-radius:8px;padding:8px 10px;background:#fff}
-.product-form-grid .field input[readonly]{background:#f1f6fd;color:#23456e}
-.product-image-url-field{grid-column:span 4}
-.field-help{display:block;color:#718096;font-size:.73rem;margin-top:5px;line-height:1.4}
-.image-preview-btn{margin-top:8px}
-.product-image-preview-wrap{margin-top:14px;color:#334155;font-size:.83rem}
-.product-image-preview{width:210px;height:150px;margin-top:8px;border:1px dashed #b8cbe3;border-radius:11px;background:#f7faff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8190a5}
+/* Blue professional refresh: Product form and Purchase Entry */
+.product-form-panel{padding:20px;border:1px solid #c7dcf7;border-radius:16px;box-shadow:0 8px 24px #1d4ed812}
+.product-image-preview-wrap{margin-top:18px;font-size:.84rem;color:#334155}
+.product-image-preview{width:210px;height:150px;margin-top:8px;border:1px dashed #93b4da;border-radius:12px;background:#f5f9ff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#718096;font-size:2.4rem;overflow:hidden}
+.product-image-preview span{font-size:.78rem}
 .product-image-preview img{width:100%;height:100%;object-fit:contain;background:#fff}
-.product-form-notice{margin-top:12px!important;background:#fff8ec!important;border-color:#f1dfbd!important;color:#805d2b!important;font-size:.78rem}
-.product-form-panel .form-actions{margin-top:12px;gap:8px}
-.product-form-panel #productSaveBtn{background:#2563eb!important;color:#fff!important}
-.product-form-panel .btn.alt,.product-form-panel .btn.red{border-radius:8px}
-@media(max-width:1000px){.product-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.product-image-url-field{grid-column:span 3}}
-@media(max-width:650px){.product-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.product-image-url-field{grid-column:span 2}.product-form-panel{padding:13px!important}.product-image-preview{width:100%;max-width:210px}}
+.purchase-entry-panel{padding:22px;border-radius:16px}
+.purchase-section-title{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.purchase-section-title>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#2563eb;color:#fff;font-weight:850}
+.purchase-section-title h3{margin:0;color:#123b70;font-size:1.08rem}
+.purchase-section-title p{margin:3px 0 0;color:#64748b;font-size:.8rem}
+.purchase-top-grid{grid-template-columns:minmax(240px,2fr) minmax(130px,.7fr) minmax(130px,.7fr) minmax(160px,.8fr)}
+.purchase-search-field{min-width:0}
+.purchase-cart-heading{margin-top:26px;padding-top:20px;border-top:1px solid #e2eaf5}
+.purchase-cart-table{min-width:900px}
+.purchase-cart-table .table-input{min-width:100px;padding:8px}
+.purchase-cart-table td:first-child{min-width:175px}
+.purchase-calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.purchase-total-box{padding:11px 13px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;min-height:67px}
+.purchase-total-box span{display:block;font-size:.78rem;color:#64748b}
+.purchase-total-box b{display:block;color:#123b70;font-size:1.2rem;margin-top:5px}
+.purchase-calc-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;padding:12px;background:#f5f9ff;border-radius:10px;color:#475569;font-size:.85rem}
+.purchase-save-actions .btn{min-height:44px}
+@media(max-width:700px){.purchase-top-grid{grid-template-columns:1fr 1fr}.purchase-search-field{grid-column:1/-1}.purchase-calc-grid{grid-template-columns:1fr 1fr}.purchase-total-box{grid-column:1/-1}.product-image-preview{width:100%;max-width:230px}}
+
 </style>
 </head>
 <body>
@@ -121,7 +125,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       </section>
 
       <section id="productFormPage" class="page">
-        <div class="page-head product-form-page-head"><div><h2 id="productFormTitle">＋ Add Product</h2><p>Product Name, Category, Pack / Box MRP, Discount ও Stock / Display Unit নির্বাচন করুন। Single, Cream, Tablet & Capsule Unit ব্যবহার করুন।</p></div><button class="btn alt" type="button" onclick="showPage('productsPage')">Product List</button></div>
+        <div class="page-head"><div><h2 id="productFormTitle">＋ Add Product</h2><p>Box price ও box-এর strip সংখ্যা দিলে প্রতি strip-এর দাম অটো হিসাব হবে।</p></div><button class="btn alt" onclick="showPage('productsPage')">Product List</button></div>
         <form id="productForm" class="panel product-form-panel">
           <input id="productId" type="hidden">
           <div class="form-grid product-form-grid">
@@ -129,17 +133,16 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
             <div class="field"><label>Category *</label><input id="productCategory" required placeholder="যেমন: Tablet / Syrup"></div>
             <div class="field"><label>Pack / Box MRP (৳) *</label><input id="boxPrice" required type="number" min="0.01" step="0.01" placeholder="এক বক্সের দাম"></div>
             <div class="field"><label>এক Pack / Box-এ Strip সংখ্যা *</label><input id="stripsPerBox" required type="number" min="1" step="1" value="1" placeholder="এক বক্সে কয়টি strip"></div>
-            <div class="field"><label>Auto MRP per Strip (৳)</label><input id="stripPrice" readonly placeholder="অটো হিসাব হবে"><small class="field-help">Box Price ÷ Strips per Box</small></div>
+            <div class="field"><label>Auto MRP per Strip (৳)</label><input id="stripPrice" readonly placeholder="অটো হিসাব হবে"><div class="help">Box Price ÷ Strips per Box</div></div>
             <div class="field"><label>Strip Discount (%)</label><input id="productDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
             <div class="field"><label>Box Discount (%)</label><input id="boxDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
             <div class="field"><label>Selling Price per Strip (৳)</label><input id="sellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
             <div class="field"><label>Selling Price per Box (৳)</label><input id="boxSellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
             <div class="field"><label>Stock (Strip / Unit)</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
+            <div class="field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://..."></div>
             <div class="field"><label>Product Status</label><select id="productStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-            <div class="field product-image-url-field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://example.com/medicine.jpg"><small class="field-help">সঠিক ছবির Direct URL দিন, তারপর Preview দেখুন এবং Save করুন।</small><button class="btn blue sm image-preview-btn" type="button" onclick="previewProductImage()">Preview Image URL</button></div>
           </div>
-          <div class="product-image-preview-wrap"><b>Image Preview</b><div id="productImagePreview" class="product-image-preview"><span>Image Preview</span></div></div>
-          <div id="productPriceHelp" class="notice product-form-notice">Add Product-এ Opening Stock দিন। Edit Product-এ Add Stock Qty দিয়ে Stock বাড়াতে পারবেন অথবা Set Total Stock দিয়ে মোট Stock নির্ধারণ করতে পারবেন। Purchase করলে Stock স্বয়ংক্রিয়ভাবে বাড়বে।</div>
+          <div class="product-image-preview-wrap"><b>Image Preview</b><div id="productImagePreview" class="product-image-preview">💊<span>Image Preview</span></div></div><div id="productPriceHelp" class="notice" style="margin-top:14px">Customer App-এ Active পণ্য স্বাভাবিকভাবে এবং Inactive পণ্য হালকা/Dim দেখাবে; Inactive পণ্য অর্ডার করা যাবে না।</div>
           <div class="form-actions"><button id="productSaveBtn" class="btn" type="submit">Save Product</button><button class="btn alt" type="button" onclick="resetProductForm()">Clear</button><button class="btn red" type="button" onclick="showPage('productsPage')">Cancel</button></div>
           <div id="productFormMsg" class="table-note"></div>
         </form>
@@ -211,9 +214,31 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       </section>
 
       <section id="purchasesPage" class="page">
-        <div class="page-head"><div><h2>Product Purchases</h2><p>Purchase Save করলে একই Firebase products collection-এর stock বাড়বে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
-        <div class="panel"><h3>Purchase Medicine Search & Cart</h3><div class="form-grid"><div class="field"><label>Medicine Search</label><input id="purchaseMedicineSearch" list="purchaseMedicineOptions" placeholder="ওষুধের নাম লিখুন বা তালিকা থেকে নির্বাচন করুন"><datalist id="purchaseMedicineOptions"></datalist><input id="purchaseProduct" type="hidden"></div><div class="field"><label>Quantity (Strip / Unit)</label><input id="purchaseQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Company Name (Auto · চাইলে Edit করুন)</label><input id="purchaseCompany" placeholder="Product Category অটো Company Name হবে; চাইলে পরিবর্তন করুন"></div><div class="field"><label>Paid Amount (৳) — আপনি লিখবেন</label><input id="purchasePaid" type="number" min="0" step="0.01" placeholder="আপনি যত টাকা দিয়েছেন লিখুন"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div></div><div class="form-actions"><button class="btn blue" type="button" onclick="addPurchaseCartItem()">＋ Add to Purchase Cart</button><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button></div><div id="purchaseCartList"></div><div class="panel" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Company</b><b id="purchaseCompanySummary">—</b></div><div class="row" style="justify-content:space-between"><span>Total MRP</span><b id="purchaseTotalSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Paid Amount</span><b id="purchasePaidSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Difference / Discount</span><b id="purchasePercentSummary">0.00%</b></div></div><div class="help">একটি Purchase Invoice-এ একাধিক Medicine যোগ করতে পারবেন। Company Name হিসেবে Product-এর Category অটো আসবে; চাইলে Edit করুন। Cart Total অটো হবে। Paid Amount আপনি লিখবেন; (Total − Paid) ÷ Total × 100 হিসেবে Discount % দেখাবে।</div></div>
-        <h3>Purchase History</h3><div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total Amount</th><th>Paid Amount</th><th>Difference %</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
+        <div class="page-head"><div><h2>Purchase Entry</h2><p>Medicine Purchase, Invoice এবং Stock একসঙ্গে পরিচালনা করুন।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
+        <div class="panel purchase-entry-panel">
+          <div class="purchase-section-title"><div><h3>Medicine Search</h3><p>Search Medicine Name</p></div></div>
+          <div class="form-grid purchase-top-grid">
+            <div class="field purchase-search-field"><label>Medicine Search</label><input id="purchaseMedicineSearch" list="purchaseMedicineOptions" placeholder="Medicine Search..." autocomplete="off"><datalist id="purchaseMedicineOptions"></datalist><input id="purchaseProduct" type="hidden"></div>
+            <div class="field"><label>Strip / Unit</label><select id="purchaseUnit"><option value="Strip">Strip</option><option value="Unit">Unit</option></select></div>
+            <div class="field"><label>Quantity</label><input id="purchaseQty" type="number" min="1" step="1" value="1"></div>
+            <div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div>
+          </div>
+          <div class="form-actions"><button class="btn blue" type="button" onclick="addPurchaseCartItem()">＋ Add to Cart</button></div>
+          <div class="purchase-section-title purchase-cart-heading"><div><h3>Purchase Cart</h3><p>Medicine, Company, Quantity ও MRP Edit করুন</p></div></div>
+          <div id="purchaseCartList"><div class="dim">Purchase Cart খালি।</div></div>
+          <div class="purchase-section-title purchase-cart-heading"><div><h3>Purchase Calculation</h3><p>Total MRP, Paid Amount ও Discount</p></div></div>
+          <div class="purchase-calc-grid">
+            <div class="purchase-total-box"><span>Total MRP</span><b id="purchaseTotalSummary">৳0.00</b></div>
+            <div class="field"><label>Paid Amount (৳)</label><input id="purchasePaid" type="number" min="0" step="0.01" value="0" placeholder="Paid Amount"></div>
+            <div class="field"><label>Discount (%)</label><input id="purchaseDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
+          </div>
+          <div class="purchase-calc-foot"><span>Company: <b id="purchaseCompanySummary">—</b></span><span>Discount Amount: <b id="purchaseDiscountAmount">৳0.00</b></span></div>
+          <div class="form-actions purchase-save-actions"><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div>
+          <div class="help">Purchase Save হলে Firebase-এ Automatic Invoice তৈরি হবে এবং প্রতিটি Medicine-এর Stock নির্বাচিত Unit অনুযায়ী যোগ হবে।</div>
+        </div>
+        <div class="purchase-section-title"><div><h3>Purchase History</h3><p>পুরোনো Purchase Invoice খুঁজুন ও Print করুন</p></div></div>
+        <div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total MRP</th><th>Paid Amount</th><th>Discount %</th><th>Invoice</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
       </section>
 
       <section id="costsPage" class="page">
@@ -439,14 +464,11 @@ function calcProductPrices(){
   $('boxSellingPrice').value=box?(box*(1-boxDiscount/100)).toFixed(2):'';
 }
 ['boxPrice','stripsPerBox','productDiscount','boxDiscount'].forEach(id=>$(id).addEventListener('input',calcProductPrices));
-function resetProductForm(){ $('productForm').reset(); $('productId').value=''; $('stripsPerBox').value='1'; $('productDiscount').value='0'; $('boxDiscount').value='0'; $('productStock').value='0'; $('productStatus').value='Active'; $('productImage').value=''; $('productFormTitle').textContent='＋ Add Product'; $('productSaveBtn').textContent='Save Product'; $('productFormMsg').textContent=''; $('productImagePreview').innerHTML='<span>Image Preview</span>'; calcProductPrices(); }
+function updateProductImagePreview(){const url=$('productImage')?.value.trim()||'',box=$('productImagePreview');if(!box)return;box.innerHTML=url?`<img src="${esc(url)}" alt="Product image preview" onerror="this.parentElement.innerHTML='💊<span>Image URL load হয়নি</span>'">`:'💊<span>Image Preview</span>';}
+$('productImage')?.addEventListener('input',updateProductImagePreview);
+function resetProductForm(){ $('productForm').reset(); $('productId').value=''; $('stripsPerBox').value='1'; $('productDiscount').value='0'; $('boxDiscount').value='0'; $('productStock').value='0'; $('productStatus').value='Active'; $('productFormTitle').textContent='＋ Add Product'; $('productSaveBtn').textContent='Save Product'; $('productFormMsg').textContent=''; updateProductImagePreview();calcProductPrices(); }
 window.resetProductForm=resetProductForm;
 window.newProduct=()=>resetProductForm();
-
-window.previewProductImage=()=>{const url=$('productImage')?.value.trim()||'',box=$('productImagePreview');if(!box)return;if(!url){box.innerHTML='<span>Image Preview</span>';return;}const img=new Image();img.onload=()=>{box.innerHTML='';box.appendChild(img);};img.onerror=()=>{box.innerHTML='<span>ছবি লোড হয়নি। Direct Image URL পরীক্ষা করুন।</span>';};img.alt='Product image preview';img.src=url;};
-$('productImage')?.addEventListener('change',previewProductImage);
-$('productImage')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();previewProductImage();}});
-
 $('productForm').addEventListener('submit',async e=>{
   e.preventDefault(); if(!isAdmin)return toast('Admin login প্রয়োজন।');
   const name=$('productName').value.trim(), category=$('productCategory').value.trim(), boxPrice=Number($('boxPrice').value), stripsPerBox=Number($('stripsPerBox').value), discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0))), stock=Math.max(0,Number($('productStock').value||0)), image=$('productImage').value.trim(), status=$('productStatus').value;
@@ -465,8 +487,8 @@ window.editProduct=id=>{
   const p=products.find(x=>x.id===id);if(!p)return;
   $('productId').value=p.id;$('productName').value=p.name||'';$('productCategory').value=p.category||'';
   const strips=Math.max(1,Number(p.stripsPerBox||1));const stripPrice=Number(p.stripPrice??p.mrp??p.price??0);
-  $('stripsPerBox').value=strips;$('boxPrice').value=Number(p.boxPrice??(stripPrice*strips));$('productDiscount').value=Number(p.stripDiscount??p.discount??0);$('boxDiscount').value=Number(p.boxDiscount||0);$('productStock').value=Number(p.stock||0);$('productImage').value=p.image||'';$('productStatus').value=isActive(p)?'Active':'Inactive';
-  $('productFormTitle').textContent='✎ Edit Product';$('productSaveBtn').textContent='Update Product';calcProductPrices();previewProductImage();showPage('productFormPage');
+  $('stripsPerBox').value=strips;$('boxPrice').value=Number(p.boxPrice??(stripPrice*strips));$('productDiscount').value=Number(p.stripDiscount??p.discount??0);$('boxDiscount').value=Number(p.boxDiscount||0);$('productStock').value=Number(p.stock||0);$('productImage').value=p.image||'';$('productStatus').value=isActive(p)?'Active':'Inactive';updateProductImagePreview();
+  $('productFormTitle').textContent='✎ Edit Product';$('productSaveBtn').textContent='Update Product';calcProductPrices();showPage('productFormPage');
 };
 window.deleteProduct=async id=>{const p=products.find(x=>x.id===id);if(!p||!confirm(`“${p.name}” Product Delete করবেন?`))return;try{await deleteDoc(doc(db,'products',id));}catch(e){toast('Delete হয়নি: '+e.message);}};
 window.setProductStatus=async(id,status)=>{try{await updateDoc(doc(db,'products',id),{status,active:status==='Active',isActive:status==='Active',updatedAt:new Date().toISOString()});}catch(e){toast('Status change হয়নি: '+e.message);}};
@@ -770,7 +792,7 @@ window.quickPurchase=id=>{
  showPage('purchasesPage');populatePurchaseProducts();
  const p=products.find(x=>x.id===id);$('purchaseProduct').value=id;
  $('purchaseMedicineSearch').value=p?.name||'';
- if(p&&!purchaseCompanyManuallyEdited){$('purchaseCompany').value=purchaseSupplierOf(p);renderPurchaseCart();}
+ if(p){renderPurchaseCart();}
  $('purchaseQty').focus();
 };
 window.populatePurchaseProducts=()=>{
@@ -782,7 +804,7 @@ let purchaseCompanyManuallyEdited=false;
 // Product Category is used as Company Name, as requested.
 const purchaseSupplierOf=p=>String(p.category||p.Category||p.productCategory||'').trim();
 const purchaseAutoCompany=()=>[...new Set(purchaseCartItems.map(x=>x.companyName||'').filter(Boolean))].join(', ');
-const syncPurchaseCompany=()=>{if(!purchaseCompanyManuallyEdited)$('purchaseCompany').value=purchaseAutoCompany();};
+const syncPurchaseCompany=()=>{};
 const findPurchaseProduct=()=>{
  const id=$('purchaseProduct')?.value;
  if(id){const byId=products.find(p=>p.id===id);if(byId)return byId;}
@@ -791,59 +813,81 @@ const findPurchaseProduct=()=>{
  return products.find(p=>String(p.name||'').trim().toLowerCase()===text)||null;
 };
 window.addPurchaseCartItem=()=>{
- const p=findPurchaseProduct(),qty=Number($('purchaseQty')?.value||0);
+ const wasEmpty=purchaseCartItems.length===0,p=findPurchaseProduct(),qty=Number($('purchaseQty')?.value||0),unit=$('purchaseUnit')?.value||'Strip';
  if(!p)return toast('Medicine Search থেকে তালিকার সঠিক ওষুধটি নির্বাচন করুন।');
  if(!Number.isInteger(qty)||qty<1)return toast('সঠিক Quantity লিখুন।');
+ const baseMrp=Number(p.mrp??p.stripMrp??p.stripPrice??p.price??0),strips=Math.max(1,Number(p.stripsPerBox||1));
+ const unitMrp=baseMrp,stockQty=qty;
  const found=purchaseCartItems.find(x=>x.id===p.id);
- if(found)found.qty+=qty;
- else purchaseCartItems.push({id:p.id,name:p.name,qty,mrp:Number(p.mrp??p.stripMrp??p.stripPrice??p.price??0),companyName:purchaseSupplierOf(p)});
- syncPurchaseCompany();
- $('purchaseMedicineSearch').value='';$('purchaseProduct').value='';$('purchaseQty').value='1';renderPurchaseCart();
+ if(found){found.qty+=stockQty;found.displayQty+=qty;found.unit=unit;}
+ else purchaseCartItems.push({id:p.id,name:p.name,qty:stockQty,displayQty:qty,unit,mrp:unitMrp,companyName:purchaseSupplierOf(p)});
+ syncPurchaseCompany();if(wasEmpty){$('purchasePaid').value=purchaseCartItems.reduce((a,x)=>a+x.mrp*x.qty,0).toFixed(2);$('purchaseDiscount').value='0';}$('purchaseMedicineSearch').value='';$('purchaseProduct').value='';$('purchaseQty').value='1';renderPurchaseCart();
 };
-window.removePurchaseCartItem=id=>{
- purchaseCartItems=purchaseCartItems.filter(x=>x.id!==id);
+window.updatePurchaseItem=(id,key,value)=>{
+ const item=purchaseCartItems.find(x=>x.id===id);if(!item)return;
+ if(key==='qty'){const n=Math.max(1,Math.floor(Number(value)||1));item.displayQty=n;item.qty=n;}
+ if(key==='mrp')item.mrp=Math.max(0,Number(value)||0);
+ if(key==='companyName')item.companyName=String(value||'').trim();
  syncPurchaseCompany();renderPurchaseCart();
 };
+window.removePurchaseCartItem=id=>{purchaseCartItems=purchaseCartItems.filter(x=>x.id!==id);syncPurchaseCompany();renderPurchaseCart();};
+window.clearPurchaseCart=()=>{purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';renderPurchaseCart();};
 window.renderPurchaseCart=()=>{
  const el=$('purchaseCartList');if(!el)return;
- const total=purchaseCartItems.reduce((a,x)=>a+Number(x.mrp||0)*Number(x.qty||0),0),paid=Number($('purchasePaid')?.value||0),pct=total>0?((total-paid)/total*100):0;
- if($('purchaseCompanySummary'))$('purchaseCompanySummary').textContent=$('purchaseCompany')?.value.trim()||'—';
+ const total=purchaseCartItems.reduce((a,x)=>a+Number(x.mrp||0)*Number(x.qty||0),0),paid=Number($('purchasePaid')?.value||0),pct=total>0?Math.max(0,Math.min(100,(total-paid)/total*100)):0;
+ if($('purchaseCompanySummary'))$('purchaseCompanySummary').textContent=[...new Set(purchaseCartItems.map(x=>x.companyName).filter(Boolean))].join(', ')||'—';
  if($('purchaseTotalSummary'))$('purchaseTotalSummary').textContent=money(total);
- if($('purchasePaidSummary'))$('purchasePaidSummary').textContent=money(paid);
- if($('purchasePercentSummary'))$('purchasePercentSummary').textContent=(Number.isFinite(pct)?pct:0).toFixed(2)+'%';
- el.innerHTML=purchaseCartItems.length?`<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Qty</th><th>MRP / Strip</th><th>Total MRP</th><th></th></tr></thead><tbody>${purchaseCartItems.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.mrp)}</td><td>${money(x.mrp*x.qty)}</td><td><button class="btn red sm" onclick="removePurchaseCartItem('${x.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="dim">Purchase Cart খালি।</div>';
+ if($('purchaseDiscountAmount'))$('purchaseDiscountAmount').textContent=money(Math.max(0,total-paid));
+ if($('purchaseDiscount')&&document.activeElement!==$('purchaseDiscount'))$('purchaseDiscount').value=pct.toFixed(2);
+ el.innerHTML=purchaseCartItems.length?`<div class="table-wrap"><table class="purchase-cart-table"><thead><tr><th>Medicine Name</th><th>Company Name (Edit)</th><th>Quantity (Edit)</th><th>MRP (Edit)</th><th>Total MRP</th><th></th></tr></thead><tbody>${purchaseCartItems.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="help">${esc(x.unit||'Strip')} · Stock +${Number(x.qty||0)}</div></td><td><input class="table-input" value="${esc(x.companyName||'')}" onchange="updatePurchaseItem('${x.id}','companyName',this.value)"></td><td><input class="table-input" type="number" min="1" step="1" value="${Number(x.displayQty||x.qty||1)}" onchange="updatePurchaseItem('${x.id}','qty',this.value)"></td><td><input class="table-input" type="number" min="0" step="0.01" value="${Number(x.mrp||0)}" onchange="updatePurchaseItem('${x.id}','mrp',this.value)"></td><td><b>${money(x.mrp*x.qty)}</b></td><td><button class="btn red sm" onclick="removePurchaseCartItem('${x.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Purchase Cart খালি। Medicine Search করে Add to Cart চাপুন।</div>';
 };
+function recalcPurchaseFromDiscount(){
+ const total=purchaseCartItems.reduce((a,x)=>a+Number(x.mrp||0)*Number(x.qty||0),0),pct=Math.max(0,Math.min(100,Number($('purchaseDiscount')?.value||0)));
+ $('purchasePaid').value=Math.max(0,total-total*pct/100).toFixed(2);renderPurchaseCart();
+}
 $('purchasePaid')?.addEventListener('input',()=>renderPurchaseCart());
-$('purchaseCompany')?.addEventListener('input',()=>{purchaseCompanyManuallyEdited=true;renderPurchaseCart();});
+$('purchaseDiscount')?.addEventListener('input',recalcPurchaseFromDiscount);
 $('purchaseMedicineSearch')?.addEventListener('input',()=>{
- const val=$('purchaseMedicineSearch').value.trim().toLowerCase();
- const p=products.find(x=>String(x.name||'').trim().toLowerCase()===val);
+ const val=$('purchaseMedicineSearch').value.trim().toLowerCase(),p=products.find(x=>String(x.name||'').trim().toLowerCase()===val);
  $('purchaseProduct').value=p?.id||'';
- if(p&&!purchaseCompanyManuallyEdited&&!purchaseCartItems.length)$('purchaseCompany').value=purchaseSupplierOf(p);
 });
 $('purchaseMedicineSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPurchaseCartItem();}});
 $('purchaseDate').value=today();
 window.savePurchase=async()=>{
- const company=$('purchaseCompany').value.trim(),paid=Number($('purchasePaid').value||0),date=$('purchaseDate').value||today();
+ const paid=Number($('purchasePaid').value||0),date=$('purchaseDate').value||today();
  if(!purchaseCartItems.length)return toast('আগে Medicine Search করে Cart-এ যোগ করুন।');
- if(!company||!Number.isFinite(paid)||paid<0)return toast('Company Name ও সঠিক Paid Amount দিন।');
- const items=purchaseCartItems.map(x=>({...x,qty:Number(x.qty||0),mrp:Number(x.mrp||0)})),totalAmount=items.reduce((a,x)=>a+x.mrp*x.qty,0),companyCategories=[...new Set(items.map(x=>x.companyName||'').filter(Boolean))];
- if(items.some(x=>!Number.isInteger(x.qty)||x.qty<1||x.mrp<0))return toast('Cart-এর Quantity বা Unit Price সঠিক নয়।');
- if(totalAmount<=0)return toast('Purchase Total Amount শূন্য হতে পারবে না।');
- if(paid>totalAmount+0.001)return toast('Paid Amount, Total Amount-এর বেশি হতে পারবে না।');
- const discountPercent=Math.max(0,(totalAmount-paid)/totalAmount*100),invoiceNo='PUR-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(100+Math.random()*900),now=new Date().toISOString();
+ const items=purchaseCartItems.map(x=>({...x,qty:Number(x.qty||0),displayQty:Number(x.displayQty||x.qty||0),mrp:Number(x.mrp||0),companyName:String(x.companyName||'').trim()}));
+ const totalAmount=items.reduce((a,x)=>a+x.mrp*x.qty,0),companyCategories=[...new Set(items.map(x=>x.companyName).filter(Boolean))];
+ if(items.some(x=>!Number.isInteger(x.qty)||x.qty<1||!Number.isFinite(x.mrp)||x.mrp<=0))return toast('Cart-এর Quantity বা Unit MRP সঠিক নয়।');
+ if(totalAmount<=0)return toast('Purchase Total MRP শূন্য হতে পারবে না।');
+ if(!Number.isFinite(paid)||paid<0||paid>totalAmount+0.001)return toast('Paid Amount ০ থেকে Total MRP-এর মধ্যে দিন।');
+ const discountPercent=Math.max(0,Math.min(100,(totalAmount-paid)/totalAmount*100)),invoiceNo='PUR-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(100+Math.random()*900),now=new Date().toISOString(),company=companyCategories.join(', ');
  try{
   await runTransaction(db,async tx=>{
    const refs=items.map(x=>doc(db,'products',x.id)),snaps=[];
    for(const ref of refs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('একটি Medicine আর পাওয়া যাচ্ছে না।');snaps.push(snap);}
-   const purchaseRef=doc(collection(db,'purchases'));tx.set(purchaseRef,{invoiceNo,company,companyCategories,date,items,totalMrp:totalAmount,totalAmount,paidAmount:paid,collectedAmount:paid,discountPercent,createdAt:now,createdBy:auth.currentUser?.email||''});
+   const purchaseRef=doc(collection(db,'purchases'));
+   tx.set(purchaseRef,{invoiceNo,company,companyCategories,date,items,totalMrp:totalAmount,totalAmount,paidAmount:paid,collectedAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:now,createdBy:auth.currentUser?.email||''});
    items.forEach((x,i)=>{const stock=Number(snaps[i].data().stock||0)+x.qty;tx.update(refs[i],{stock});tx.set(doc(collection(db,'stockTransactions')),{date,type:'PURCHASE',productId:x.id,productName:x.name,reference:invoiceNo,qtyIn:x.qty,qtyOut:0,amount:paid*(x.mrp*x.qty/totalAmount),currentStock:stock,createdAt:now});});
   });
-  await syncSheetsEvent({type:'PURCHASE',date,reference:invoiceNo,invoiceNo,company,productItems:items.map(x=>({productId:x.id,productName:x.name,qty:x.qty,unitPrice:x.mrp,lineTotal:x.mrp*x.qty})),totalAmount,paidAmount:paid,discountPercent,amount:paid});
-  purchaseCartItems=[];purchaseCompanyManuallyEdited=false;renderPurchaseCart();$('purchaseCompany').value='';$('purchasePaid').value='';$('purchaseMedicineSearch').value='';$('purchaseProduct').value='';renderPurchases();toast('Purchase Invoice '+invoiceNo+' Save হয়েছে; সব Medicine-এর Stock একসঙ্গে বেড়েছে।');
+  await syncSheetsEvent({type:'PURCHASE',date,reference:invoiceNo,invoiceNo,company,productItems:items.map(x=>({productId:x.id,productName:x.name,companyName:x.companyName,qty:x.qty,unitPrice:x.mrp,lineTotal:x.mrp*x.qty})),totalAmount,paidAmount:paid,discountPercent,amount:paid});
+  const saved={invoiceNo,company,date,items,totalAmount,totalMrp:totalAmount,paidAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:now};
+  purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';renderPurchaseCart();$('purchaseMedicineSearch').value='';$('purchaseProduct').value='';renderPurchases();window.printPurchaseInvoice(saved);
+  toast('Purchase Invoice '+invoiceNo+' Save হয়েছে; সব Medicine-এর Stock বেড়েছে।');
  }catch(e){toast('Purchase save হয়নি: '+e.message);}
 };
-window.renderPurchases=()=>{const q=($('purchaseSearch')?.value||'').toLowerCase(),from=$('purchaseFrom')?.value||'',to=$('purchaseTo')?.value||'';const rows=purchases.filter(p=>[p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q)).filter(p=>inDateRange(p.date||p.createdAt,from,to));$('purchaseTable').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.date||'')}</td><td>${esc(p.invoiceNo||p.id)}</td><td>${esc(p.company||'')}</td><td>${(p.items||[]).map(i=>`${esc(i.name)} × ${Number(i.qty||1)}`).join(', ')}</td><td>${money(p.totalAmount??p.totalMrp??0)}</td><td>${money(p.paidAmount??p.collectedAmount??0)}</td><td>${Number(p.discountPercent||0).toFixed(2)}%</td></tr>`).join(''):'<tr><td colspan="7" class="empty">কোনো Purchase record নেই।</td></tr>';};
+window.printPurchaseInvoice=p=>{
+ if(!p)return;
+ const rows=(p.items||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.companyName||'')}</td><td>${Number(x.qty||0)}</td><td>${money(x.mrp)}</td><td>${money(Number(x.qty||0)*Number(x.mrp||0))}</td></tr>`).join('');
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>${esc(p.invoiceNo||'Purchase Invoice')}</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{color:#123b70;margin:0}p{color:#64748b}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #cbd5e1;padding:10px;text-align:left}th{background:#dbeafe}.total{margin:22px 0 0 auto;max-width:330px;line-height:2}.print{background:#2563eb;color:#fff;border:0;padding:10px 18px;border-radius:8px}@media print{.print{display:none}}</style></head><body><h1>MEGHNA DRUG HOUSE</h1><p>Purchase Invoice · ${esc(p.date||'')}<br>Invoice: <b>${esc(p.invoiceNo||'')}</b></p><table><thead><tr><th>Medicine</th><th>Company</th><th>Quantity</th><th>MRP</th><th>Total MRP</th></tr></thead><tbody>${rows}</tbody></table><div class="total"><b>Total MRP: ${money(p.totalMrp??p.totalAmount)}</b><br>Paid Amount: ${money(p.paidAmount)}<br>Discount: ${Number(p.discountPercent||0).toFixed(2)}% (${money(p.discountAmount??(Number(p.totalAmount||0)-Number(p.paidAmount||0)))})</div><button class="print" onclick="window.print()">Print Invoice</button></body></html>`;
+ const w=window.open('','_blank');if(!w)return toast('Invoice Print-এর জন্য browser popup allow করুন।');w.document.write(html);w.document.close();
+};
+window.renderPurchases=()=>{
+ const q=($('purchaseSearch')?.value||'').toLowerCase(),from=$('purchaseFrom')?.value||'',to=$('purchaseTo')?.value||'';
+ const rows=purchases.filter(p=>[p.invoiceNo,p.company,...(p.items||[]).flatMap(i=>[i.name,i.companyName])].join(' ').toLowerCase().includes(q)).filter(p=>inDateRange(p.date||p.createdAt,from,to));
+ $('purchaseTable').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.date||'')}</td><td><b>${esc(p.invoiceNo||p.id)}</b></td><td>${esc(p.company||'')}</td><td>${(p.items||[]).map(i=>`${esc(i.name)} × ${Number(i.qty||1)}`).join(', ')}</td><td>${money(p.totalMrp??p.totalAmount??0)}</td><td>${money(p.paidAmount??p.collectedAmount??0)}</td><td>${Number(p.discountPercent||0).toFixed(2)}%</td><td><button class="btn blue sm" onclick="printPurchaseHistory('${p.id}')">Invoice Print</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">কোনো Purchase record নেই।</td></tr>';
+};
+window.printPurchaseHistory=id=>{const p=purchases.find(x=>x.id===id);if(p)printPurchaseInvoice(p);};
 
 window.populateAdminReturnProducts=()=>{const el=$('adminReturnProduct');if(!el)return;const current=el.value;el.innerHTML='<option value="">Medicine নির্বাচন করুন</option>'+products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · Stock ${Number(p.stock||0)}</option>`).join('');if(products.some(p=>p.id===current))el.value=current;};
 $('adminReturnForm').addEventListener('submit',async e=>{e.preventDefault();const product=products.find(p=>p.id===$('adminReturnProduct').value),qty=Number($('adminReturnQty').value||0);if(!product||!Number.isInteger(qty)||qty<1)return toast('Medicine ও সঠিক Quantity দিন।');const now=new Date().toISOString(),returnId='MDH-ARET-'+Date.now().toString().slice(-8);try{await addDoc(collection(db,'returns'),{returnId,returnType:'Admin Return',productId:product.id,medicineName:product.name,qty,invoiceNo:$('adminReturnInvoice').value.trim(),note:$('adminReturnNote').value.trim(),status:'Pending Approval',createdAt:now,returnDate:today(),createdBy:auth.currentUser?.email||'Admin'});$('adminReturnForm').reset();$('adminReturnQty').value='1';toast('Admin Return ID তৈরি হয়েছে। Receive & Restock করলে stock বাড়বে।');}catch(e){toast('Admin Return save হয়নি: '+e.message);}});
