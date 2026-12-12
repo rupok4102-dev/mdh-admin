@@ -32,6 +32,8 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 .brand-mark,.hero-logo .seal{background:linear-gradient(145deg,#60a5fa,#1d4ed8)}
 .category-heading{background:#eff6ff;border-left-color:#2563eb;color:#123b70}
 
+
+.dashboard-hero{position:relative;overflow:hidden;border-radius:26px;padding:34px 38px;margin:0 0 22px;color:#fff;background:linear-gradient(115deg,#0b2b55,#1765b7);box-shadow:0 12px 28px #123b7025}.dashboard-hero h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 8px;color:#fff}.dashboard-hero p{font-size:clamp(.95rem,2vw,1.25rem);margin:0 0 18px;color:#e4efff}.dash-date{color:#d5e6ff;margin-bottom:22px}.dash-actions{display:flex;gap:12px;flex-wrap:wrap}.dash-actions button{border:0;border-radius:13px;background:#fff;color:#123b70;padding:13px 19px;font-size:1rem;font-weight:800}.hero-cross{position:absolute;right:8%;top:-35px;font-size:250px;line-height:1;color:#ffffff0d;font-weight:900;pointer-events:none}.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dash-stat{min-width:0;min-height:145px;border-radius:23px;padding:19px 21px;color:#fff;background:linear-gradient(130deg,#0c3b78,#1768bf);box-shadow:0 8px 18px #123b7020;border:1px solid #6aa7ed55}.dash-stat span,.dash-stat small{display:block;color:#dcecff}.dash-stat span{font-size:1rem}.dash-stat b{display:block;font-size:2rem;line-height:1.2;margin:8px 0 4px;color:#fff;overflow-wrap:anywhere}.dash-stat small{font-size:.85rem}.user-pill{max-width:min(42vw,390px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-pill::first-letter{color:#16a34a}@media(max-width:600px){.dashboard-hero{padding:27px 22px;border-radius:25px}.dash-actions{gap:9px}.dash-actions button{padding:12px 14px;font-size:.93rem}.dashboard-stats{gap:13px}.dash-stat{min-height:135px;padding:17px 15px;border-radius:22px}.dash-stat span{font-size:.88rem}.dash-stat b{font-size:1.75rem}.dash-stat small{font-size:.78rem}.user-pill{display:inline-block;max-width:38vw;font-size:.68rem;padding:6px 8px}.topbar{padding:0 10px;gap:6px}.top-right{gap:6px}}
 </style>
 </head>
 <body>
@@ -75,10 +77,24 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
     <div class="side-footer">Shared Firebase Database<br><span class="logo-small">MEGHNA DRUG HOUSE</span></div>
   </aside>
   <main class="main">
-    <header class="topbar"><div class="top-right"><button class="side-menu" type="button" aria-label="Open admin menu" onclick="toggleSidebar()">☰</button><button id="globalBack" class="back-btn" type="button" onclick="backPage()" style="display:none">← Back</button><div id="topTitle" class="top-title">Dashboard</div></div><div class="top-right"><span class="user-pill">● Admin Signed In</span><button class="btn sm" type="button" onclick="logoutAdmin()">Logout</button></div></header>
+    <header class="topbar"><div class="top-right"><button class="side-menu" type="button" aria-label="Open admin menu" onclick="toggleSidebar()">☰</button><button id="globalBack" class="back-btn" type="button" onclick="backPage()" style="display:none">← Back</button><div id="topTitle" class="top-title">Dashboard</div></div><div class="top-right"><span class="user-pill" id="adminEmailPill">● Admin Signed In</span><button class="btn sm" type="button" onclick="logoutAdmin()">Logout</button></div></header>
     <div class="content">
       <section id="dashboardPage" class="page active">
-        <div class="logo-stage"><div class="hero-logo"><div class="seal"><svg viewBox="0 0 80 80" width="76" height="76" role="img" aria-label="Medicine and healthcare logo"><rect x="8" y="27" width="47" height="25" rx="12.5" transform="rotate(-35 31 39)" fill="#fff"/><path d="M30 24l18 25" stroke="#1d4ed8" stroke-width="4"/><circle cx="57" cy="20" r="15" fill="#fff"/><path d="M57 11v18M48 20h18" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/></svg></div><h2>MEGHNA DRUG HOUSE</h2><p>Admin Dashboard</p></div></div>
+        <div class="dashboard-hero"><div><h2>MEGHNA DRUG HOUSE</h2><p>Admin Control Center · Medicine &amp; Healthcare</p><div class="dash-date" id="dashboardDate"></div><div class="dash-actions"><button onclick="newProduct();showPage('productFormPage')">＋ Add Product</button><button onclick="showPage('ordersPage')">View Orders</button><button onclick="showPage('customersPage')">Customers</button></div></div><div class="hero-cross">＋</div></div>
+        <div class="dashboard-stats">
+          <div class="dash-stat"><span>Total Products</span><b id="dashTotalProducts">0</b><small>Medicine catalogue</small></div>
+          <div class="dash-stat"><span>Active Products</span><b id="dashActiveProducts">0</b><small>Available catalogue</small></div>
+          <div class="dash-stat"><span>Total Customers</span><b id="dashCustomers">0</b><small>Registered customers</small></div>
+          <div class="dash-stat"><span>Pending Orders</span><b id="dashPending">0</b><small>Need confirmation</small></div>
+          <div class="dash-stat"><span>Ready for Delivery</span><b id="dashReady">0</b><small>Waiting for delivery man</small></div>
+          <div class="dash-stat"><span>Delivering</span><b id="dashDelivering">0</b><small>Currently on delivery</small></div>
+          <div class="dash-stat"><span>Delivered Orders</span><b id="dashDelivered">0</b><small>Successfully delivered</small></div>
+          <div class="dash-stat"><span>Cancelled Orders</span><b id="dashCancelled">0</b><small>Cancelled records</small></div>
+          <div class="dash-stat"><span>Total Sales</span><b id="dashSales">৳0.00</b><small>Delivered net amount</small></div>
+          <div class="dash-stat"><span>Pending Return</span><b id="dashReturns">0</b><small>Need admin approval</small></div>
+          <div class="dash-stat"><span>Inactive Products</span><b id="dashInactive">0</b><small>Not active catalogue</small></div>
+          <div class="dash-stat"><span>Return Amount</span><b id="dashReturnAmount">৳0.00</b><small>Approved returns</small></div>
+        </div>
       </section>
 
       <section id="productFormPage" class="page">
@@ -318,25 +334,40 @@ onAuthStateChanged(auth, user => {
   isAdmin=!!user;
   $('loginScreen').classList.toggle('hide',isAdmin);
   $('app').classList.toggle('hide',!isAdmin);
-  if(isAdmin){ startListeners(); showPage('dashboardPage'); } else { stopListeners(); pageStack=[]; toggleSidebar(false); }
+  if(isAdmin){ startListeners(); showPage('dashboardPage'); renderDashboard(); } else { stopListeners(); pageStack=[]; toggleSidebar(false); }
 });
 function stopListeners(){ unsubs.forEach(fn=>{try{fn()}catch(_){}}); unsubs=[]; }
+function renderDashboard(){
+ const active=products.filter(p=>isActive(p));
+ const delivered=orders.filter(o=>o.status==='Delivered');
+ const pendingReturns=returnsData.filter(r=>!['approved','rejected','completed'].includes(String(r.status||'pending').toLowerCase()));
+ const approvedReturns=returnsData.filter(r=>String(r.status||'').toLowerCase()==='approved');
+ const returnAmount=approvedReturns.reduce((sum,r)=>sum+Number(r.amount||r.returnAmount||0),0);
+ const sales=delivered.reduce((sum,o)=>sum+Number(o.netTotal??Math.max(0,Number(o.total||0)-Number(o.returnAmount||0))),0);
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+ set('dashTotalProducts',products.length);set('dashActiveProducts',active.length);set('dashInactive',products.length-active.length);set('dashCustomers',customers.length);
+ set('dashPending',orders.filter(o=>(o.status||'Pending')==='Pending').length);set('dashReady',orders.filter(o=>o.status==='Ready for Delivery'||o.deliveryStatus==='Ready for Delivery').length);
+ set('dashDelivering',orders.filter(o=>o.status==='Delivering').length);set('dashDelivered',delivered.length);set('dashCancelled',orders.filter(o=>o.status==='Cancelled').length);
+ set('dashSales',money(sales));set('dashReturns',pendingReturns.length);set('dashReturnAmount',money(returnAmount));
+ const d=$('dashboardDate');if(d)d.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+ const email=auth.currentUser?.email||'Admin Signed In';set('adminEmailPill','● '+email);
+}
 function startListeners(){
   stopListeners();
   orderSnapshotInitialized=false;
-  unsubs.push(onSnapshot(collection(db,'products'),snap=>{ products=snap.docs.map(d=>({id:d.id,...d.data()})); renderProductsTable(); renderCategories(); renderStock(); populatePurchaseProducts(); populateAdminReturnProducts(); renderOrders(); renderReadyOrders(); renderDeliveryOrders(); } ,e=>console.error('products',e)));
-  unsubs.push(onSnapshot(collection(db,'customers'),snap=>{customers=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCustomers();},e=>console.error('customers',e)));
+  unsubs.push(onSnapshot(collection(db,'products'),snap=>{ products=snap.docs.map(d=>({id:d.id,...d.data()})); renderProductsTable(); renderCategories(); renderStock(); populatePurchaseProducts(); populateAdminReturnProducts(); renderOrders(); renderReadyOrders(); renderDeliveryOrders(); renderDashboard(); } ,e=>console.error('products',e)));
+  unsubs.push(onSnapshot(collection(db,'customers'),snap=>{customers=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCustomers();renderDashboard();},e=>console.error('customers',e)));
   unsubs.push(onSnapshot(collection(db,'orders'),snap=>{
     const newlyAdded=orderSnapshotInitialized?snap.docChanges().filter(ch=>ch.type==='added').map(ch=>ch.doc.id):[];
     orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);
-    renderOrders();renderReadyOrders();renderDeliveryOrders();renderDeliveredHistory();renderSell();renderCashCollections();renderReports();renderCancelledHistory();
+    renderOrders();renderReadyOrders();renderDeliveryOrders();renderDeliveredHistory();renderSell();renderCashCollections();renderReports();renderCancelledHistory();renderDashboard();
     orderSnapshotInitialized=true;
     newlyAdded.forEach(id=>{const incoming=orders.find(o=>o.id===id);if(incoming&&!incoming.stockDeducted&&['Pending','Confirmed'].includes(incoming.status||'Pending'))reserveIncomingOrderStock(id);});
   },e=>console.error('orders',e)));
   unsubs.push(onSnapshot(collection(db,'deliveryStaff'),snap=>{staff=snap.docs.map(d=>({id:d.id,...d.data()}));renderStaff();renderReadyOrders();renderDeliveryOrders();renderCashCollections();},e=>console.error('deliveryStaff',e)));
 
   unsubs.push(onSnapshot(collection(db,'purchases'),snap=>{purchases=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderPurchases();renderReports();},e=>console.error('purchases',e)));
-  unsubs.push(onSnapshot(collection(db,'returns'),snap=>{returnsData=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderReturns();},e=>console.error('returns',e)));
+  unsubs.push(onSnapshot(collection(db,'returns'),snap=>{returnsData=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderReturns();renderDashboard();},e=>console.error('returns',e)));
   unsubs.push(onSnapshot(collection(db,'cashCollections'),snap=>{cashData=snap.docs.map(d=>({id:d.id,...d.data()}));renderCashCollections();},e=>console.error('cashCollections',e)));
   unsubs.push(onSnapshot(collection(db,'cashReceipts'),snap=>{cashReceipts=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCashCollections();},e=>console.error('cashReceipts',e)));
   getDoc(doc(db,'settings','integrations')).then(snap=>{sheetsWebAppUrl=snap.exists()?String(snap.data().sheetsWebAppUrl||''):'';if($('sheetsUrl'))$('sheetsUrl').value=sheetsWebAppUrl;}).catch(e=>console.warn('Sheets URL',e));
@@ -426,7 +457,7 @@ function statusClass(s){if(s==='Delivered')return'delivered';if(s==='Cancelled')
 function orderItemsText(o){return (o.items||[]).map(i=>`<span class="chip">${esc(i.name)} × ${Number(i.qty||1)}</span>`).join('');}
 function orderCard(o,extra=''){
  const status=o.status||'Pending';const cash=o.cashCollectionStatus||'Due';
- return `<article class="order-card"><div class="order-top"><div><b>${esc(o.invoiceNo||o.id)}</b> · ${esc(o.customer||'Customer')}<div class="dim" style="font-size:.8rem">${esc(o.phone||'')} · ${esc(o.createdAt?new Date(o.createdAt).toLocaleString('en-GB'):'')}</div></div><div class="row"><span class="status ${statusClass(status)}">${esc(status)}</span><b>${money(o.netTotal??o.total)}</b></div></div><div class="order-items">${orderItemsText(o)}</div><div class="dim" style="font-size:.8rem">${esc(o.address||'')}</div>${o.deliveryStaffName?`<div class="table-note">Delivery Man: <b>${esc(o.deliveryStaffName)}</b> · ${esc(o.deliveryStaffPhone||'')} · ${esc(o.deliveryStaffID||o.deliveryStaffId||'')} · ${esc(o.deliveryStatus||'')}</div>`:''}${o.stockReservationStatus&&o.stockReservationStatus!=='Reserved'?`<div class="notice">Stock Status: ${esc(o.stockReservationStatus)} · ${esc(o.stockReservationError||'Admin review প্রয়োজন')}</div>`:''}${extra}</article>`;
+ return `<article class="order-card"><div class="order-top"><div><b>${esc(o.invoiceNo||o.id)}</b> · ${esc(o.customer||'Customer')}<div class="dim" style="font-size:.8rem">${esc(o.phone||'')} · ${esc(o.createdAt?new Date(o.createdAt).toLocaleString('en-GB'):'')}</div></div><div class="row"><span class="status ${statusClass(status)}">${esc(status)}</span><b>${money(o.total)}</b></div></div><div class="order-items">${orderItemsText(o)}</div><div class="dim" style="font-size:.8rem">${esc(o.address||'')}</div>${o.deliveryStaffName?`<div class="table-note">Delivery Man: <b>${esc(o.deliveryStaffName)}</b> · ${esc(o.deliveryStaffPhone||'')} · ${esc(o.deliveryStaffID||o.deliveryStaffId||'')} · ${esc(o.deliveryStatus||'')}</div>`:''}${o.stockReservationStatus&&o.stockReservationStatus!=='Reserved'?`<div class="notice">Stock Status: ${esc(o.stockReservationStatus)} · ${esc(o.stockReservationError||'Admin review প্রয়োজন')}</div>`:''}${extra}</article>`;
 }
 function inDateRange(v,from,to){const d=normalDate(v);return (!from||d>=from)&&(!to||d<=to);}
 function normalDate(v){if(v?.toDate)return v.toDate().toISOString().slice(0,10);if(typeof v?.seconds==='number')return new Date(v.seconds*1000).toISOString().slice(0,10);const s=String(v||'');if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v||0);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);}
@@ -439,19 +470,18 @@ window.openInvoice=orderId=>{
   const p=products.find(x=>x.id===it.id),qty=Number(it.qty||1);
   const mrp=Number(it.mrp??p?.mrp??it.price??0),discount=Number(it.discount??it.stripDiscount??p?.stripDiscount??p?.discount??0);
   const unitPrice=Number(it.price??mrp*(1-discount/100)),lineMrp=mrp*qty,linePay=unitPrice*qty,lineDiscount=lineMrp-linePay;
-  const returned=Number((o.returnedItems||[]).filter(x=>(x.productId&&x.productId===(it.id||it.productId))||(!x.productId&&x.medicineName===it.name)).reduce((a,x)=>a+Number(x.qty||0),0));
-  const returnedQty=Math.min(qty,returned),returnedValue=unitPrice*returnedQty;
   subtotal+=lineMrp;discountTotal+=lineDiscount;
-  return `<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${qty}${returnedQty?`<br><small style="color:#b45309">Returned: ${returnedQty}</small>`:''}</td><td>${money(mrp)}</td><td>${discount.toFixed(2)}%</td><td>${money(linePay)}${returnedQty?`<br><small style="color:#b45309">Return: −${money(returnedValue)}</small>`:''}</td>${canEdit?`<td><button class="btn sm" onclick="removeConfirmedItem('${o.id}',${i})">Delete</button></td>`:''}</tr>`;
+  return `<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${qty}</td><td>${money(mrp)}</td><td>${discount.toFixed(2)}%</td><td>${money(linePay)}</td>${canEdit?`<td><button class="btn sm" onclick="removeConfirmedItem('${o.id}',${i})">Delete</button></td>`:''}</tr>`;
  }).join('');
- const originalPayable=items.length?Math.max(0,subtotal-discountTotal):Number(o.total||0);
- const returnedAmount=Number(o.returnAmount||0),payable=Math.max(0,originalPayable-returnedAmount);
+ const payable=items.length?Math.max(0,subtotal-discountTotal):Number(o.total||0);
  const productOptions=products.filter(isActive).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.price??p.mrp)}</option>`).join('');
  const editPanel=canEdit?`<div class="panel" style="margin-top:14px"><b>Confirmed Order — Add / Delete Items</b><p class="help">Ready for Delivery করার আগে পর্যন্ত item edit করা যাবে। Ready হলে এই option বন্ধ হবে।</p><div class="row"><select id="invoiceAddProduct" class="table-input" style="max-width:360px"><option value="">Product নির্বাচন করুন</option>${productOptions}</select><input id="invoiceAddQty" class="table-input" type="number" min="1" step="1" value="1" style="width:95px"><button class="btn" onclick="addConfirmedItem('${o.id}')">＋ Add Item</button></div></div>`:`<div class="notice" style="margin-top:12px">${o.status==='Ready for Delivery'||['Delivering','Delivered'].includes(o.status)?'Ready for Delivery হওয়ার পর Item Edit বন্ধ।':'এই Order-এর Item Edit বন্ধ।'}</div>`;
- $('invoiceBody').innerHTML=`<div style="font-family:Arial,sans-serif;color:#172033"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0;color:#123b70">💊 ✚</h2><b>MEGHNA DRUG HOUSE</b><br><small>Medicine & Healthcare</small></div><div style="text-align:right"><b>INVOICE</b><br>${esc(o.invoiceNo||o.id)}<br>${esc(new Date(o.createdAt||Date.now()).toLocaleString('en-GB'))}</div></div><hr><p><b>Customer:</b> ${esc(o.customer||'')}<br><b>Phone:</b> ${esc(o.phone||'')}<br><b>Address:</b> ${esc(o.address||'')}<br><b>Status:</b> ${esc(o.status||'Pending')}</p><div class="table-wrap"><table class="invoice-table"><thead><tr><th>SL</th><th>Item Name</th><th>Qnty</th><th>MRP</th><th>Discount %</th><th>Discountable Price</th>${canEdit?'<th>Action</th>':''}</tr></thead><tbody>${rows||`<tr><td colspan="${canEdit?7:6}" class="empty">No items</td></tr>`}</tbody></table></div><div class="invoice-total"><div>Subtotal (MRP): <b>${money(subtotal)}</b></div><div>Discount Amount: <b>− ${money(discountTotal)}</b></div><div>Original Payable: <b>${money(originalPayable)}</b></div>${returnedAmount?`<div style="color:#b45309">Approved Return: <b>− ${money(returnedAmount)}</b></div>`:''}<div style="font-size:1.1rem;border-top:1px solid #bfdbfe;padding-top:6px"><b>Net Payable: ${money(payable)}</b></div></div>${editPanel}<p style="margin-top:25px">Thank you for shopping with Meghna Drug House.</p></div>`;
+ $('invoiceBody').innerHTML=`<div style="font-family:Arial,sans-serif;color:#172033"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0;color:#123b70">💊 ✚</h2><b>MEGHNA DRUG HOUSE</b><br><small>Medicine & Healthcare</small></div><div style="text-align:right"><b>INVOICE</b><br>${esc(o.invoiceNo||o.id)}<br>${esc(new Date(o.createdAt||Date.now()).toLocaleString('en-GB'))}</div></div><hr><p><b>Customer:</b> ${esc(o.customer||'')}<br><b>Phone:</b> ${esc(o.phone||'')}<br><b>Address:</b> ${esc(o.address||'')}<br><b>Status:</b> ${esc(o.status||'Pending')}</p><div class="table-wrap"><table class="invoice-table"><thead><tr><th>SL</th><th>Item Name</th><th>Qnty</th><th>MRP</th><th>Discount %</th><th>Discountable Price</th>${canEdit?'<th>Action</th>':''}</tr></thead><tbody>${rows||`<tr><td colspan="${canEdit?7:6}" class="empty">No items</td></tr>`}</tbody></table></div><div class="invoice-total"><div>Subtotal (MRP): <b>${money(subtotal)}</b></div><div>Discount Amount: <b>− ${money(discountTotal)}</b></div><div style="font-size:1.1rem;border-top:1px solid #bfdbfe;padding-top:6px"><b>Payable Amount: ${money(payable)}</b></div></div>${editPanel}<p style="margin-top:25px">Thank you for shopping with Meghna Drug House.</p></div>`;
  if(!$('invoiceDialog').open)$('invoiceDialog').showModal();
 };
-window.printInvoice=()=>{const w=window.open('','_blank');if(!w)return toast('Print window খুলতে Popup allow করুন।');w.document.write(`<html><head><title>MDH Invoice</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#172033}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}.invoice-total{margin:15px 0 0 auto;max-width:350px;line-height:1.8}@media print{button{display:none}}</style></head><body>${$('invoiceBody').innerHTML}</body></html>`);w.document.close();w.focus();w.print();};
+window.printInvoice=()=>{const w=window.open('','_blank');if(!w)return toast('Print window খুলতে Popup allow করুন।');w.document.write(`<html><head><title>MDH Invoice</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#172033}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}.invoice-total{margin:15px 0 0 auto;max-width:350px;line-height:1.8}@media print{button{display:none}}
+.dashboard-hero{position:relative;overflow:hidden;border-radius:26px;padding:34px 38px;margin:0 0 22px;color:#fff;background:linear-gradient(115deg,#0b2b55,#1765b7);box-shadow:0 12px 28px #123b7025}.dashboard-hero h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 8px;color:#fff}.dashboard-hero p{font-size:clamp(.95rem,2vw,1.25rem);margin:0 0 18px;color:#e4efff}.dash-date{color:#d5e6ff;margin-bottom:22px}.dash-actions{display:flex;gap:12px;flex-wrap:wrap}.dash-actions button{border:0;border-radius:13px;background:#fff;color:#123b70;padding:13px 19px;font-size:1rem;font-weight:800}.hero-cross{position:absolute;right:8%;top:-35px;font-size:250px;line-height:1;color:#ffffff0d;font-weight:900;pointer-events:none}.dashboard-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dash-stat{min-width:0;min-height:145px;border-radius:23px;padding:19px 21px;color:#fff;background:linear-gradient(130deg,#0c3b78,#1768bf);box-shadow:0 8px 18px #123b7020;border:1px solid #6aa7ed55}.dash-stat span,.dash-stat small{display:block;color:#dcecff}.dash-stat span{font-size:1rem}.dash-stat b{display:block;font-size:2rem;line-height:1.2;margin:8px 0 4px;color:#fff;overflow-wrap:anywhere}.dash-stat small{font-size:.85rem}.user-pill{max-width:min(42vw,390px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-pill::first-letter{color:#16a34a}@media(max-width:600px){.dashboard-hero{padding:27px 22px;border-radius:25px}.dash-actions{gap:9px}.dash-actions button{padding:12px 14px;font-size:.93rem}.dashboard-stats{gap:13px}.dash-stat{min-height:135px;padding:17px 15px;border-radius:22px}.dash-stat span{font-size:.88rem}.dash-stat b{font-size:1.75rem}.dash-stat small{font-size:.78rem}.user-pill{display:inline-block;max-width:38vw;font-size:.68rem;padding:6px 8px}.topbar{padding:0 10px;gap:6px}.top-right{gap:6px}}
+</style></head><body>${$('invoiceBody').innerHTML}</body></html>`);w.document.close();w.focus();w.print();};
 
 window.downloadInvoicePDF=()=>{
  const content=$('invoiceBody');if(!content)return;
@@ -680,7 +710,7 @@ window.renderStock=()=>{
  const events=stockEvents.filter(t=>inDateRange(t.date||t.createdAt,from,to)).filter(t=>[t.type,t.productName,t.reference].join(' ').toLowerCase().includes(q));$('stockEventsTable').innerHTML=events.length?events.map(t=>`<tr><td>${esc(normalDate(t.date||t.createdAt))}</td><td>${esc(t.type||'')}</td><td>${esc(t.productName||'')}</td><td>${esc(t.reference||'')}</td><td>${Number(t.qtyIn||0)}</td><td>${Number(t.qtyOut||0)}</td><td>${t.currentStock??'—'}</td><td>${money(t.amount||0)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">এই তারিখে Stock Movement নেই।</td></tr>';
 };
 
-window.renderSell=()=>{const q=($('sellSearch')?.value||'').toLowerCase(),from=$('sellFrom')?.value||'',to=$('sellTo')?.value||'';const rows=orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)).filter(o=>[o.invoiceNo,o.customer,o.phone,o.deliveryStaffName].join(' ').toLowerCase().includes(q));const total=rows.reduce((s,o)=>s+Number(o.netTotal??o.total??0),0),cash=rows.reduce((s,o)=>s+Number(o.cashCollectedAmount||0),0);$('sellCount').textContent=rows.length;$('sellAmount').textContent=money(total);$('sellCash').textContent=money(cash);$('sellList').innerHTML=rows.length?rows.map(o=>orderCard(o,`<div class="form-actions"><button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice</button></div>`)).join(''):'<div class="panel empty">এই তারিখে Sell record নেই।</div>';};
+window.renderSell=()=>{const q=($('sellSearch')?.value||'').toLowerCase(),from=$('sellFrom')?.value||'',to=$('sellTo')?.value||'';const rows=orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)).filter(o=>[o.invoiceNo,o.customer,o.phone,o.deliveryStaffName].join(' ').toLowerCase().includes(q));const total=rows.reduce((s,o)=>s+Number(o.total||0),0),cash=rows.reduce((s,o)=>s+Number(o.cashCollectedAmount||0),0);$('sellCount').textContent=rows.length;$('sellAmount').textContent=money(total);$('sellCash').textContent=money(cash);$('sellList').innerHTML=rows.length?rows.map(o=>orderCard(o,`<div class="form-actions"><button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice</button></div>`)).join(''):'<div class="panel empty">এই তারিখে Sell record নেই।</div>';};
 window.quickPurchase=id=>{showPage('purchasesPage');populatePurchaseProducts();$('purchaseProduct').value=id;};
 window.populatePurchaseProducts=()=>{$('purchaseProduct').innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${Number(p.stock||0)}</option>`).join('')||'<option value="">No products</option>';};
 $('purchaseDate').value=today();
@@ -697,40 +727,12 @@ $('adminReturnForm').addEventListener('submit',async e=>{e.preventDefault();cons
 window.renderReturns=()=>{const q=($('returnSearch')?.value||'').toLowerCase(),from=$('returnFrom')?.value||'',to=$('returnTo')?.value||'';const rows=returnsData.filter(r=>[r.id,r.orderId,r.invoiceNo,r.medicineName,r.deliveryStaffName,r.customer].join(' ').toLowerCase().includes(q)).filter(r=>inDateRange(r.createdAt,from,to));$('returnsList').innerHTML=rows.length?rows.map(r=>`<article class="order-card"><div class="order-top"><div><b>Return ID: ${esc(r.returnId||r.id)}</b> · ${esc(r.returnType||'Customer Return')} · ${esc(r.medicineName||'Medicine')} · Qty ${Number(r.qty||0)}<div class="dim" style="font-size:.8rem">Date: ${esc(normalDate(r.createdAt))} ${esc(r.createdAt?new Date(r.createdAt).toLocaleTimeString('en-GB'):'')} · Order: ${esc(r.invoiceNo||r.orderId||'')} · ${esc(r.deliveryStaffName||'')}</div><div class="dim">${esc(r.note||'')}</div></div><div>${r.status==='Approved'?'<span class="status on">Received / Restocked</span>':`<button class="btn green sm" onclick="approveReturn('${r.id}')">Receive & Restock</button>`}</div></div></article>`).join(''):'<div class="panel empty">কোনো Return Medicine request নেই।</div>';};
 window.approveReturn=async id=>{
  const r=returnsData.find(x=>x.id===id);if(!r||r.status==='Approved')return;
- const qty=Number(r.qty||0);if(!Number.isInteger(qty)||qty<1)return toast('Return Quantity সঠিক নয়।');
- const p=products.find(x=>x.id===r.productId)||products.find(x=>x.name===r.medicineName);
- const orderId=r.orderId||r.orderDocId||'';const now=new Date().toISOString();let approved=false,updatedOrder=null;
+ const p=products.find(x=>x.id===r.productId)||products.find(x=>x.name===r.medicineName);let didApprove=false;
  try{
-  await runTransaction(db,async tx=>{
-   const rr=doc(db,'returns',id),rs=await tx.get(rr);if(!rs.exists())throw new Error('Return request পাওয়া যায়নি।');
-   if(rs.data().status==='Approved')return;
-   const productRef=p?doc(db,'products',p.id):null,orderRef=orderId?doc(db,'orders',orderId):null;
-   const ps=productRef?await tx.get(productRef):null,os=orderRef?await tx.get(orderRef):null;
-   if(productRef&&(!ps||!ps.exists()))throw new Error('Product record পাওয়া যায়নি; stock update করা হয়নি।');
-   if(orderRef&&(!os||!os.exists()))throw new Error('মূল Order পাওয়া যায়নি; Invoice update করা হয়নি।');
-   if(orderRef){
-    const od=os.data(),items=Array.isArray(od.items)?od.items:[];
-    const item=items.find(x=>(r.productId&&(x.id===r.productId||x.productId===r.productId))||(!r.productId&&x.name===r.medicineName));
-    if(!item)throw new Error('এই Medicine মূল Order-এর item list-এ পাওয়া যায়নি।');
-    const already=Number((od.returnedItems||[]).filter(x=>(x.returnId===id)).length);
-    if(already)throw new Error('এই Return আগেই Invoice-এ যুক্ত হয়েছে।');
-    const priorQty=Number((od.returnedItems||[]).filter(x=>(x.productId&&(x.productId===r.productId))||(!x.productId&&x.medicineName===r.medicineName)).reduce((a,x)=>a+Number(x.qty||0),0));
-    if(priorQty+qty>Number(item.qty||1))throw new Error('Return quantity মূল Order quantity-এর বেশি হচ্ছে।');
-    const unitPrice=Number(item.price??item.mrp??0),amount=Number((unitPrice*qty).toFixed(2));
-    const returnedItems=[...(od.returnedItems||[]),{returnId:id,returnCode:r.returnId||id,productId:r.productId||item.id||'',medicineName:r.medicineName||item.name||'',qty,unitPrice,amount,approvedAt:now}];
-    const returnAmount=Number(returnedItems.reduce((a,x)=>a+Number(x.amount||0),0).toFixed(2));
-    const originalTotal=Number(od.originalTotal??od.total??0),netTotal=Math.max(0,Number((originalTotal-returnAmount).toFixed(2)));
-    tx.update(orderRef,{originalTotal,returnedItems,returnAmount,netTotal,returnStatus:'Partially Returned',lastReturnApprovedAt:now,updatedAt:now});
-    updatedOrder={...od,originalTotal,returnedItems,returnAmount,netTotal};
-   }
-   if(productRef)tx.update(productRef,{stock:Number(ps.data().stock||0)+qty});
-   tx.update(rr,{status:'Approved',returnId:r.returnId||id,approvedAt:now,receivedAt:now,receivedBy:auth.currentUser?.email||'Admin',invoiceUpdated:!!orderRef,stockUpdated:!!productRef});
-   const stockLog=doc(collection(db,'stockTransactions'));
-   tx.set(stockLog,{date:today(),type:'RETURN',productId:p?.id||r.productId||'',productName:p?.name||r.medicineName||'',reference:r.returnId||id,orderId,invoiceNo:r.invoiceNo||'',qtyIn:qty,qtyOut:0,createdAt:now,returnId:id});
-   approved=true;
-  });
-  if(approved){await syncSheetsEvent({type:'RETURN',returnId:r.returnId||id,reference:r.invoiceNo||orderId,productName:p?.name||r.medicineName||'',qtyIn:qty,amount:updatedOrder?Number(r.qty||0)*Number((updatedOrder.items||[]).find(x=>x.id===r.productId)?.price||0):0,date:today()});toast('Return Approved: Stock, মূল Invoice ও Order হিসাব আপডেট হয়েছে।');}
-  else toast('এই Return আগেই Approved হয়েছে।');
+  if(p)await runTransaction(db,async tx=>{const rr=doc(db,'returns',id),pr=doc(db,'products',p.id),rs=await tx.get(rr),ps=await tx.get(pr);if(!rs.exists()||rs.data().status==='Approved')return;if(ps.exists())tx.update(pr,{stock:Number(ps.data().stock||0)+Number(r.qty||0)});tx.update(rr,{status:'Approved',returnId:r.returnId||r.id,approvedAt:new Date().toISOString(),receivedAt:new Date().toISOString(),receivedBy:auth.currentUser?.email||'Admin'});didApprove=true;});
+  else {await updateDoc(doc(db,'returns',id),{status:'Approved',approvedAt:new Date().toISOString(),receivedAt:new Date().toISOString(),receivedBy:auth.currentUser?.email||'Admin',stockNote:'Product record not found; no stock update'});didApprove=true;}
+  if(p&&didApprove){await addDoc(collection(db,'stockTransactions'),{date:today(),type:'RETURN',productId:p.id,productName:p.name,reference:r.returnId||id,qtyIn:Number(r.qty||0),qtyOut:0,currentStock:Number(p.stock||0)+Number(r.qty||0),createdAt:new Date().toISOString()});await syncSheetsEvent({type:'RETURN',returnId:r.returnId||id,productName:p.name,qtyIn:Number(r.qty||0),date:today()});}
+  toast(didApprove?'Return approval complete.':'Return was already approved.');
  }catch(e){toast('Return approve হয়নি: '+e.message);}
 };
 
