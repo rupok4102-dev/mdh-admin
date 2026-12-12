@@ -60,6 +60,27 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 .purchase-save-actions .btn{min-height:44px}
 @media(max-width:700px){.purchase-top-grid{grid-template-columns:1fr 1fr}.purchase-search-field{grid-column:1/-1}.purchase-calc-grid{grid-template-columns:1fr 1fr}.purchase-total-box{grid-column:1/-1}.product-image-preview{width:100%;max-width:230px}}
 
+
+
+/* Screenshot-matched Add / Edit Product layout */
+.product-form-panel{padding:18px 20px 20px;background:#fff}
+.product-page-head{align-items:flex-start}
+.product-page-head p{max-width:1000px;line-height:1.55}
+.product-edit-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
+.product-edit-grid .field{min-width:0}
+.product-edit-grid .field input,.product-edit-grid .field select{height:38px;padding:8px 10px}
+.product-edit-grid .field label,.product-image-url-field label{font-size:.78rem;color:#26384d}
+.product-edit-grid .help{font-size:.68rem;line-height:1.45;min-height:30px}
+.product-image-url-field{margin-top:22px}
+.product-image-url-field input{height:38px}
+.product-image-url-field .btn{margin-top:7px}
+.product-image-preview-wrap{margin-top:16px}
+.product-image-preview{width:210px;height:152px;background:#f8fbff}
+.product-status-field{max-width:240px;margin-top:12px}
+#setStockNowBtn{white-space:normal;line-height:1.2}
+@media(max-width:1150px){.product-edit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.product-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image-url-field{margin-top:16px}.product-image-preview{width:100%;max-width:230px}.product-status-field{max-width:none}}
+@media(max-width:390px){.product-edit-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -125,25 +146,26 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       </section>
 
       <section id="productFormPage" class="page">
-        <div class="page-head"><div><h2 id="productFormTitle">＋ Add Product</h2><p>Box price ও box-এর strip সংখ্যা দিলে প্রতি strip-এর দাম অটো হিসাব হবে।</p></div><button class="btn alt" onclick="showPage('productsPage')">Product List</button></div>
+        <div class="page-head product-page-head">
+          <div><h2 id="productFormTitle">＋ Add Product</h2><p>Product Name, Category, MRP, Discount ও Stock / Display Unit নির্বাচন করুন। Single, Cream, Tablet ও Capsule Unit ব্যবহার করুন। Edit-এ Stock যোগ বা মোট Stock নির্ধারণ করতে পারবেন।</p></div>
+          <button class="btn alt" type="button" onclick="showPage('productsPage')">Product List</button>
+        </div>
         <form id="productForm" class="panel product-form-panel">
           <input id="productId" type="hidden">
-          <div class="form-grid product-form-grid">
-            <div class="field"><label>Product Name *</label><input id="productName" required placeholder="পণ্যের নাম"></div>
-            <div class="field"><label>Category *</label><input id="productCategory" required placeholder="যেমন: Tablet / Syrup"></div>
-            <div class="field"><label>Pack / Box MRP (৳) *</label><input id="boxPrice" required type="number" min="0.01" step="0.01" placeholder="এক বক্সের দাম"></div>
-            <div class="field"><label>এক Pack / Box-এ Strip সংখ্যা *</label><input id="stripsPerBox" required type="number" min="1" step="1" value="1" placeholder="এক বক্সে কয়টি strip"></div>
-            <div class="field"><label>Auto MRP per Strip (৳)</label><input id="stripPrice" readonly placeholder="অটো হিসাব হবে"><div class="help">Box Price ÷ Strips per Box</div></div>
-            <div class="field"><label>Strip Discount (%)</label><input id="productDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
-            <div class="field"><label>Box Discount (%)</label><input id="boxDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
-            <div class="field"><label>Selling Price per Strip (৳)</label><input id="sellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
-            <div class="field"><label>Selling Price per Box (৳)</label><input id="boxSellingPrice" readonly placeholder="অটো হিসাব হবে"></div>
-            <div class="field"><label>Stock (Strip / Unit)</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
-            <div class="field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://..."></div>
-            <div class="field"><label>Product Status</label><select id="productStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+          <div class="product-edit-grid">
+            <div class="field"><label>Product Name *</label><input id="productName" required placeholder="Product Name"></div>
+            <div class="field"><label>Category *</label><input id="productCategory" required placeholder="Category"></div>
+            <div class="field"><label>Stock / Display Unit *</label><select id="productDisplayUnit"><option value="Single">Single</option><option value="Cream">Cream</option><option value="Tablet">Tablet</option><option value="Capsule">Capsule</option><option value="Syrup">Syrup</option><option value="Bottle">Bottle</option><option value="Piece">Piece</option></select><div class="help">Product অনুযায়ী Single, Cream, Tablet অথবা Capsule Unit নির্বাচন করুন।</div></div>
+            <div class="field"><label>Single MRP (৳) *</label><input id="boxPrice" required type="number" min="0.01" step="0.01" placeholder="Single MRP"><input id="stripsPerBox" type="hidden" value="1"><input id="stripPrice" type="hidden"><input id="boxDiscount" type="hidden" value="0"><input id="boxSellingPrice" type="hidden"></div>
+            <div class="field"><label>Discount (%)</label><input id="productDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
+            <div class="field"><label>Add Stock Qty (Single)</label><input id="productStock" type="number" min="0" step="1" value="0"><div class="help" id="productStockHelp">নতুন Product-এর Opening Stock লিখুন।</div></div>
+            <div class="field"><label>Edit Stock Option</label><select id="productStockMode"><option value="add">Add Stock to Current</option><option value="set">Set Total Stock</option></select><div class="help">Add mode-এ বর্তমান Stock-এর সাথে যোগ হবে। Set Total Stock mode-এ মোট Stock নির্ধারণ হবে।</div><button id="setStockNowBtn" class="btn blue sm" type="button" style="margin-top:7px" onclick="saveProductStockNow()">Set Stock to 0 (Save Now)</button></div>
           </div>
-          <div class="product-image-preview-wrap"><b>Image Preview</b><div id="productImagePreview" class="product-image-preview">💊<span>Image Preview</span></div></div><div id="productPriceHelp" class="notice" style="margin-top:14px">Customer App-এ Active পণ্য স্বাভাবিকভাবে এবং Inactive পণ্য হালকা/Dim দেখাবে; Inactive পণ্য অর্ডার করা যাবে না।</div>
-          <div class="form-actions"><button id="productSaveBtn" class="btn" type="submit">Save Product</button><button class="btn alt" type="button" onclick="resetProductForm()">Clear</button><button class="btn red" type="button" onclick="showPage('productsPage')">Cancel</button></div>
+          <div class="field product-image-url-field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://example.com/medicine.jpg"><div class="help">সঠিক ছবির Direct URL বসালে নিচে Preview দেখাবে এবং Save করলে Product List-এ ছবি আসবে।</div><button class="btn blue sm" type="button" onclick="updateProductImagePreview()">Preview Image URL</button></div>
+          <div class="product-image-preview-wrap"><b>Image Preview</b><div id="productImagePreview" class="product-image-preview">💊<span>Image Preview</span></div></div>
+          <div class="field product-status-field"><label>Product Status</label><select id="productStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+          <div id="productPriceHelp" class="notice" style="margin-top:14px">Add Product-এ Opening Stock দিন। Edit Product-এ Add Stock Qty দিয়ে Stock যোগ করুন অথবা Set Total Stock নির্বাচন করে মোট Stock নির্ধারণ করুন। Purchase করলে Stock নির্বাচিত Unit অনুযায়ী বাড়বে।</div>
+          <div class="form-actions"><button id="productSaveBtn" class="btn blue" type="submit">Save Product</button><button class="btn alt" type="button" onclick="resetProductForm()">Clear</button><button class="btn red" type="button" onclick="showPage('productsPage')">Cancel</button></div>
           <div id="productFormMsg" class="table-note"></div>
         </form>
       </section>
@@ -457,38 +479,60 @@ window.approveCustomer=async uid=>{const c=customers.find(x=>x.id===uid);if(!c)r
 window.rejectCustomer=async uid=>{if(!confirm('Customer Request Reject করবেন?'))return;try{await updateDoc(doc(db,'customers',uid),{status:'Rejected',rejectedAt:new Date().toISOString()});}catch(e){toast('Reject হয়নি: '+e.message);}};
 
 function calcProductPrices(){
-  const box=Number($('boxPrice').value||0), strips=Math.max(1,Number($('stripsPerBox').value||1));
-  const strip=box>0?box/strips:0, stripDiscount=Math.max(0,Math.min(100,Number($('productDiscount').value||0))), boxDiscount=Math.max(0,Math.min(100,Number($('boxDiscount').value||0)));
-  $('stripPrice').value=strip?strip.toFixed(2):'';
-  $('sellingPrice').value=strip?(strip*(1-stripDiscount/100)).toFixed(2):'';
-  $('boxSellingPrice').value=box?(box*(1-boxDiscount/100)).toFixed(2):'';
+  const mrp=Number($('boxPrice').value||0), discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0)));
+  $('stripPrice').value=mrp>0?mrp.toFixed(2):'';
+  $('boxSellingPrice').value=mrp>0?mrp.toFixed(2):'';
 }
-['boxPrice','stripsPerBox','productDiscount','boxDiscount'].forEach(id=>$(id).addEventListener('input',calcProductPrices));
+['boxPrice','productDiscount'].forEach(id=>$(id).addEventListener('input',calcProductPrices));
 function updateProductImagePreview(){const url=$('productImage')?.value.trim()||'',box=$('productImagePreview');if(!box)return;box.innerHTML=url?`<img src="${esc(url)}" alt="Product image preview" onerror="this.parentElement.innerHTML='💊<span>Image URL load হয়নি</span>'">`:'💊<span>Image Preview</span>';}
 $('productImage')?.addEventListener('input',updateProductImagePreview);
-function resetProductForm(){ $('productForm').reset(); $('productId').value=''; $('stripsPerBox').value='1'; $('productDiscount').value='0'; $('boxDiscount').value='0'; $('productStock').value='0'; $('productStatus').value='Active'; $('productFormTitle').textContent='＋ Add Product'; $('productSaveBtn').textContent='Save Product'; $('productFormMsg').textContent=''; updateProductImagePreview();calcProductPrices(); }
+function updateStockModeUI(){
+ const isEdit=!!$('productId').value, mode=$('productStockMode').value;
+ $('productStockHelp').textContent=isEdit?(mode==='add'?'বর্তমান Stock-এর সাথে এই Quantity যোগ হবে।':'এই Quantity-ই নতুন মোট Stock হবে।'):'নতুন Product-এর Opening Stock লিখুন।';
+ $('setStockNowBtn').style.display=isEdit?'inline-block':'none';
+ $('setStockNowBtn').textContent=`Set Stock to ${Number($('productStock').value||0)} (Save Now)`;
+}
+$('productStock')?.addEventListener('input',updateStockModeUI);
+$('productStockMode')?.addEventListener('change',updateStockModeUI);
+function resetProductForm(){
+ $('productForm').reset();$('productId').value='';$('stripsPerBox').value='1';$('productDiscount').value='0';$('boxDiscount').value='0';$('productStock').value='0';$('productStatus').value='Active';$('productDisplayUnit').value='Single';$('productStockMode').value='add';
+ $('productFormTitle').textContent='＋ Add Product';$('productSaveBtn').textContent='Save Product';$('productFormMsg').textContent='';updateProductImagePreview();calcProductPrices();updateStockModeUI();
+}
 window.resetProductForm=resetProductForm;
 window.newProduct=()=>resetProductForm();
 $('productForm').addEventListener('submit',async e=>{
-  e.preventDefault(); if(!isAdmin)return toast('Admin login প্রয়োজন।');
-  const name=$('productName').value.trim(), category=$('productCategory').value.trim(), boxPrice=Number($('boxPrice').value), stripsPerBox=Number($('stripsPerBox').value), discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0))), stock=Math.max(0,Number($('productStock').value||0)), image=$('productImage').value.trim(), status=$('productStatus').value;
-  if(!name||!category||!Number.isFinite(boxPrice)||boxPrice<=0||!Number.isInteger(stripsPerBox)||stripsPerBox<1)return toast('Product name, category, valid box price এবং strips per box দিন।');
-  const mrp=Number((boxPrice/stripsPerBox).toFixed(2));
-  const price=Number((mrp*(1-discount/100)).toFixed(2));
-  const boxDiscount=Math.max(0,Math.min(100,Number($('boxDiscount').value||0)));
-  const boxSellingPrice=Number((boxPrice*(1-boxDiscount/100)).toFixed(2));
-  const active=status==='Active';
-  const payload={name,category,boxPrice,stripsPerBox,mrp,stripPrice:mrp,discount,stripDiscount:discount,boxDiscount,boxSellingPrice,price,stock,image,status,active,isActive:active,updatedAt:new Date().toISOString()};
-  const id=$('productId').value; $('productSaveBtn').disabled=true;
-  try{ if(id) await updateDoc(doc(db,'products',id),payload); else await addDoc(collection(db,'products'),{...payload,createdAt:new Date().toISOString()}); $('productFormMsg').textContent='Product সফলভাবে সংরক্ষণ হয়েছে।'; resetProductForm(); showPage('productsPage'); }
-  catch(err){toast('Product save হয়নি: '+err.message);} finally{$('productSaveBtn').disabled=false;}
+ e.preventDefault();if(!isAdmin)return toast('Admin login প্রয়োজন।');
+ const name=$('productName').value.trim(),category=$('productCategory').value.trim(),mrp=Number($('boxPrice').value),discount=Math.max(0,Math.min(100,Number($('productDiscount').value||0))),qty=Math.max(0,Math.floor(Number($('productStock').value||0))),image=$('productImage').value.trim(),status=$('productStatus').value,id=$('productId').value,displayUnit=$('productDisplayUnit').value;
+ if(!name||!category||!Number.isFinite(mrp)||mrp<=0)return toast('Product Name, Category এবং valid Single MRP দিন।');
+ const price=Number((mrp*(1-discount/100)).toFixed(2)),active=status==='Active';
+ const existing=id?products.find(p=>p.id===id):null;
+ const oldStock=Number(existing?.stock||0);
+ const stock=id?( $('productStockMode').value==='set'?qty:oldStock+qty ):qty;
+ const payload={name,category,displayUnit,unit:displayUnit,boxPrice:mrp,stripsPerBox:1,mrp,stripPrice:mrp,discount,stripDiscount:discount,boxDiscount:0,boxSellingPrice:mrp,price,stock,image,status,active,isActive:active,updatedAt:new Date().toISOString()};
+ $('productSaveBtn').disabled=true;
+ try{
+  if(id)await updateDoc(doc(db,'products',id),payload);
+  else await addDoc(collection(db,'products'),{...payload,createdAt:new Date().toISOString()});
+  $('productFormMsg').textContent='Product সফলভাবে সংরক্ষণ হয়েছে।';resetProductForm();showPage('productsPage');
+ }catch(err){toast('Product save হয়নি: '+err.message);}finally{$('productSaveBtn').disabled=false;}
 });
+window.saveProductStockNow=async()=>{
+ const id=$('productId').value;if(!id)return toast('নতুন Product Save করার সময় Opening Stock ব্যবহার করুন।');
+ if(!isAdmin)return toast('Admin login প্রয়োজন।');
+ const qty=Math.max(0,Math.floor(Number($('productStock').value||0)));
+ const p=products.find(x=>x.id===id);if(!p)return toast('Product পাওয়া যায়নি।');
+ const stock=$('productStockMode').value==='set'?qty:Number(p.stock||0)+qty;
+ try{await updateDoc(doc(db,'products',id),{stock,updatedAt:new Date().toISOString()});$('productStock').value=0;updateStockModeUI();toast('Stock সফলভাবে Update হয়েছে: '+stock);}
+ catch(e){toast('Stock Update হয়নি: '+e.message);}
+};
 window.editProduct=id=>{
-  const p=products.find(x=>x.id===id);if(!p)return;
-  $('productId').value=p.id;$('productName').value=p.name||'';$('productCategory').value=p.category||'';
-  const strips=Math.max(1,Number(p.stripsPerBox||1));const stripPrice=Number(p.stripPrice??p.mrp??p.price??0);
-  $('stripsPerBox').value=strips;$('boxPrice').value=Number(p.boxPrice??(stripPrice*strips));$('productDiscount').value=Number(p.stripDiscount??p.discount??0);$('boxDiscount').value=Number(p.boxDiscount||0);$('productStock').value=Number(p.stock||0);$('productImage').value=p.image||'';$('productStatus').value=isActive(p)?'Active':'Inactive';updateProductImagePreview();
-  $('productFormTitle').textContent='✎ Edit Product';$('productSaveBtn').textContent='Update Product';calcProductPrices();showPage('productFormPage');
+ const p=products.find(x=>x.id===id);if(!p)return;
+ $('productId').value=p.id;$('productName').value=p.name||'';$('productCategory').value=p.category||'';
+ const mrp=Number(p.stripPrice??p.mrp??p.price??p.boxPrice??0);
+ $('boxPrice').value=mrp;$('stripsPerBox').value=1;$('productDiscount').value=Number(p.stripDiscount??p.discount??0);$('boxDiscount').value=0;
+ $('productStock').value=0;$('productStockMode').value='add';$('productImage').value=p.image||'';$('productStatus').value=isActive(p)?'Active':'Inactive';
+ $('productDisplayUnit').value=p.displayUnit||p.unit||'Single';updateProductImagePreview();
+ $('productFormTitle').textContent='✎ Edit Product';$('productSaveBtn').textContent='Update Product';calcProductPrices();updateStockModeUI();showPage('productFormPage');
 };
 window.deleteProduct=async id=>{const p=products.find(x=>x.id===id);if(!p||!confirm(`“${p.name}” Product Delete করবেন?`))return;try{await deleteDoc(doc(db,'products',id));}catch(e){toast('Delete হয়নি: '+e.message);}};
 window.setProductStatus=async(id,status)=>{try{await updateDoc(doc(db,'products',id),{status,active:status==='Active',isActive:status==='Active',updatedAt:new Date().toISOString()});}catch(e){toast('Status change হয়নি: '+e.message);}};
