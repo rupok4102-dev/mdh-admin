@@ -128,7 +128,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
         <div class="page-head"><div><h2 id="productFormTitle">＋ Add Product</h2><p>Box price ও box-এর strip সংখ্যা দিলে প্রতি strip-এর দাম অটো হিসাব হবে।</p></div><button class="btn alt" onclick="showPage('productsPage')">Product List</button></div>
         <form id="productForm" class="panel product-form-panel">
           <input id="productId" type="hidden">
-          <div class="form-grid">
+          <div class="form-grid product-form-grid">
             <div class="field"><label>Product Name *</label><input id="productName" required placeholder="পণ্যের নাম"></div>
             <div class="field"><label>Category *</label><input id="productCategory" required placeholder="যেমন: Tablet / Syrup"></div>
             <div class="field"><label>Pack / Box MRP (৳) *</label><input id="boxPrice" required type="number" min="0.01" step="0.01" placeholder="এক বক্সের দাম"></div>
@@ -216,7 +216,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       <section id="purchasesPage" class="page">
         <div class="page-head"><div><h2>Purchase Entry</h2><p>Medicine Purchase, Invoice এবং Stock একসঙ্গে পরিচালনা করুন।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
         <div class="panel purchase-entry-panel">
-          <div class="purchase-section-title"><span>1</span><div><h3>Medicine Search</h3><p>Search Medicine Name</p></div></div>
+          <div class="purchase-section-title"><div><h3>Medicine Search</h3><p>Search Medicine Name</p></div></div>
           <div class="form-grid purchase-top-grid">
             <div class="field purchase-search-field"><label>Medicine Search</label><input id="purchaseMedicineSearch" list="purchaseMedicineOptions" placeholder="Medicine Search..." autocomplete="off"><datalist id="purchaseMedicineOptions"></datalist><input id="purchaseProduct" type="hidden"></div>
             <div class="field"><label>Strip / Unit</label><select id="purchaseUnit"><option value="Strip">Strip</option><option value="Unit">Unit</option></select></div>
@@ -224,9 +224,9 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
             <div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div>
           </div>
           <div class="form-actions"><button class="btn blue" type="button" onclick="addPurchaseCartItem()">＋ Add to Cart</button></div>
-          <div class="purchase-section-title purchase-cart-heading"><span>2</span><div><h3>Purchase Cart</h3><p>Medicine, Company, Quantity ও MRP Edit করুন</p></div></div>
+          <div class="purchase-section-title purchase-cart-heading"><div><h3>Purchase Cart</h3><p>Medicine, Company, Quantity ও MRP Edit করুন</p></div></div>
           <div id="purchaseCartList"><div class="dim">Purchase Cart খালি।</div></div>
-          <div class="purchase-section-title purchase-cart-heading"><span>3</span><div><h3>Purchase Calculation</h3><p>Total MRP, Paid Amount ও Discount</p></div></div>
+          <div class="purchase-section-title purchase-cart-heading"><div><h3>Purchase Calculation</h3><p>Total MRP, Paid Amount ও Discount</p></div></div>
           <div class="purchase-calc-grid">
             <div class="purchase-total-box"><span>Total MRP</span><b id="purchaseTotalSummary">৳0.00</b></div>
             <div class="field"><label>Paid Amount (৳)</label><input id="purchasePaid" type="number" min="0" step="0.01" value="0" placeholder="Paid Amount"></div>
@@ -236,7 +236,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
           <div class="form-actions purchase-save-actions"><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div>
           <div class="help">Purchase Save হলে Firebase-এ Automatic Invoice তৈরি হবে এবং প্রতিটি Medicine-এর Stock নির্বাচিত Unit অনুযায়ী যোগ হবে।</div>
         </div>
-        <div class="purchase-section-title"><span>4</span><div><h3>Purchase History</h3><p>পুরোনো Purchase Invoice খুঁজুন ও Print করুন</p></div></div>
+        <div class="purchase-section-title"><div><h3>Purchase History</h3><p>পুরোনো Purchase Invoice খুঁজুন ও Print করুন</p></div></div>
         <div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div>
         <div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total MRP</th><th>Paid Amount</th><th>Discount %</th><th>Invoice</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
       </section>
