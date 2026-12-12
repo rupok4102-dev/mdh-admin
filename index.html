@@ -70,6 +70,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
     <button class="nav-btn" data-page="sellPage" onclick="showPage('sellPage',this)"><span class="ico">৳</span>Sell</button>
     <button class="nav-btn" data-page="stockPage" onclick="showPage('stockPage',this)"><span class="ico">▣</span>Stock & Inventory</button>
     <button class="nav-btn" data-page="purchasesPage" onclick="showPage('purchasesPage',this)"><span class="ico">＋</span>Product Purchases</button>
+    <button class="nav-btn" data-page="costsPage" onclick="showPage('costsPage',this)"><span class="ico">৳</span>Business Cost</button>
     <button class="nav-btn" data-page="returnsPage" onclick="showPage('returnsPage',this)"><span class="ico">↩</span>Return Medicine</button>
     <div class="nav-label">Reports & Settings</div>
     <button class="nav-btn" data-page="reportsPage" onclick="showPage('reportsPage',this)"><span class="ico">▤</span>Reports / Export</button>
@@ -188,8 +189,22 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 
       <section id="purchasesPage" class="page">
         <div class="page-head"><div><h2>Product Purchases</h2><p>Purchase Save করলে একই Firebase products collection-এর stock বাড়বে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
-        <div class="panel"><h3>Purchase Medicine Search & Cart</h3><div class="form-grid"><div class="field"><label>Medicine Search</label><input id="purchaseMedicineSearch" list="purchaseMedicineOptions" placeholder="ওষুধের নাম লিখে Search করুন"><datalist id="purchaseMedicineOptions"></datalist><input id="purchaseProduct" type="hidden"></div><div class="field"><label>Quantity (Strip / Unit)</label><input id="purchaseQty" type="number" min="1" value="1"></div><div class="field"><label>Company Name (Auto · চাইলে Edit করুন)</label><input id="purchaseCompany" placeholder="Medicine Company অটো আসবে; চাইলে পরিবর্তন করুন"></div><div class="field"><label>Paid Amount (৳) — আপনি লিখবেন</label><input id="purchasePaid" type="number" min="0" step="0.01" placeholder="আপনি যত টাকা দিয়েছেন লিখুন"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div></div><div class="form-actions"><button class="btn blue" type="button" onclick="addPurchaseCartItem()">＋ Add to Purchase Cart</button><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button></div><div id="purchaseCartList"></div><div class="panel" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Company</b><b id="purchaseCompanySummary">—</b></div><div class="row" style="justify-content:space-between"><span>Total Amount</span><b id="purchaseTotalSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Paid Amount</span><b id="purchasePaidSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Difference / Discount</span><b id="purchasePercentSummary">0.00%</b></div></div><div class="help">একটি Purchase Invoice-এ একাধিক Medicine যোগ করতে পারবেন। Company medicine-এর তথ্য থেকে অটো আসবে; চাইলে Edit করুন। Cart Total অটো হবে। Paid Amount আপনি লিখবেন; (Total − Paid) ÷ Total × 100 হিসেবে Discount % দেখাবে।</div></div>
+        <div class="panel"><h3>Purchase Medicine Search & Cart</h3><div class="form-grid"><div class="field"><label>Medicine Search</label><input id="purchaseMedicineSearch" list="purchaseMedicineOptions" placeholder="ওষুধের নাম লিখে Search করুন"><datalist id="purchaseMedicineOptions"></datalist><input id="purchaseProduct" type="hidden"></div><div class="field"><label>Quantity (Strip / Unit)</label><input id="purchaseQty" type="number" min="1" value="1"></div><div class="field"><label>Company Name (Auto · চাইলে Edit করুন)</label><input id="purchaseCompany" placeholder="Product Category অটো Company Name হবে; চাইলে পরিবর্তন করুন"></div><div class="field"><label>Paid Amount (৳) — আপনি লিখবেন</label><input id="purchasePaid" type="number" min="0" step="0.01" placeholder="আপনি যত টাকা দিয়েছেন লিখুন"></div><div class="field"><label>Purchase Date</label><input id="purchaseDate" type="date"></div></div><div class="form-actions"><button class="btn blue" type="button" onclick="addPurchaseCartItem()">＋ Add to Purchase Cart</button><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button></div><div id="purchaseCartList"></div><div class="panel" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Company</b><b id="purchaseCompanySummary">—</b></div><div class="row" style="justify-content:space-between"><span>Total Amount</span><b id="purchaseTotalSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Paid Amount</span><b id="purchasePaidSummary">৳0.00</b></div><div class="row" style="justify-content:space-between"><span>Difference / Discount</span><b id="purchasePercentSummary">0.00%</b></div></div><div class="help">একটি Purchase Invoice-এ একাধিক Medicine যোগ করতে পারবেন। Company Name হিসেবে Product-এর Category অটো আসবে; চাইলে Edit করুন। Cart Total অটো হবে। Paid Amount আপনি লিখবেন; (Total − Paid) ÷ Total × 100 হিসেবে Discount % দেখাবে।</div></div>
         <h3>Purchase History</h3><div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total Amount</th><th>Paid Amount</th><th>Difference %</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
+      </section>
+
+      <section id="costsPage" class="page">
+        <div class="page-head"><div><h2>Business Cost / Expense</h2><p>দোকান বা কোম্পানির যেকোনো খরচ লিখে Save করুন। Google Sheets Sync চালু থাকলে খরচের তথ্য Sheet-এও যাবে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
+        <div class="panel"><h3 style="margin-top:0">＋ Add New Cost</h3><form id="businessCostForm"><div class="form-grid">
+          <div class="field"><label>Date *</label><input id="costDate" type="date" required></div>
+          <div class="field"><label>Company / Category *</label><input id="costCompany" type="text" placeholder="যে Company / খাতে খরচ হয়েছে" required></div>
+          <div class="field"><label>কি কিনেছেন / খরচের বিবরণ *</label><input id="costDescription" type="text" placeholder="যেমন: দোকান ভাড়া, বিদ্যুৎ বিল, প্যাকেট, যাতায়াত" required></div>
+          <div class="field"><label>Amount (৳) *</label><input id="costAmount" type="number" min="0.01" step="0.01" placeholder="খরচের টাকা লিখুন" required></div>
+          <div class="field"><label>Note (Optional)</label><input id="costNote" type="text" placeholder="অতিরিক্ত তথ্য"></div>
+        </div><div class="form-actions"><button class="btn green" type="submit">Save Cost</button><button class="btn alt" type="reset">Clear</button></div></form></div>
+        <div class="stats"><div class="stat"><span>Total Cost (Filtered)</span><b id="costTotal">৳0.00</b></div><div class="stat"><span>Total Entries</span><b id="costCount">0</b></div></div>
+        <h3>Cost History</h3><div class="toolbar"><input id="costSearch" placeholder="Company / description / note search" oninput="renderCosts()"><div class="filter-dates"><label>From <input id="costFrom" type="date" onchange="renderCosts()"></label><label>To <input id="costTo" type="date" onchange="renderCosts()"></label></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Company / Category</th><th>কি কিনেছেন / বিবরণ</th><th>Note</th><th>Amount</th></tr></thead><tbody id="costTable"></tbody></table></div>
       </section>
 
       <section id="returnsPage" class="page">
@@ -254,7 +269,7 @@ const newestFirst = (a,b) => dateValue(b.createdAt||b.deliveredAt||b.date) - dat
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isActive = p => { const status=String(p.status ?? '').trim().toLowerCase(); const active=p.active; const legacy=p.isActive; return status!=='inactive' && active!==false && String(active ?? '').toLowerCase()!=='false' && legacy!==false && String(legacy ?? '').toLowerCase()!=='false'; };
 let isAdmin = false;
-let products = [], orders = [], staff = [], customers = [], purchases = [], returnsData = [], cashData = [], cashReceipts = [], stockEvents = [], authorizeProfiles = [];
+let products = [], orders = [], staff = [], customers = [], purchases = [], businessCosts = [], returnsData = [], cashData = [], cashReceipts = [], stockEvents = [], authorizeProfiles = [];
 let pageStack = [];
 let sheetsWebAppUrl = '';
 let editingAuthorizeIndex = -1;
@@ -293,6 +308,7 @@ window.showPage = (id, button, remember=true) => {
   if(id==='stockPage') renderStock();
   if(id==='sellPage') renderSell();
   if(id==='purchasesPage') { populatePurchaseProducts(); renderPurchaseCart(); renderPurchases(); }
+  if(id==='costsPage') renderCosts();
   if(id==='returnsPage') renderReturns();
   if(id==='reportsPage') renderReports();
   if(id==='authorizePage') renderAuthorize();
@@ -369,6 +385,7 @@ function startListeners(){
   unsubs.push(onSnapshot(collection(db,'deliveryStaff'),snap=>{staff=snap.docs.map(d=>({id:d.id,...d.data()}));renderStaff();renderReadyOrders();renderDeliveryOrders();renderCashCollections();},e=>console.error('deliveryStaff',e)));
 
   unsubs.push(onSnapshot(collection(db,'purchases'),snap=>{purchases=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderPurchases();renderReports();},e=>console.error('purchases',e)));
+  unsubs.push(onSnapshot(collection(db,'businessCosts'),snap=>{businessCosts=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCosts();},e=>console.error('businessCosts',e)));
   unsubs.push(onSnapshot(collection(db,'returns'),snap=>{returnsData=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderReturns();renderDashboard();},e=>console.error('returns',e)));
   unsubs.push(onSnapshot(collection(db,'cashCollections'),snap=>{cashData=snap.docs.map(d=>({id:d.id,...d.data()}));renderCashCollections();},e=>console.error('cashCollections',e)));
   unsubs.push(onSnapshot(collection(db,'cashReceipts'),snap=>{cashReceipts=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCashCollections();},e=>console.error('cashReceipts',e)));
@@ -725,7 +742,8 @@ window.quickPurchase=id=>{showPage('purchasesPage');populatePurchaseProducts();$
 window.populatePurchaseProducts=()=>{const dl=$('purchaseMedicineOptions');if(dl)dl.innerHTML=products.map(p=>`<option value="${esc(p.name)} · Stock ${Number(p.stock||0)}"></option>`).join('');const sel=$('purchaseProduct');if(sel)sel.innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${Number(p.stock||0)}</option>`).join('')||'<option value="">No products</option>';};
 window.purchaseCartItems=purchaseCartItems;
 let purchaseCompanyManuallyEdited=false;
-const purchaseSupplierOf=p=>String(p.companyName||p.company||p.manufacturer||p.supplier||p.brandCompany||'').trim();
+// Product Category is the user's Company Name field for Purchase.
+const purchaseSupplierOf=p=>String(p.category||p.Category||p.productCategory||'').trim();
 window.addPurchaseCartItem=()=>{const text=$('purchaseMedicineSearch')?.value.trim()||'',p=products.find(x=>`${x.name} · Stock ${Number(x.stock||0)}`===text)||products.find(x=>String(x.name||'').toLowerCase()===text.toLowerCase()),qty=Number($('purchaseQty')?.value||0);if(!p||!Number.isInteger(qty)||qty<1)return toast('Search থেকে Medicine নির্বাচন ও সঠিক Quantity দিন।');const found=purchaseCartItems.find(x=>x.id===p.id);if(found)found.qty+=qty;else purchaseCartItems.push({id:p.id,name:p.name,qty,mrp:Number(p.purchasePrice??p.costPrice??p.buyPrice??p.mrp??p.price??0),companyName:purchaseSupplierOf(p)});if(!purchaseCompanyManuallyEdited){const suppliers=[...new Set(purchaseCartItems.map(x=>x.companyName).filter(Boolean))];$('purchaseCompany').value=suppliers.length===1?suppliers[0]:suppliers.length>1?'Multiple Companies':'';} $('purchaseMedicineSearch').value='';$('purchaseQty').value='1';renderPurchaseCart();};
 window.removePurchaseCartItem=id=>{purchaseCartItems=purchaseCartItems.filter(x=>x.id!==id);renderPurchaseCart();};
 window.renderPurchaseCart=()=>{const el=$('purchaseCartList');if(!el)return;const total=purchaseCartItems.reduce((a,x)=>a+Number(x.mrp||0)*Number(x.qty||0),0),paid=Number($('purchasePaid')?.value||0),pct=total>0?Math.max(0,(total-paid)/total*100):0;if($('purchaseCompanySummary'))$('purchaseCompanySummary').textContent=$('purchaseCompany')?.value.trim()||'—';if($('purchaseTotalSummary'))$('purchaseTotalSummary').textContent=money(total);if($('purchasePaidSummary'))$('purchasePaidSummary').textContent=money(paid);if($('purchasePercentSummary'))$('purchasePercentSummary').textContent=pct.toFixed(2)+'%';el.innerHTML=purchaseCartItems.length?`<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Qty</th><th>Unit Price</th><th>Amount</th><th></th></tr></thead><tbody>${purchaseCartItems.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.mrp)}</td><td>${money(x.mrp*x.qty)}</td><td><button class="btn red sm" onclick="removePurchaseCartItem('${x.id}')">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="dim">Purchase Cart খালি।</div>';};
@@ -779,6 +797,22 @@ window.approveReturn=async id=>{
  }catch(e){toast('Return approve হয়নি: '+e.message);}
 };
 
+window.renderCosts=()=>{
+ const q=($('costSearch')?.value||'').toLowerCase(),from=$('costFrom')?.value||'',to=$('costTo')?.value||'';
+ const rows=businessCosts.filter(c=>inDateRange(c.date||c.createdAt,from,to)).filter(c=>[c.company,c.description,c.note].join(' ').toLowerCase().includes(q));
+ const total=rows.reduce((sum,c)=>sum+Number(c.amount||0),0);
+ if($('costTotal'))$('costTotal').textContent=money(total);if($('costCount'))$('costCount').textContent=rows.length;
+ if($('costTable'))$('costTable').innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.date||'')}</td><td>${esc(c.company||'')}</td><td>${esc(c.description||'')}</td><td>${esc(c.note||'')}</td><td><b>${money(c.amount)}</b></td></tr>`).join(''):'<tr><td colspan="5" class="empty">কোনো Cost entry নেই।</td></tr>';
+};
+$('costDate').value=today();
+$('businessCostForm').addEventListener('submit',async e=>{
+ e.preventDefault();const date=$('costDate').value||today(),company=$('costCompany').value.trim(),description=$('costDescription').value.trim(),amount=Number($('costAmount').value||0),note=$('costNote').value.trim();
+ if(!company||!description||!Number.isFinite(amount)||amount<=0)return toast('Company/Category, খরচের বিবরণ ও সঠিক Amount দিন।');
+ const now=new Date().toISOString(),entry={date,company,description,amount,note,createdAt:now,createdBy:auth.currentUser?.email||''};
+ try{const ref=await addDoc(collection(db,'businessCosts'),entry);await syncSheetsEvent({type:'COST',date,reference:company,productName:description,amount,details:note,costId:ref.id});$('businessCostForm').reset();$('costDate').value=today();renderCosts();toast('Cost Save হয়েছে এবং Google Sheets Sync request পাঠানো হয়েছে (URL সেট করা থাকলে)।');}
+ catch(err){toast('Cost Save হয়নি: '+err.message);}
+});
+
 window.saveSheetsUrl=async()=>{const url=$('sheetsUrl')?.value.trim()||'';if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(url))return toast('সঠিক Google Apps Script Web App URL দিন।');try{await setDoc(doc(db,'settings','integrations'),{sheetsWebAppUrl:url,updatedAt:new Date().toISOString()},{merge:true});sheetsWebAppUrl=url;$('sheetsStatus').textContent=url?'Google Sheets URL saved.':'Google Sheets Sync বন্ধ।';toast('Sheets URL সংরক্ষণ হয়েছে।');}catch(e){toast('URL save হয়নি: '+e.message);}};
 window.testSheetsUrl=async()=>{if(!sheetsWebAppUrl)return toast('আগে Google Sheets URL Save করুন।');await syncSheetsEvent({type:'TEST',date:today(),reference:'MDH-SHEETS-TEST'});toast('Test sync request পাঠানো হয়েছে। Sheet-এ TEST row পরীক্ষা করুন।');};
 async function syncSheetsEvent(event){if(!sheetsWebAppUrl)return;if($('sheetsStatus'))$('sheetsStatus').textContent='Google Sheets sync request পাঠানো হচ্ছে...';try{await fetch(sheetsWebAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...event,source:'Meghna Drug House',date:event.date||new Date().toISOString(),sentAt:new Date().toISOString()})});if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets sync request পাঠানো হয়েছে · '+new Date().toLocaleString('en-GB');}catch(e){if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets Sync Error: '+e.message;}}
@@ -791,6 +825,12 @@ window.exportLedger=()=>{
   const quote=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','),rows=[quote(['Date','Invoice','Company','Product Items','Total Amount','Paid Amount','Difference %'])];
   purchases.filter(p=>inDateRange(p.date||p.createdAt,from,to)).filter(p=>[p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q)).forEach(p=>rows.push(quote([p.date||p.createdAt||'',p.invoiceNo||p.id,p.company||'',(p.items||[]).map(i=>`${i.name} x ${i.qty}`).join('; '),p.totalAmount??p.totalMrp??0,p.paidAmount??p.collectedAmount??0,Number(p.discountPercent||0).toFixed(2)+'%'])));
   const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Meghna_Drug_House_Purchase_Report_'+(from||'all')+'_'+(to||'all')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;
+ }
+ if(active==='costsPage'){
+  from=$('costFrom')?.value||'';to=$('costTo')?.value||'';q=($('costSearch')?.value||'').toLowerCase();
+  const quote=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','),rows=[quote(['Date','Company / Category','Description','Note','Amount BDT'])];
+  businessCosts.filter(c=>inDateRange(c.date||c.createdAt,from,to)).filter(c=>[c.company,c.description,c.note].join(' ').toLowerCase().includes(q)).forEach(c=>rows.push(quote([c.date||c.createdAt||'',c.company||'',c.description||'',c.note||'',c.amount||0])));
+  const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Meghna_Drug_House_Cost_Report_'+(from||'all')+'_'+(to||'all')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;
  }
  if(active==='sellPage'){from=$('sellFrom')?.value||'';to=$('sellTo')?.value||'';q=($('sellSearch')?.value||'').toLowerCase();}
  else if(active==='purchasesPage'){from=$('purchaseFrom')?.value||'';to=$('purchaseTo')?.value||'';q=($('purchaseSearch')?.value||'').toLowerCase();}
