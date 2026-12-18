@@ -293,7 +293,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 
       <section id="noticesPage" class="page">
  <div class="page-head"><div><h2>Public Notices</h2><p>সাধারণ ঘোষণা ও ছবি Customer App-এ প্রকাশ করুন।</p></div></div>
- <form id="publicNoticeForm" class="panel"><div class="form-grid"><div class="field"><label>ঘোষণার শিরোনাম *</label><input id="noticeTitle" maxlength="100" required placeholder="শিরোনাম"></div><div class="field"><label>বিস্তারিত</label><textarea id="noticeText" rows="3" maxlength="1200" placeholder="সাধারণ ঘোষণা লিখুন"></textarea></div><div class="field"><label>একাধিক ছবি</label><input id="noticeImages" type="file" accept="image/*" multiple><div class="help">একবারে সর্বোচ্চ ৫টি ছবি; প্রতিটি ৪ MB-এর মধ্যে।</div></div></div><div id="noticePreview" class="row" style="margin-top:10px;flex-wrap:wrap"></div><div class="form-actions"><button class="btn blue" type="submit">Publish Notice</button></div><div id="noticeStatus" class="help"></div></form><div id="adminNoticeList"></div>
+ <form id="publicNoticeForm" class="panel"><div class="form-grid"><div class="field"><label>ঘোষণার শিরোনাম *</label><input id="noticeTitle" maxlength="100" required placeholder="শিরোনাম"></div><div class="field"><label>বিস্তারিত</label><textarea id="noticeText" rows="3" maxlength="1200" placeholder="সাধারণ ঘোষণা লিখুন"></textarea></div><div class="field"><label>একাধিক ছবি</label><input id="noticeImages" type="file" accept="image/*" multiple><div class="help">একবারে সর্বোচ্চ ৫টি ছবি; প্রতিটি ৪ MB-এর মধ্যে।</div></div><div class="field"><label>ছবির URL (প্রতি লাইনে একটি)</label><textarea id="noticeImageUrls" rows="3" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"></textarea><div class="help">Firebase Storage কাজ না করলে সরাসরি https ছবির লিংক দিন।</div></div></div><div id="noticePreview" class="row" style="margin-top:10px;flex-wrap:wrap"></div><div class="form-actions"><button class="btn blue" type="submit">Publish Notice</button></div><div id="noticeStatus" class="help"></div></form><div id="adminNoticeList"></div>
 </section>
 <section id="authorizePage" class="page">
         <div class="page-head"><div><h2>Authorize Profile</h2><p>অনুমোদিত ব্যক্তি / স্বাক্ষর প্রোফাইল সেট করুন।</p></div></div>
@@ -452,7 +452,48 @@ let publicNotices=[];
 function renderPublicNotices(){const el=document.getElementById('adminNoticeList');if(!el)return;el.innerHTML=publicNotices.length?publicNotices.map(n=>`<article class="panel"><b>${esc(n.title||'ঘোষণা')}</b><p>${esc(n.text||'')}</p><div class="row" style="flex-wrap:wrap">${(n.images||[]).map(u=>`<img src="${esc(u)}" alt="Notice" style="width:120px;height:90px;object-fit:cover;border-radius:9px;border:1px solid #c7dcf7">`).join('')}</div><div class="form-actions"><button class="btn red sm" type="button" onclick="deletePublicNotice('${n.id}')">Delete</button></div></article>`).join(''):'<div class="panel empty">এখনো কোনো ঘোষণা নেই।</div>'; }
 onSnapshot(collection(db,'publicNotices'),snap=>{publicNotices=snap.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>String(y.createdAt||'').localeCompare(String(x.createdAt||'')));renderPublicNotices();},e=>console.warn('publicNotices',e));
 document.getElementById('noticeImages')?.addEventListener('change',e=>{const fs=[...e.target.files||[]];document.getElementById('noticePreview').innerHTML=fs.slice(0,5).map(f=>`<span class="chip">${esc(f.name)}</span>`).join('');});
-document.getElementById('publicNoticeForm')?.addEventListener('submit',async e=>{e.preventDefault();const title=document.getElementById('noticeTitle').value.trim(),textValue=document.getElementById('noticeText').value.trim(),files=[...(document.getElementById('noticeImages').files||[])],btn=e.submitter,status=document.getElementById('noticeStatus');if(files.length>5){status.textContent='একবারে সর্বোচ্চ ৫টি ছবি দিন।';return;}if(files.some(f=>!f.type.startsWith('image/')||f.size>4*1024*1024)){status.textContent='শুধু ছবি দিন; প্রতিটি ৪ MB-এর মধ্যে হতে হবে।';return;}if(btn)btn.disabled=true;status.textContent='প্রকাশ করা হচ্ছে…';try{const images=[];for(let i=0;i<files.length;i++){const f=files[i],safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),r=storageRef(storage,`publicNotices/${Date.now()}_${i}_${safe}`);await uploadBytes(r,f);images.push(await getDownloadURL(r));}await addDoc(collection(db,'publicNotices'),{title,text:textValue,images,active:true,createdAt:new Date().toISOString()});e.target.reset();document.getElementById('noticePreview').innerHTML='';status.textContent='ঘোষণা Customer App-এ প্রকাশ হয়েছে।';}catch(err){status.textContent='প্রকাশ হয়নি: '+err.message;}finally{if(btn)btn.disabled=false;}});
+document.getElementById('publicNoticeForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const title=document.getElementById('noticeTitle').value.trim();
+ const textValue=document.getElementById('noticeText').value.trim();
+ const files=[...(document.getElementById('noticeImages').files||[])];
+ const rawUrls=document.getElementById('noticeImageUrls').value.split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean);
+ const btn=e.submitter,status=document.getElementById('noticeStatus');
+ if(!title){status.textContent='ঘোষণার শিরোনাম লিখুন।';return;}
+ if(files.length>5){status.textContent='একবারে সর্বোচ্চ ৫টি ছবি দিন।';return;}
+ if(files.some(f=>!f.type.startsWith('image/')||f.size>4*1024*1024)){status.textContent='শুধু ছবি দিন; প্রতিটি ৪ MB-এর মধ্যে হতে হবে।';return;}
+ const validUrls=[];
+ for(const value of rawUrls){
+  try{const u=new URL(value);if(u.protocol!=='https:')throw new Error();validUrls.push(u.href);}
+  catch{status.textContent='ছবির URL সঠিক https লিংক হতে হবে: '+value;return;}
+ }
+ if(validUrls.length+files.length>10){status.textContent='একটি ঘোষণায় সর্বোচ্চ ১০টি ছবি/URL দিন।';return;}
+ if(btn)btn.disabled=true;
+ status.textContent='ঘোষণা প্রকাশ করা হচ্ছে…';
+ try{
+  const images=[...validUrls];
+  for(let i=0;i<files.length;i++){
+   const f=files[i],safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+   const r=storageRef(storage,`publicNotices/${Date.now()}_${i}_${safe}`);
+   await uploadBytes(r,f);
+   images.push(await getDownloadURL(r));
+  }
+  await addDoc(collection(db,'publicNotices'),{
+   title,text:textValue,images,active:true,createdAt:new Date().toISOString()
+  });
+  e.target.reset();
+  document.getElementById('noticePreview').innerHTML='';
+  status.textContent='ঘোষণা প্রকাশ হয়েছে।';
+ }catch(err){
+  console.error('Public notice publish error:',err);
+  const code=err?.code||'';
+  if(code.startsWith('storage/')){
+   status.textContent='ছবি Upload হয়নি ('+code+'). আপনার Firebase Spark প্ল্যানে Storage বন্ধ থাকলে ফাইল Upload হবে না। আপাতত ফাইল নির্বাচন না করে উপরের Image URL ঘরে সরাসরি https ছবির লিংক দিয়ে Publish করুন।';
+  }else{
+   status.textContent='ঘোষণা প্রকাশ হয়নি: '+(err?.message||String(err));
+  }
+ }finally{if(btn)btn.disabled=false;}
+});
 window.deletePublicNotice=async id=>{if(!confirm('এই ঘোষণা মুছবেন?'))return;try{await deleteDoc(doc(db,'publicNotices',id));}catch(e){alert('Delete হয়নি: '+e.message);}};
 
 function startListeners(){
