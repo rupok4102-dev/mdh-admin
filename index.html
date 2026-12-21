@@ -653,7 +653,7 @@ let dashboardCustomers = [];
 let purchasesDocs = [];
 let returnDocs = [];
 let stockTransactionsDocs = [];
-let sheetsWebAppUrl = "";
+let sheetsWebAppUrl = "https://script.google.com/macros/s/AKfycby-HBjwjSWt70tmL9FS1nE61gS3RDooQOSH7ccWSWe84q4mJUAVudg6S6SWmavZxE_r/exec";
 let stockTransactionsUnsub = null;
 let authorizeProfiles = []; let editingAuthorizeIndex = -1;
 let purchaseCart = [];
@@ -749,7 +749,7 @@ window.testSheetsIntegration = async () => {
 
 async function loadSheetsIntegration() {
   try {
-    sheetsWebAppUrl = localStorage.getItem('mdh_sheets_webapp_url') || '';
+    sheetsWebAppUrl = localStorage.getItem('mdh_sheets_webapp_url') || sheetsWebAppUrl || 'https://script.google.com/macros/s/AKfycby-HBjwjSWt70tmL9FS1nE61gS3RDooQOSH7ccWSWe84q4mJUAVudg6S6SWmavZxE_r/exec';
     const snap = await getDoc(doc(db, 'settings', 'integrations'));
     if (snap.exists() && snap.data().sheetsWebAppUrl) sheetsWebAppUrl = snap.data().sheetsWebAppUrl;
     if (sheetsWebAppUrl) localStorage.setItem('mdh_sheets_webapp_url', sheetsWebAppUrl);
@@ -2066,7 +2066,7 @@ window.deliveryReturnRequest = async (orderId,index) => {
   const order=snap.data(), item=(order.items||[])[index]; if(!item) return;
   const qty=Number(prompt('কতটি Return Request করবেন?', '1'));
   if(!Number.isInteger(qty)||qty<1||qty>Number(item.qty||1)) return;
-  try { await addDoc(collection(db,'returns'),{orderId,invoiceNo:order.invoiceNo||orderId,productId:item.id||'',medicineName:item.name,qty,deliveryManId:activeDeliveryProfile.uid,deliveryId:activeDeliveryProfile.deliveryId||'',deliveryManName:activeDeliveryProfile.name||'',status:'Pending Approval',createdAt:new Date().toISOString()}); alert('Return Request Admin-এর কাছে পাঠানো হয়েছে।'); }
+  try { await addDoc(collection(db,'returns'),{orderId,orderDocId:orderId,invoiceNo:order.invoiceNo||orderId,productId:item.id||item.productId||'',medicineName:item.name||'Medicine',qty,deliveryManId:activeDeliveryProfile.uid,deliveryId:activeDeliveryProfile.deliveryId||'',deliveryManName:activeDeliveryProfile.name||'',status:'Pending Approval',source:'Delivery App',createdAt:new Date().toISOString()}); alert('Return Request Admin-এর কাছে পাঠানো হয়েছে।'); }
   catch(e){ alert('Return Request পাঠানো যায়নি: '+e.message); }
 };
 
