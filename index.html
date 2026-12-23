@@ -395,6 +395,7 @@ window.syncSheetBackupOrders=async(options={})=>{
   const firebaseIds=new Set(orders.flatMap(o=>[String(o.id||''),String(o.invoiceNo||'')]).filter(Boolean));
   const mapped=[];
   for(const row of (data.orders||[])){
+   if(String(row.status||'').toLowerCase()==='synced')continue;
    const id=String(row.requestId||row.invoiceNo||'').trim();if(!id||firebaseIds.has(id))continue;
    mapped.push({id,invoiceNo:String(row.invoiceNo||id),customerId:String(row.customerId||''),customerUid:String(row.firebaseUid||''),customer:String(row.customerName||''),phone:String(row.phone||''),address:String(row.address||''),items:Array.isArray(row.items)?row.items:[],total:Number(row.total||0),createdAt:row.createdAt||new Date().toISOString(),status:'Pending Review',stockDeducted:false,stockSyncPending:true,stockReservationStatus:'Awaiting Admin Review',source:'Google Sheets Backup',sheetRequestId:id,adminNote:String(row.adminNote||'')});
   }
@@ -822,8 +823,32 @@ window.renderOrders=()=>{
   else if(status==='Ready for Delivery')actions=`<button class="btn blue sm" onclick="showPage('readyPage')">Assign Delivery</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
   const isSheetBackup=o.source==='Google Sheets Backup';
   const reviewNote=isSheetBackup?'<div class="notice">Google Sheets Backup · Pending Review · Firebase/Stock-এ এখনো Confirm হয়নি। Admin আগে Product ও Stock যাচাই করবেন।</div>':'';
-  return orderCard(o,`${reviewNote}<div class="form-actions"><button class="btn alt sm" onclick="${isSheetBackup?'alert(\'এই Backup Order Firebase-এ Save হয়নি। Stock যাচাই করে তারপর নতুন Order হিসেবে Confirm করুন।\')':`openInvoice('${o.id}')`}">${isSheetBackup?'Backup Details':'Invoice'}</button>${isSheetBackup?'':actions}</div>${status==='Confirmed'?confirmedEditBox(o):''}`);
+  return orderCard(o,`${reviewNote}<div class="form-actions"><button class="btn alt sm" onclick="${isSheetBackup?'alert(\'এই Backup Order Firebase-এ Save হয়নি। Stock যাচাই করে তারপর নতুন Order হিসেবে Confirm করুন।\')':`openInvoice('${o.id}')`}">${isSheetBackup?'Backup Details':'Invoice'}</button>${isSheetBackup?`<button class="btn green sm" onclick="syncOneSheetBackupOrder('${o.id}')">Verify Stock & Sync to Firebase</button>`:actions}</div>${status==='Confirmed'?confirmedEditBox(o):''}`);
  }).join(''):'<div class="panel empty">কোনো Order পাওয়া যায়নি।</div>';
+};
+window.syncOneSheetBackupOrder=async requestId=>{
+ const o=sheetBackupOrders.find(x=>x.id===requestId);
+ if(!o)return toast('Backup Order পাওয়া যায়নি। আবার Load Backup Orders চাপুন।');
+ if(!confirm(`${o.invoiceNo||requestId} Firebase-এ Sync করবেন? এই ধাপে Product Stock যাচাই করে একবারই কমানো হবে।`))return;
+ const now=new Date().toISOString();
+ const safeId='sheet_'+String(requestId).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,120);
+ const orderRef=doc(db,'orders',safeId);
+ const qtyMap=new Map();
+ for(const it of (o.items||[])){const pid=String(it.id||it.productId||'');const qty=Number(it.qty||0);if(!pid||!Number.isInteger(qty)||qty<=0)return toast('Backup Order-এর Product ID বা Quantity সঠিক নয়; Sync বন্ধ।');qtyMap.set(pid,(qtyMap.get(pid)||0)+qty);}
+ if(!qtyMap.size)return toast('Order Items পাওয়া যায়নি। Stock কমানো হয়নি।');
+ try{
+  await runTransaction(db,async tx=>{
+   const old=await tx.get(orderRef);if(old.exists())return;
+   const productSnaps=[];
+   for(const [pid,qty] of qtyMap){const ref=doc(db,'products',pid);const snap=await tx.get(ref);if(!snap.exists())throw new Error('Product পাওয়া যায়নি: '+pid);const p=snap.data(),stock=Number(p.stock||0);if(stock<qty)throw new Error((p.name||pid)+'-এর Stock কম। Available '+stock+', প্রয়োজন '+qty);productSnaps.push({ref,p,qty,stock});}
+   for(const x of productSnaps)tx.update(x.ref,{stock:x.stock-x.qty,updatedAt:now});
+   tx.set(orderRef,{invoiceNo:o.invoiceNo||requestId,customerId:o.customerId||'',customerUid:o.customerUid||'',customer:o.customer||'',phone:o.phone||'',address:o.address||'',items:o.items||[],deletedItems:[],total:Number(o.total||0),createdAt:o.createdAt||now,status:'Pending',stockDeducted:true,stockDeductedAt:now,stockDeductions:Object.fromEntries(qtyMap),createdByAdmin:false,source:'Google Sheets Backup',sheetRequestId:requestId,syncedFromSheets:true,updatedAt:now});
+  });
+  // Mark the Sheet row only after Firebase transaction succeeds. Repeated clicks are idempotent.
+  await postMdhScript({action:'updateStatus',requestId,status:'Synced',adminNote:'Synced to Firebase by Admin; stock deducted transactionally.'});
+  toast('Backup Order Firebase-এ Sync হয়েছে; Stock একবার কমেছে।');
+  await syncSheetBackupOrders({silent:true});
+ }catch(e){toast('Sync হয়নি; Stock/Order অপরিবর্তিত রাখা হয়েছে: '+(e.message||e));}
 };
 window.confirmOrder=async id=>{try{let o=orders.find(x=>x.id===id);if(o?.stockReservationStatus&&o.stockReservationStatus!=='Reserved')return toast('Stock reserve হয়নি। আগে Product Stock ঠিক করুন; তারপর Confirm করুন।');if(o&&o.stockDeducted!==true){await reserveIncomingOrderStock(id);const fresh=await getDoc(doc(db,'orders',id));o=fresh.exists()?{id,...fresh.data()}:null;if(!o?.stockDeducted)return toast('এই Order-এর Stock reserve হয়নি। Order-এর Product ID ও Stock যাচাই করুন।');}await updateDoc(doc(db,'orders',id),{status:'Confirmed',deliveryStatus:'Confirmed - item edit allowed',confirmedAt:new Date().toISOString(),updatedAt:new Date().toISOString()});toast('Order Confirm হয়েছে। Item Add/Delete করুন, তারপর Ready for Delivery করুন।');}catch(e){toast('Confirm হয়নি: '+e.message);}};
 window.cancelOrder=async id=>{
