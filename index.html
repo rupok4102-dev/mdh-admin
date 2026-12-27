@@ -192,7 +192,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       </section>
 
       <section id="customersPage" class="page">
-        <div class="page-head"><div><h2>Customer List & Requests</h2><p>Customer Account তৈরি, Approval, Active / Inactive এবং Customer ID পরিচালনা করুন।</p></div><button class="btn green" type="button" onclick="openAdminOrder()">＋ যেকোনো Customer-এর নামে Order</button></div>
+        <div class="page-head"><div><h2>Customer List & Requests</h2><p>Customer Account তৈরি, Approval, Active / Inactive এবং Customer ID পরিচালনা করুন।</p></div></div>
         <form id="adminCustomerCreateForm" class="panel"><h3 style="margin:0 0 12px;color:#123b70">＋ Create Customer Account</h3><div class="form-grid"><div class="field"><label>Customer Name *</label><input id="newCustomerName" required maxlength="120" placeholder="Customer name"></div><div class="field"><label>Mobile Number *</label><input id="newCustomerPhone" required inputmode="numeric" placeholder="01XXXXXXXXX"></div><div class="field"><label>Address *</label><input id="newCustomerAddress" required maxlength="500" placeholder="Delivery address"></div><div class="field"><label>Password *</label><input id="newCustomerPassword" type="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div></div><div class="form-actions"><button id="createCustomerBtn" class="btn blue" type="submit">Create & Approve Account</button></div><div id="newCustomerMsg" class="help">Customer Login হবে শুধু Mobile Number + Password দিয়ে। Email customer-কে দেখানো হবে না।</div></form>
         <div class="toolbar"><input id="customerSearch" placeholder="Name / Phone / Customer ID search" oninput="renderCustomers()"><select id="customerStatusFilter" onchange="renderCustomers()"><option value="All">All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option></select><div class="filter-dates"><label>From <input id="customerFrom" type="date" onchange="renderCustomers()"></label><label>To <input id="customerTo" type="date" onchange="renderCustomers()"></label></div></div>
         <div id="customerList"></div>
@@ -201,7 +201,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
       <section id="ordersPage" class="page">
         <div class="page-head"><div><h2>Order List</h2><p>Pending order confirm করলে Ready for Delivery তালিকায় চলে যাবে।</p></div></div>
         <div class="toolbar"><input id="orderSearch" placeholder="Invoice / customer / phone খুঁজুন..." oninput="renderOrders()"><select id="orderStatusFilter" onchange="renderOrders()"><option value="All">All Orders</option><option>Pending Review</option><option>Pending</option><option>Confirmed</option><option>Ready for Delivery</option><option>Delivering</option><option>Delivered</option><option>Cancelled</option></select><div class="filter-dates"><label>From <input id="orderFrom" type="date" onchange="renderOrders()"></label><label>To <input id="orderTo" type="date" onchange="renderOrders()"></label></div></div>
-        <div id="ordersList"></div>
+        <div class="panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Google Sheets Backup Orders</b><button class="btn blue sm" type="button" onclick="syncSheetBackupOrders()">↓ Load Backup Orders from Sheets</button><span id="sheetOrderSyncStatus" class="help">Login হলে Sheets Backup Order স্বয়ংক্রিয়ভাবে লোড হবে; এখানে আবার Load করতে পারবেন।</span></div><div id="ordersList"></div>
       </section>
 
       <section id="readyPage" class="page">
@@ -265,16 +265,16 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
             <div class="field"><label>Discount (%)</label><input id="purchaseDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
           </div>
           <div class="purchase-calc-foot"><span>Company: <b id="purchaseCompanySummary">—</b></span><span>Discount Amount: <b id="purchaseDiscountAmount">৳0.00</b></span></div>
-          <div class="form-actions purchase-save-actions"><button class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div>
+          <div class="form-actions purchase-save-actions"><button id="purchaseSaveButton" class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button id="purchaseCancelEditButton" class="btn alt hide" type="button" onclick="cancelPurchaseEdit()">Cancel Edit</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div><div id="purchaseEditNotice" class="notice hide" style="margin-top:10px">আপনি পুরোনো Purchase Invoice Edit করছেন। Save করলে Stock-এর পার্থক্য অনুযায়ী সমন্বয় হবে।</div>
           <div class="help">Purchase Save হলে Firebase-এ Automatic Invoice তৈরি হবে এবং প্রতিটি Medicine-এর Stock নির্বাচিত Unit অনুযায়ী যোগ হবে।</div>
         </div>
         <div class="purchase-section-title"><div><h3>Purchase History</h3><p>পুরোনো Purchase Invoice খুঁজুন ও Print করুন</p></div></div>
         <div class="toolbar"><input id="purchaseSearch" placeholder="Company / Invoice / Product search" oninput="renderPurchases()"><div class="filter-dates"><label>From <input id="purchaseFrom" type="date" onchange="renderPurchases()"></label><label>To <input id="purchaseTo" type="date" onchange="renderPurchases()"></label></div></div>
-        <div class="stats"><div class="stat"><span>Filtered Purchase Total MRP</span><b id="purchaseFilteredMrp">৳0.00</b></div><div class="stat"><span>Filtered Paid Amount</span><b id="purchaseFilteredPaid">৳0.00</b></div><div class="stat"><span>Total Purchase Invoices</span><b id="purchaseFilteredCount">0</b></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total MRP</th><th>Paid Amount</th><th>Discount %</th><th>Invoice / Action</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
+        <div id="purchaseHistorySummary"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Invoice</th><th>Company</th><th>Product Items</th><th>Total MRP</th><th>Paid Amount</th><th>Discount %</th><th>Invoice / Edit / Delete</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
       </section>
 
       <section id="costsPage" class="page">
-        <div class="page-head"><div><h2>Business Cost / Expense</h2><p>দোকান বা কোম্পানির যেকোনো খরচ Firebase-এ সংরক্ষণ করুন।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
+        <div class="page-head"><div><h2>Business Cost / Expense</h2><p>দোকান বা কোম্পানির যেকোনো খরচ লিখে Save করুন। Google Sheets Sync চালু থাকলে খরচের তথ্য Sheet-এও যাবে।</p></div><button class="btn sm" type="button" onclick="exportLedger()">Export CSV</button></div>
         <div class="panel"><h3 style="margin-top:0">＋ Add New Cost</h3><form id="businessCostForm"><div class="form-grid">
           <div class="field"><label>Date *</label><input id="costDate" type="date" required></div>
           <div class="field"><label>Company / Category *</label><input id="costCompany" type="text" placeholder="যে Company / খাতে খরচ হয়েছে" required></div>
@@ -295,7 +295,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 
       <section id="reportsPage" class="page">
         <div class="page-head"><div><h2>Reports / Export</h2><p>তারিখ ও search অনুযায়ী stock, sell, purchase ও collection report export করুন।</p></div><button class="btn green" onclick="exportLedger()">⬇ Export Excel / CSV</button></div><div class="toolbar"><input id="reportSearch" placeholder="Product / invoice / transaction search" oninput="renderReports()"><div class="filter-dates"><label>From <input id="reportFrom" type="date" onchange="renderReports()"></label><label>To <input id="reportTo" type="date" onchange="renderReports()"></label></div></div>
-        <div class="notice">Firebase Primary Database সক্রিয়। কোনো Google Sheets / Apps Script সংযোগ নেই।</div><div class="stats"><div class="stat"><span>Total Stock Events</span><b id="reportEvents">0</b></div><div class="stat"><span>Delivered Orders</span><b id="reportDelivered">0</b></div><div class="stat"><span>Purchase Records</span><b id="reportPurchases">0</b></div></div>
+        <div class="panel"><h3 style="margin-top:0">Google Sheets Auto Sync</h3><div class="row"><input id="sheetsUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px"><button class="btn blue" onclick="saveSheetsUrl()">Save URL</button><button class="btn alt" onclick="testSheetsUrl()">Test</button></div><div id="sheetsStatus" class="help">Apps Script Web App URL সেট করলে Purchase, Sell, Stock, Return ও Cash Collection event Google Sheets-এ পাঠানো হবে।</div></div><div class="stats"><div class="stat"><span>Total Stock Events</span><b id="reportEvents">0</b></div><div class="stat"><span>Delivered Orders</span><b id="reportDelivered">0</b></div><div class="stat"><span>Purchase Records</span><b id="reportPurchases">0</b></div></div>
         <div class="panel"><h3 style="margin-top:0">Delivered Monthly Total</h3><div id="monthlyTotals"></div></div>
       </section>
 
@@ -322,7 +322,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
-import { getFirestore, enableIndexedDbPersistence, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, setDoc, increment, runTransaction, getDocs, getDoc, query, where, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, setDoc, increment, runTransaction, getDocs, getDoc, query, where, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, browserLocalPersistence, inMemoryPersistence, setPersistence, createUserWithEmailAndPassword, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 // Keep this Firebase project and the existing collection names so the other MDH apps share the same data.
@@ -337,8 +337,6 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-// Reuse Firestore's local IndexedDB cache to reduce repeated document downloads where possible.
-enableIndexedDbPersistence(db).catch(err=>{if(!['failed-precondition','unimplemented'].includes(err.code))console.warn('Firestore cache unavailable:',err);});
 const storage = getStorage(app);
 const auth = getAuth(app);
 const deliveryAuthApp = initializeApp(firebaseConfig, 'mdh-delivery-admin-auth');
@@ -361,12 +359,15 @@ const isActive = p => { const status=String(p.status ?? '').trim().toLowerCase()
 let isAdmin = false;
 let products = [], orders = [], staff = [], customers = [], purchases = [], businessCosts = [], returnsData = [], cashData = [], cashReceipts = [], stockEvents = [], authorizeProfiles = [];
 let pageStack = [];
-let sheetsWebAppUrl = '';
+const MDH_SHEETS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyatfjNC6OrHkeUg4lxuSXlZp_EzXcFLcQLfuCOY98gFV_ZDuhQ0TdgXa3JCtDJRUKR/exec';
+let sheetsWebAppUrl = MDH_SHEETS_DEFAULT_URL;
+let sheetBackupOrders = [];
 let editingAuthorizeIndex = -1;
 let unsubs = [];
 let purchaseCart = [];
 // Shared lexical state for the Purchase Medicine Search & Cart handlers.
 let purchaseCartItems = [];
+let purchaseEditId = null;
 let cancelledHistory = [];
 let orderSnapshotInitialized = false;
 let adminOrderCustomerTarget = null;
@@ -374,7 +375,41 @@ let adminOrderRowCounter = 0;
 
 function toast(message){ alert(message); }
 function customerPhoneEmail(phone){const n=String(phone||'').replace(/\D/g,'');return n.length>=10?n+'@customers.meghnadrughouse.local':'';}
-$('adminCustomerCreateForm')?.addEventListener('submit',async e=>{e.preventDefault();const name=$('newCustomerName').value.trim(),phone=$('newCustomerPhone').value.trim(),address=$('newCustomerAddress').value.trim(),password=$('newCustomerPassword').value,email=customerPhoneEmail(phone),msg=$('newCustomerMsg'),btn=$('createCustomerBtn');if(!name||!email||!address||password.length<6){msg.textContent='সঠিক নাম, মোবাইল নম্বর, ঠিকানা ও কমপক্ষে ৬ অক্ষরের Password দিন।';return;}if(customers.some(c=>String(c.phone||'').replace(/\D/g,'')===phone.replace(/\D/g,''))){msg.textContent='এই মোবাইল নম্বরে Customer Profile আগে থেকেই আছে।';return;}btn.disabled=true;msg.textContent='Account তৈরি হচ্ছে...';let createdUser=null;try{await createUserWithEmailAndPassword(customerAdminAuth,email,password).then(c=>{createdUser=c.user;return c;});const uid=createdUser.uid,customerId='MDH-C-'+String(Math.floor(100000+Math.random()*900000)),now=new Date().toISOString(),profile={name,phone,address,email,customerId,status:'Approved',active:true,createdAt:now,approvedAt:now,createdByAdmin:true};await setDoc(doc(db,'customers',uid),profile);let sheetMsg='';await signOut(customerAdminAuth);$('adminCustomerCreateForm').reset();msg.textContent='Customer Account তৈরি ও Approved হয়েছে। ID: '+customerId+sheetMsg;toast('Customer Account তৈরি হয়েছে। ID: '+customerId);renderCustomers();}catch(err){if(createdUser){try{await deleteUser(createdUser);}catch(cleanErr){console.warn('Customer Auth cleanup failed',cleanErr);}try{await signOut(customerAdminAuth);}catch(_){}}msg.textContent='Account তৈরি হয়নি: '+(err.message||err);toast('Customer Account তৈরি হয়নি: '+(err.message||err));}finally{btn.disabled=false;}});
+window.syncSheetBackupOrders=async(options={})=>{
+ const silent=!!options.silent,status=$('sheetOrderSyncStatus');
+ if(!sheetsWebAppUrl){if(status)status.textContent='Google Sheets URL সেট করা নেই।';if(!silent)toast('Google Sheets Web App URL সেট করা নেই।');return;}
+ if(!auth.currentUser){if(status)status.textContent='Admin Login প্রয়োজন।';return;}
+ const btn=document.querySelector('[onclick="syncSheetBackupOrders()"]');if(btn)btn.disabled=true;
+ if(status)status.textContent='Google Sheets Backup Order লোড হচ্ছে...';
+ try{
+  const token=await auth.currentUser.getIdToken();
+  const data=await new Promise((resolve,reject)=>{
+   const cb='mdhSheetOrders_'+Date.now()+'_'+Math.floor(Math.random()*100000),script=document.createElement('script');
+   const timer=setTimeout(()=>{cleanup();reject(new Error('Sheets response timeout / Web App access error'));},20000);
+   function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}
+   window[cb]=value=>{cleanup();resolve(value);};
+   script.onerror=()=>{cleanup();reject(new Error('Apps Script Web App থেকে response পাওয়া যায়নি'));};
+   script.src=sheetsWebAppUrl+'?action=listOrders&idToken='+encodeURIComponent(token)+'&callback='+encodeURIComponent(cb);
+   document.head.appendChild(script);
+  });
+  if(!data.ok)throw new Error(data.error||'Sheets order list পাওয়া যায়নি');
+  const firebaseIds=new Set(orders.flatMap(o=>[String(o.id||''),String(o.invoiceNo||'')]).filter(Boolean));
+  const mapped=[];
+  for(const row of (data.orders||[])){
+   if(String(row.status||'').toLowerCase()==='synced')continue;
+   const id=String(row.requestId||row.invoiceNo||'').trim();if(!id||firebaseIds.has(id))continue;
+   mapped.push({id,invoiceNo:String(row.invoiceNo||id),customerId:String(row.customerId||''),customerUid:String(row.firebaseUid||''),customer:String(row.customerName||''),phone:String(row.phone||''),address:String(row.address||''),items:Array.isArray(row.items)?row.items:[],total:Number(row.total||0),createdAt:row.createdAt||new Date().toISOString(),status:'Pending Review',stockDeducted:false,stockSyncPending:true,stockReservationStatus:'Awaiting Admin Review',source:'Google Sheets Backup',sheetRequestId:id,adminNote:String(row.adminNote||'')});
+  }
+  sheetBackupOrders=mapped.sort(newestFirst);
+  renderOrders();
+  if(status)status.textContent=`Sheets Backup থেকে ${sheetBackupOrders.length}টি Order দেখা যাচ্ছে। Firebase-এর পুরোনো Order বাদ দেওয়া হয়েছে; Stock Admin যাচাই করবেন।`;
+  if(!silent)toast(`Google Sheets Backup Order লোড হয়েছে: ${sheetBackupOrders.length}টি। এগুলো Pending Review; Stock যাচাই ছাড়া Confirm করা যাবে না।`);
+ }catch(e){if(status)status.textContent='Sheets Backup Load Error: '+e.message;if(!silent)toast('Sheets Backup Order দেখা যায়নি: '+e.message);}
+ finally{if(btn)btn.disabled=false;}
+};
+
+async function postMdhScript(payload){if(!sheetsWebAppUrl)throw new Error('Google Sheets Web App URL সেট করা নেই।');const token=auth.currentUser?await auth.currentUser.getIdToken():'';if(!token)throw new Error('Admin Login পাওয়া যায়নি।');await fetch(sheetsWebAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...payload,idToken:token})});return {ok:true,queued:true};}
+$('adminCustomerCreateForm')?.addEventListener('submit',async e=>{e.preventDefault();const name=$('newCustomerName').value.trim(),phone=$('newCustomerPhone').value.trim(),address=$('newCustomerAddress').value.trim(),password=$('newCustomerPassword').value,email=customerPhoneEmail(phone),msg=$('newCustomerMsg'),btn=$('createCustomerBtn');if(!name||!email||!address||password.length<6){msg.textContent='সঠিক নাম, মোবাইল নম্বর, ঠিকানা ও কমপক্ষে ৬ অক্ষরের Password দিন।';return;}if(customers.some(c=>String(c.phone||'').replace(/\D/g,'')===phone.replace(/\D/g,''))){msg.textContent='এই মোবাইল নম্বরে Customer Profile আগে থেকেই আছে।';return;}btn.disabled=true;msg.textContent='Account তৈরি হচ্ছে...';let createdUser=null;try{await createUserWithEmailAndPassword(customerAdminAuth,email,password).then(c=>{createdUser=c.user;return c;});const uid=createdUser.uid,customerId='MDH-C-'+String(Math.floor(100000+Math.random()*900000)),now=new Date().toISOString(),profile={name,phone,address,email,customerId,status:'Approved',active:true,createdAt:now,approvedAt:now,createdByAdmin:true};await setDoc(doc(db,'customers',uid),profile);let sheetMsg='';try{await postMdhScript({action:'createCustomer',customer:{uid,...profile}});sheetMsg=' এবং Google Sheets-এ Save request পাঠানো হয়েছে';}catch(se){sheetMsg='; Firebase-এ Save হয়েছে, Sheets Sync হয়নি: '+se.message;}await signOut(customerAdminAuth);$('adminCustomerCreateForm').reset();msg.textContent='Customer Account তৈরি ও Approved হয়েছে। ID: '+customerId+sheetMsg;toast('Customer Account তৈরি হয়েছে। ID: '+customerId);renderCustomers();}catch(err){if(createdUser){try{await deleteUser(createdUser);}catch(cleanErr){console.warn('Customer Auth cleanup failed',cleanErr);}try{await signOut(customerAdminAuth);}catch(_){}}msg.textContent='Account তৈরি হয়নি: '+(err.message||err);toast('Customer Account তৈরি হয়নি: '+(err.message||err));}finally{btn.disabled=false;}});
 function pageTitle(id){ const b=document.querySelector(`[data-page="${id}"]`); return b ? b.textContent.trim() : 'Dashboard'; }
 window.toggleSidebar = force => { if(!isAdmin)return; const side=$('sidebar'); const shouldOpen=typeof force==='boolean'?force:!side.classList.contains('open'); side.classList.toggle('open',shouldOpen); $('drawerBackdrop').classList.toggle('show',shouldOpen); };
 window.showPage = (id, button, remember=true) => {
@@ -444,7 +479,7 @@ onAuthStateChanged(auth, user => {
   isAdmin=!!user;
   $('loginScreen').classList.toggle('hide',isAdmin);
   $('app').classList.toggle('hide',!isAdmin);
-  if(isAdmin){ startListeners(); showPage('dashboardPage'); renderDashboard(); } else { stopListeners(); pageStack=[]; toggleSidebar(false); }
+  if(isAdmin){ startListeners(); showPage('dashboardPage'); renderDashboard(); setTimeout(()=>syncSheetBackupOrders({silent:true}),1800); } else { stopListeners(); sheetBackupOrders=[]; pageStack=[]; toggleSidebar(false); }
 });
 function stopListeners(){ unsubs.forEach(fn=>{try{fn()}catch(_){}}); unsubs=[]; }
 function renderDashboard(){
@@ -529,6 +564,7 @@ function startListeners(){
   unsubs.push(onSnapshot(collection(db,'returns'),snap=>{returnsData=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderReturns();renderDashboard();},e=>console.error('returns',e)));
   unsubs.push(onSnapshot(collection(db,'cashCollections'),snap=>{cashData=snap.docs.map(d=>({id:d.id,...d.data()}));renderCashCollections();},e=>console.error('cashCollections',e)));
   unsubs.push(onSnapshot(collection(db,'cashReceipts'),snap=>{cashReceipts=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderCashCollections();},e=>console.error('cashReceipts',e)));
+  sheetsWebAppUrl=MDH_SHEETS_DEFAULT_URL;if($('sheetsUrl'))$('sheetsUrl').value=sheetsWebAppUrl;
   unsubs.push(onSnapshot(collection(db,'stockTransactions'),snap=>{stockEvents=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newestFirst);renderStock();renderReports();},e=>console.error('stockTransactions',e)));
   unsubs.push(onSnapshot(doc(db,'settings','authorize'),snap=>{if(snap.exists()){const x=snap.data();authorizeProfiles=Array.isArray(x.profiles)?x.profiles:(x.name?[{name:x.name,post:x.post,pic:x.pic}]:[]);}else authorizeProfiles=[];renderAuthorize();},()=>{}));
 }
@@ -536,7 +572,7 @@ function startListeners(){
 window.renderCustomers=()=>{
  const q=($('customerSearch')?.value||'').toLowerCase(),status=$('customerStatusFilter')?.value||'All',from=$('customerFrom')?.value||'',to=$('customerTo')?.value||'';
  const rows=customers.filter(c=>[c.name,c.phone,c.customerId,c.email,c.address,c.status,c.id].join(' ').toLowerCase().includes(q)).filter(c=>status==='All'||(c.status||(c.customerId?'Approved':'Pending'))===status).filter(c=>inDateRange(c.createdAt,from,to));
- $('customerList').innerHTML=rows.length?rows.map(c=>{const st=c.status||(c.customerId?'Approved':'Pending');return `<article class="customer-card order-card"><div class="row" style="justify-content:space-between"><div><b style="font-size:1.05rem">${esc(c.name||'Customer')}</b><div class="meta">${esc(c.phone||'')} · ${esc(c.address||'')}</div><div class="meta">Customer ID: <b>${esc(c.customerId||'Not Assigned')}</b> · Created: ${esc(normalDate(c.createdAt))}</div></div><span class="status ${st==='Approved'?'on':st==='Rejected'?'off':'pending'}">${esc(st)}</span></div><div class="form-actions">${!c.customerId?`<button class="btn green sm" onclick="approveCustomer('${c.id}')">Create Customer ID</button>`:`<button class="btn blue sm" onclick="viewCustomer('${c.id}')">${esc(c.customerId)} · Open Details</button>`}${st==='Pending'?`<button class="btn alt sm" onclick="approveCustomer('${c.id}')">Approve</button>`:''}${st!=='Rejected'?`<button class="btn red sm" onclick="rejectCustomer('${c.id}')">Reject</button>`:''}<button class="btn red sm" onclick="deleteCustomerRecord('${c.id}')">Delete Customer</button><button class="btn alt sm" onclick="toggleCustomerActive('${c.id}')">${c.active===false?'Activate':'Deactivate'}</button></div></article>`;}).join(''):'<div class="panel empty">কোনো Customer পাওয়া যায়নি।</div>';
+ $('customerList').innerHTML=rows.length?rows.map(c=>{const st=c.status||(c.customerId?'Approved':'Pending');return `<article class="customer-card order-card"><div class="row" style="justify-content:space-between"><div><b style="font-size:1.05rem">${esc(c.name||'Customer')}</b><div class="meta">${esc(c.phone||'')} · ${esc(c.address||'')}</div><div class="meta">Customer ID: <b>${esc(c.customerId||'Not Assigned')}</b> · Created: ${esc(normalDate(c.createdAt))}</div></div><span class="status ${st==='Approved'?'on':st==='Rejected'?'off':'pending'}">${esc(st)}</span></div><div class="form-actions">${!c.customerId?`<button class="btn green sm" onclick="approveCustomer('${c.id}')">Create Customer ID</button>`:`<button class="btn blue sm" onclick="viewCustomer('${c.id}')">${esc(c.customerId)} · Open Details</button>`}${st==='Pending'?`<button class="btn alt sm" onclick="approveCustomer('${c.id}')">Approve</button>`:''}${st!=='Rejected'?`<button class="btn red sm" onclick="rejectCustomer('${c.id}')">Reject</button>`:''}<button class="btn alt sm" onclick="toggleCustomerActive('${c.id}')">${c.active===false?'Activate':'Deactivate'}</button></div></article>`;}).join(''):'<div class="panel empty">কোনো Customer পাওয়া যায়নি।</div>';
 };
 window.viewCustomer=id=>{
  const c=customers.find(x=>x.id===id);if(!c)return;
@@ -546,14 +582,6 @@ window.viewCustomer=id=>{
 };
 window.approveCustomer=async uid=>{const c=customers.find(x=>x.id===uid);if(!c)return;const customerId=c.customerId||'MDH-C-'+String(Math.floor(100000+Math.random()*900000));try{await updateDoc(doc(db,'customers',uid),{status:'Approved',customerId,approvedAt:new Date().toISOString()});toast('Customer Approved. ID: '+customerId);}catch(e){toast('Approve হয়নি: '+e.message);}};
 window.rejectCustomer=async uid=>{if(!confirm('Customer Request Reject করবেন?'))return;try{await updateDoc(doc(db,'customers',uid),{status:'Rejected',rejectedAt:new Date().toISOString()});}catch(e){toast('Reject হয়নি: '+e.message);}};
-window.deleteCustomerRecord=async uid=>{
- const c=customers.find(x=>x.id===uid);if(!c)return;
- const linked=orders.some(o=>o.customerUid===uid||o.customerId===c.customerId||o.phone===c.phone);
- const warning=linked?'এই Customer-এর Order History আছে। Customer Profile মুছলে পুরোনো Order মুছবে না।':'Customer Profile স্থায়ীভাবে মুছে যাবে।';
- if(!confirm(warning+' Delete করবেন?'))return;
- try{await deleteDoc(doc(db,'customers',uid));toast('Customer Profile Delete হয়েছে। পুরোনো Order History অক্ষত আছে।');}
- catch(e){toast('Customer Delete হয়নি: '+e.message);}
-};
 window.toggleCustomerActive=async uid=>{const c=customers.find(x=>x.id===uid);if(!c)return;const next=c.active===false?true:false;try{await updateDoc(doc(db,'customers',uid),{active:next,status:next?(c.customerId?'Approved':'Pending'):'Inactive',updatedAt:new Date().toISOString()});toast(next?'Customer Active হয়েছে।':'Customer Inactive হয়েছে।');}catch(e){toast('Status update হয়নি: '+e.message);}};
 
 function calcProductPrices(){
@@ -731,12 +759,11 @@ window.moveOrderReady=async id=>{try{const o=orders.find(x=>x.id===id);if(!o||o.
 
 
 window.openAdminOrder=customerId=>{
- const c=customerId?customers.find(x=>x.id===customerId):null;
- if(customerId&&!c)return toast('Customer পাওয়া যায়নি।');
- adminOrderCustomerTarget=c?c:{id:'',customerId:'',name:'',phone:'',address:''};
- $('adminOrderCustomerInfo').textContent=c?`${c.customerId||'No Customer ID'} · ${c.name||''} · ${c.phone||''}`:'নিবন্ধিত বা নতুন যেকোনো Customer-এর নামে Order করতে নাম, ফোন ও ঠিকানা লিখুন।';
- $('adminOrderName').value=c?.name||'';$('adminOrderPhone').value=c?.phone||'';$('adminOrderAddress').value=c?.address||'';$('adminOrderItems').innerHTML='';adminOrderRowCounter=0;addAdminOrderRow();updateAdminOrderTotal();
- if($('customerDialog').open)$('customerDialog').close();$('adminOrderDialog').showModal();
+ const c=customers.find(x=>x.id===customerId);if(!c)return;
+ if(!c.customerId)return toast('আগে Customer ID তৈরি করুন।');
+ adminOrderCustomerTarget=c;$('adminOrderCustomerInfo').textContent=`${c.customerId} · ${c.name||''} · ${c.phone||''}`;
+ $('adminOrderName').value=c.name||'';$('adminOrderPhone').value=c.phone||'';$('adminOrderAddress').value=c.address||'';$('adminOrderItems').innerHTML='';adminOrderRowCounter=0;addAdminOrderRow();updateAdminOrderTotal();
+ $('customerDialog').close();$('adminOrderDialog').showModal();
 };
 window.addAdminOrderRow=(selected='')=>{
  const i=adminOrderRowCounter++,items=products.filter(p=>isActive(p));const opts=items.map(p=>`<option value="${esc(p.id)}" ${p.id===selected?'selected':''}>${esc(p.name)} · ${money(p.price??p.mrp)} · Stock ${Number(p.stock||0)}</option>`).join('');
@@ -749,8 +776,7 @@ window.updateAdminOrderTotal=()=>{
  let total=0;document.querySelectorAll('#adminOrderItems [id^="admOrderProduct_"]').forEach(sel=>{const i=sel.id.split('_').pop(),p=products.find(x=>x.id===sel.value),qty=Number($('admOrderQty_'+i)?.value||0),price=Number(p?.price??p?.mrp??0),line=Number.isInteger(qty)&&qty>0?qty*price:0;if($('admOrderPrice_'+i))$('admOrderPrice_'+i).value=p?price.toFixed(2):'';if($('admOrderLine_'+i))$('admOrderLine_'+i).value=line.toFixed(2);total+=line;});$('adminOrderTotal').textContent=money(total);
 };
 $('adminOrderForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!isAdmin||!adminOrderCustomerTarget)return toast('Admin Login প্রয়োজন।');
- if(!$('adminOrderName').value.trim()||!$('adminOrderPhone').value.trim()||!$('adminOrderAddress').value.trim())return toast('Customer Name, Phone ও Address দিন।');
+ e.preventDefault();if(!isAdmin||!adminOrderCustomerTarget)return toast('Customer নির্বাচন করা হয়নি।');
  const grouped=new Map();document.querySelectorAll('#adminOrderItems [id^="admOrderProduct_"]').forEach(sel=>{const i=sel.id.split('_').pop(),id=sel.value,qty=Number($('admOrderQty_'+i)?.value||0);if(id&&Number.isInteger(qty)&&qty>0)grouped.set(id,(grouped.get(id)||0)+qty);});
  if(!grouped.size)return toast('কমপক্ষে একটি Medicine ও Quantity দিন।');
  const submit=$('adminOrderSubmit');submit.disabled=true;const now=new Date().toISOString(),invoiceNo='MDH-'+Date.now().toString().slice(-8),orderRef=doc(collection(db,'orders'));
@@ -760,7 +786,7 @@ $('adminOrderForm').addEventListener('submit',async e=>{
    const snapshots=[];for(const row of rows){const snap=await tx.get(row.ref);if(!snap.exists())throw new Error('একটি Product আর পাওয়া যাচ্ছে না।');snapshots.push({...row,snap,data:snap.data()});}
    const items=[];let total=0;
    for(const x of snapshots){const p=x.data;if(!isActive(p))throw new Error(`${p.name||'Product'} Inactive; Order করা যাবে না।`);const stock=Number(p.stock||0);if(stock<x.qty)throw new Error(`${p.name} এর Stock পর্যাপ্ত নয়। Available ${stock}, প্রয়োজন ${x.qty}`);const mrp=Number(p.stripPrice??p.mrp??p.price??0),discount=Number(p.stripDiscount??p.discount??0),price=Number(p.price??mrp*(1-discount/100));items.push({id:x.id,name:p.name||'Medicine',price,mrp,discount,image:p.image||'',qty:x.qty,_stockDeductedQty:x.qty});total+=price*x.qty;tx.update(x.ref,{stock:stock-x.qty});}
-   const c=adminOrderCustomerTarget;const order={invoiceNo,customerId:c.customerId||'',customerUid:c.id||'',customer:$('adminOrderName').value.trim(),phone:$('adminOrderPhone').value.trim(),address:$('adminOrderAddress').value.trim(),items,total:Number(total.toFixed(2)),createdAt:now,status:'Pending',paymentMethod:'Cash on Delivery',stockDeducted:true,stockDeductedAt:now,stockReservationSource:'admin',deliveryStatus:'Pending'};
+   const c=adminOrderCustomerTarget;const order={invoiceNo,customerId:c.customerId||'',customerUid:c.id,customer:$('adminOrderName').value.trim(),phone:$('adminOrderPhone').value.trim(),address:$('adminOrderAddress').value.trim(),items,total:Number(total.toFixed(2)),createdAt:now,status:'Pending',paymentMethod:'Cash on Delivery',stockDeducted:true,stockDeductedAt:now,stockReservationSource:'admin',deliveryStatus:'Pending'};
    tx.set(orderRef,order);
    snapshots.forEach(x=>{const p=x.data,qty=x.qty,price=Number(p.price??p.mrp??0),logRef=doc(collection(db,'stockTransactions'));tx.set(logRef,{date:today(),type:'SELL_ORDER',productId:x.id,productName:p.name||'',reference:invoiceNo,qtyOut:qty,qtyIn:0,currentStock:Number(p.stock||0)-qty,amount:price*qty,createdAt:now});});
   });
@@ -788,17 +814,43 @@ async function reserveIncomingOrderStock(orderId){
 window.renderOrders=()=>{
  const q=($('orderSearch')?.value||'').toLowerCase(), filter=$('orderStatusFilter')?.value||'All';
  const from=$('orderFrom')?.value||'',to=$('orderTo')?.value||'';
- const rows=orders.filter(o=>[o.invoiceNo,o.customer,o.phone,o.id].join(' ').toLowerCase().includes(q)).filter(o=>filter==='All'||(o.status||'Pending')===filter).filter(o=>inDateRange(o.createdAt||o.deliveredAt,from,to));
+ const allRows=[...orders,...sheetBackupOrders.filter(b=>!orders.some(o=>o.id===b.id||o.invoiceNo===b.invoiceNo))];
+ const rows=allRows.filter(o=>[o.invoiceNo,o.customer,o.phone,o.id].join(' ').toLowerCase().includes(q)).filter(o=>filter==='All'||(o.status||'Pending')===filter).filter(o=>inDateRange(o.createdAt||o.deliveredAt,from,to));
  $('ordersList').innerHTML=rows.length?rows.map(o=>{
   const status=o.status||'Pending';let actions='';
   if(status==='Pending')actions=`<button class="btn green sm" onclick="confirmOrder('${o.id}')">Confirm Order</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
   else if(status==='Confirmed'&&o.deliveryStatus==='Ready for Delivery')actions=`<span class="status ready">Ready for Delivery</span><button class="btn blue sm" onclick="showPage('readyPage')">Assign Delivery</button>`;
   else if(status==='Confirmed')actions=`<button class="btn blue sm" onclick="openInvoice('${o.id}')">Invoice / Edit Items</button><button class="btn green sm" onclick="moveOrderReady('${o.id}')">Mark Ready for Delivery</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
   else if(status==='Ready for Delivery')actions=`<button class="btn blue sm" onclick="showPage('readyPage')">Assign Delivery</button><button class="btn red sm" onclick="cancelOrder('${o.id}')">Cancel</button>`;
-  return orderCard(o,`<div class="form-actions"><button class="btn alt sm" onclick="openInvoice('${o.id}')">Invoice</button>${actions}</div>${status==='Confirmed'?confirmedEditBox(o):''}`);
+  const isSheetBackup=o.source==='Google Sheets Backup';
+  const reviewNote=isSheetBackup?'<div class="notice">Google Sheets Backup · Pending Review · Firebase/Stock-এ এখনো Confirm হয়নি। Admin আগে Product ও Stock যাচাই করবেন।</div>':'';
+  return orderCard(o,`${reviewNote}<div class="form-actions"><button class="btn alt sm" onclick="${isSheetBackup?'alert(\'এই Backup Order Firebase-এ Save হয়নি। Stock যাচাই করে তারপর নতুন Order হিসেবে Confirm করুন।\')':`openInvoice('${o.id}')`}">${isSheetBackup?'Backup Details':'Invoice'}</button>${isSheetBackup?`<button class="btn green sm" onclick="syncOneSheetBackupOrder('${o.id}')">Verify Stock & Sync to Firebase</button>`:actions}</div>${status==='Confirmed'?confirmedEditBox(o):''}`);
  }).join(''):'<div class="panel empty">কোনো Order পাওয়া যায়নি।</div>';
 };
-
+window.syncOneSheetBackupOrder=async requestId=>{
+ const o=sheetBackupOrders.find(x=>x.id===requestId);
+ if(!o)return toast('Backup Order পাওয়া যায়নি। আবার Load Backup Orders চাপুন।');
+ if(!confirm(`${o.invoiceNo||requestId} Firebase-এ Sync করবেন? এই ধাপে Product Stock যাচাই করে একবারই কমানো হবে।`))return;
+ const now=new Date().toISOString();
+ const safeId='sheet_'+String(requestId).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,120);
+ const orderRef=doc(db,'orders',safeId);
+ const qtyMap=new Map();
+ for(const it of (o.items||[])){const pid=String(it.id||it.productId||'');const qty=Number(it.qty||0);if(!pid||!Number.isInteger(qty)||qty<=0)return toast('Backup Order-এর Product ID বা Quantity সঠিক নয়; Sync বন্ধ।');qtyMap.set(pid,(qtyMap.get(pid)||0)+qty);}
+ if(!qtyMap.size)return toast('Order Items পাওয়া যায়নি। Stock কমানো হয়নি।');
+ try{
+  await runTransaction(db,async tx=>{
+   const old=await tx.get(orderRef);if(old.exists())return;
+   const productSnaps=[];
+   for(const [pid,qty] of qtyMap){const ref=doc(db,'products',pid);const snap=await tx.get(ref);if(!snap.exists())throw new Error('Product পাওয়া যায়নি: '+pid);const p=snap.data(),stock=Number(p.stock||0);if(stock<qty)throw new Error((p.name||pid)+'-এর Stock কম। Available '+stock+', প্রয়োজন '+qty);productSnaps.push({ref,p,qty,stock});}
+   for(const x of productSnaps)tx.update(x.ref,{stock:x.stock-x.qty,updatedAt:now});
+   tx.set(orderRef,{invoiceNo:o.invoiceNo||requestId,customerId:o.customerId||'',customerUid:o.customerUid||'',customer:o.customer||'',phone:o.phone||'',address:o.address||'',items:o.items||[],deletedItems:[],total:Number(o.total||0),createdAt:o.createdAt||now,status:'Pending',stockDeducted:true,stockDeductedAt:now,stockDeductions:Object.fromEntries(qtyMap),createdByAdmin:false,source:'Google Sheets Backup',sheetRequestId:requestId,syncedFromSheets:true,updatedAt:now});
+  });
+  // Mark the Sheet row only after Firebase transaction succeeds. Repeated clicks are idempotent.
+  await postMdhScript({action:'updateStatus',requestId,status:'Synced',adminNote:'Synced to Firebase by Admin; stock deducted transactionally.'});
+  toast('Backup Order Firebase-এ Sync হয়েছে; Stock একবার কমেছে।');
+  await syncSheetBackupOrders({silent:true});
+ }catch(e){toast('Sync হয়নি; Stock/Order অপরিবর্তিত রাখা হয়েছে: '+(e.message||e));}
+};
 window.confirmOrder=async id=>{try{let o=orders.find(x=>x.id===id);if(o?.stockReservationStatus&&o.stockReservationStatus!=='Reserved')return toast('Stock reserve হয়নি। আগে Product Stock ঠিক করুন; তারপর Confirm করুন।');if(o&&o.stockDeducted!==true){await reserveIncomingOrderStock(id);const fresh=await getDoc(doc(db,'orders',id));o=fresh.exists()?{id,...fresh.data()}:null;if(!o?.stockDeducted)return toast('এই Order-এর Stock reserve হয়নি। Order-এর Product ID ও Stock যাচাই করুন।');}await updateDoc(doc(db,'orders',id),{status:'Confirmed',deliveryStatus:'Confirmed - item edit allowed',confirmedAt:new Date().toISOString(),updatedAt:new Date().toISOString()});toast('Order Confirm হয়েছে। Item Add/Delete করুন, তারপর Ready for Delivery করুন।');}catch(e){toast('Confirm হয়নি: '+e.message);}};
 window.cancelOrder=async id=>{
  const order=orders.find(x=>x.id===id);if(!order||order.status==='Cancelled')return;
@@ -956,7 +1008,7 @@ window.updatePurchaseItem=(id,key,value)=>{
  syncPurchaseCompany();renderPurchaseCart();
 };
 window.removePurchaseCartItem=id=>{purchaseCartItems=purchaseCartItems.filter(x=>x.id!==id);syncPurchaseCompany();renderPurchaseCart();};
-window.clearPurchaseCart=()=>{purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';renderPurchaseCart();};
+window.clearPurchaseCart=()=>{if(purchaseEditId){window.cancelPurchaseEdit();return;}purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';renderPurchaseCart();};
 window.renderPurchaseCart=()=>{
  const el=$('purchaseCartList');if(!el)return;
  const total=purchaseCartItems.reduce((a,x)=>a+Number(x.mrp||0)*Number(x.qty||0),0),paid=Number($('purchasePaid')?.value||0),pct=total>0?Math.max(0,Math.min(100,(total-paid)/total*100)):0;
@@ -978,28 +1030,51 @@ $('purchaseMedicineSearch')?.addEventListener('input',()=>{
 });
 $('purchaseMedicineSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPurchaseCartItem();}});
 $('purchaseDate').value=today();
+window.cancelPurchaseEdit=()=>{
+ purchaseEditId=null;purchaseCartItems=[];purchaseCompanyManuallyEdited=false;
+ $('purchasePaid').value='0';$('purchaseDiscount').value='0';$('purchaseDate').value=today();
+ $('purchaseSaveButton').textContent='Save Purchase & Add Stock';
+ $('purchaseCancelEditButton').classList.add('hide');$('purchaseEditNotice').classList.add('hide');
+ $('purchaseMedicineSearch').value='';$('purchaseProduct').value='';renderPurchaseCart();
+};
 window.savePurchase=async()=>{
  const paid=Number($('purchasePaid').value||0),date=$('purchaseDate').value||today();
  if(!purchaseCartItems.length)return toast('আগে Medicine Search করে Cart-এ যোগ করুন।');
  const items=purchaseCartItems.map(x=>({...x,qty:Number(x.qty||0),displayQty:Number(x.displayQty||x.qty||0),mrp:Number(x.mrp||0),companyName:String(x.companyName||'').trim()}));
  const totalAmount=items.reduce((a,x)=>a+x.mrp*x.qty,0),companyCategories=[...new Set(items.map(x=>x.companyName).filter(Boolean))];
- if(items.some(x=>!Number.isInteger(x.qty)||x.qty<1||!Number.isFinite(x.mrp)||x.mrp<=0))return toast('Cart-এর Quantity বা Unit MRP সঠিক নয়।');
+ if(items.some(x=>!x.id||!Number.isInteger(x.qty)||x.qty<1||!Number.isFinite(x.mrp)||x.mrp<=0))return toast('Cart-এর Medicine, Quantity বা Unit MRP সঠিক নয়।');
  if(totalAmount<=0)return toast('Purchase Total MRP শূন্য হতে পারবে না।');
  if(!Number.isFinite(paid)||paid<0||paid>totalAmount+0.001)return toast('Paid Amount ০ থেকে Total MRP-এর মধ্যে দিন।');
- const discountPercent=Math.max(0,Math.min(100,(totalAmount-paid)/totalAmount*100)),invoiceNo='PUR-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(100+Math.random()*900),now=new Date().toISOString(),company=companyCategories.join(', ');
+ const discountPercent=Math.max(0,Math.min(100,(totalAmount-paid)/totalAmount*100)),now=new Date().toISOString(),company=companyCategories.join(', '),editingId=purchaseEditId;
+ const purchaseRef=editingId?doc(db,'purchases',editingId):doc(collection(db,'purchases'));
  try{
+  let finalInvoiceNo='';
   await runTransaction(db,async tx=>{
-   const refs=items.map(x=>doc(db,'products',x.id)),snaps=[];
-   for(const ref of refs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('একটি Medicine আর পাওয়া যাচ্ছে না।');snaps.push(snap);}
-   const purchaseRef=doc(collection(db,'purchases'));
-   tx.set(purchaseRef,{invoiceNo,company,companyCategories,date,items,totalMrp:totalAmount,totalAmount,paidAmount:paid,collectedAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:now,createdBy:auth.currentUser?.email||''});
-   items.forEach((x,i)=>{const stock=Number(snaps[i].data().stock||0)+x.qty;tx.update(refs[i],{stock});tx.set(doc(collection(db,'stockTransactions')),{date,type:'PURCHASE',productId:x.id,productName:x.name,reference:invoiceNo,qtyIn:x.qty,qtyOut:0,amount:paid*(x.mrp*x.qty/totalAmount),currentStock:stock,createdAt:now});});
+   let oldPurchase={items:[],createdAt:now,createdBy:auth.currentUser?.email||''};
+   if(editingId){const oldSnap=await tx.get(purchaseRef);if(!oldSnap.exists())throw new Error('এই Purchase Invoice আর পাওয়া যাচ্ছে না।');oldPurchase=oldSnap.data();}
+   const qtyDelta=new Map();
+   (oldPurchase.items||[]).forEach(x=>{const pid=x.id||x.productId;if(pid)qtyDelta.set(pid,(qtyDelta.get(pid)||0)-Number(x.qty||0));});
+   items.forEach(x=>qtyDelta.set(x.id,(qtyDelta.get(x.id)||0)+Number(x.qty||0)));
+   const productRefs=[...qtyDelta.keys()].map(id=>doc(db,'products',id)),productSnaps=[];
+   for(const ref of productRefs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('Purchase-এর একটি Medicine Product List-এ নেই।');productSnaps.push(snap);}
+   const invoiceNo=editingId?(oldPurchase.invoiceNo||editingId):'PUR-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(100+Math.random()*900);
+   finalInvoiceNo=invoiceNo;
+   const purchaseData={invoiceNo,company,companyCategories,date,items,totalMrp:totalAmount,totalAmount,paidAmount:paid,collectedAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:oldPurchase.createdAt||now,createdBy:oldPurchase.createdBy||auth.currentUser?.email||'',updatedAt:now};
+   // All reads are complete before any transaction writes.
+   let idx=0;
+   for(const [productId,delta] of qtyDelta.entries()){
+    const snap=productSnaps[idx],ref=productRefs[idx++],current=Number(snap.data().stock||0),next=current+delta;
+    if(next<0)throw new Error(`${snap.data().name||'Medicine'}-এর বর্তমান Stock কম। Purchase কমানো/মোছা যাবে না। বর্তমান Stock: ${current}`);
+    if(delta!==0){tx.update(ref,{stock:next});tx.set(doc(collection(db,'stockTransactions')),{date,type:editingId?'PURCHASE_EDIT':'PURCHASE',productId,productName:snap.data().name||items.find(x=>x.id===productId)?.name||'',reference:invoiceNo,qtyIn:Math.max(0,delta),qtyOut:Math.max(0,-delta),currentStock:next,amount:Math.abs(delta),createdAt:now,details:editingId?'Purchase invoice stock adjustment':'Purchase stock added'});}
+   }
+   tx.set(purchaseRef,purchaseData,{merge:true});
   });
-  await syncSheetsEvent({type:'PURCHASE',date,reference:invoiceNo,invoiceNo,company,productItems:items.map(x=>({productId:x.id,productName:x.name,companyName:x.companyName,qty:x.qty,unitPrice:x.mrp,lineTotal:x.mrp*x.qty})),totalAmount,paidAmount:paid,discountPercent,amount:paid});
-  const saved={invoiceNo,company,date,items,totalAmount,totalMrp:totalAmount,paidAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:now};
-  purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';renderPurchaseCart();$('purchaseMedicineSearch').value='';$('purchaseProduct').value='';renderPurchases();window.printPurchaseInvoice(saved);
-  toast('Purchase Invoice '+invoiceNo+' Save হয়েছে; সব Medicine-এর Stock বেড়েছে।');
- }catch(e){toast('Purchase save হয়নি: '+e.message);}
+  const saved={id:purchaseRef.id,invoiceNo:finalInvoiceNo,company,date,items,totalAmount,totalMrp:totalAmount,paidAmount:paid,discountPercent,discountAmount:totalAmount-paid,createdAt:now};
+  purchaseEditId=null;purchaseCartItems=[];purchaseCompanyManuallyEdited=false;$('purchasePaid').value='0';$('purchaseDiscount').value='0';$('purchaseDate').value=today();
+  $('purchaseSaveButton').textContent='Save Purchase & Add Stock';$('purchaseCancelEditButton').classList.add('hide');$('purchaseEditNotice').classList.add('hide');
+  renderPurchaseCart();$('purchaseMedicineSearch').value='';$('purchaseProduct').value='';renderPurchases();window.printPurchaseInvoice(saved);
+  toast(editingId?'Purchase Invoice '+finalInvoiceNo+' Update হয়েছে; Stock-এর পার্থক্য সমন্বয় হয়েছে।':'Purchase Invoice '+finalInvoiceNo+' Save হয়েছে; সব Medicine-এর Stock বেড়েছে।');
+ }catch(e){toast('Purchase save/update হয়নি: '+e.message);}
 };
 window.printPurchaseInvoice=p=>{
  if(!p)return;
@@ -1010,32 +1085,42 @@ window.printPurchaseInvoice=p=>{
 window.renderPurchases=()=>{
  const q=($('purchaseSearch')?.value||'').toLowerCase(),from=$('purchaseFrom')?.value||'',to=$('purchaseTo')?.value||'';
  const rows=purchases.filter(p=>[p.invoiceNo,p.company,...(p.items||[]).flatMap(i=>[i.name,i.companyName])].join(' ').toLowerCase().includes(q)).filter(p=>inDateRange(p.date||p.createdAt,from,to));
- const sumMrp=rows.reduce((a,p)=>a+Number(p.totalMrp??p.totalAmount??0),0),sumPaid=rows.reduce((a,p)=>a+Number(p.paidAmount??p.collectedAmount??0),0);
- if($('purchaseFilteredMrp'))$('purchaseFilteredMrp').textContent=money(sumMrp);
- if($('purchaseFilteredPaid'))$('purchaseFilteredPaid').textContent=money(sumPaid);
- if($('purchaseFilteredCount'))$('purchaseFilteredCount').textContent=String(rows.length);
- $('purchaseTable').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.date||'')}</td><td><b>${esc(p.invoiceNo||p.id)}</b></td><td>${esc(p.company||'')}</td><td>${(p.items||[]).map(i=>`${esc(i.name)} × ${Number(i.qty||1)}`).join(', ')}</td><td>${money(p.totalMrp??p.totalAmount??0)}</td><td>${money(p.paidAmount??p.collectedAmount??0)}</td><td>${Number(p.discountPercent||0).toFixed(2)}%</td><td><div class="actions"><button class="btn blue sm" onclick="printPurchaseHistory('${p.id}')">Invoice Print</button><button class="btn red sm" onclick="deletePurchase('${p.id}')">Delete Purchase</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">কোনো Purchase record নেই।</td></tr>';
+ const totalMrp=rows.reduce((a,p)=>a+Number(p.totalMrp??p.totalAmount??0),0),totalPaid=rows.reduce((a,p)=>a+Number(p.paidAmount??p.collectedAmount??0),0);
+ const summary=`<div class="row" style="gap:10px;margin:10px 0 14px"><div class="purchase-total-box" style="flex:1"><span>Filtered Purchase Total MRP</span><b>${money(totalMrp)}</b></div><div class="purchase-total-box" style="flex:1"><span>Filtered Paid Amount</span><b>${money(totalPaid)}</b></div></div>`;
+ if($('purchaseHistorySummary'))$('purchaseHistorySummary').innerHTML=summary;
+ $('purchaseTable').innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.date||'')}</td><td><b>${esc(p.invoiceNo||p.id)}</b></td><td>${esc(p.company||'')}</td><td>${(p.items||[]).map(i=>`${esc(i.name)} × ${Number(i.qty||1)}`).join(', ')}</td><td>${money(p.totalMrp??p.totalAmount??0)}</td><td>${money(p.paidAmount??p.collectedAmount??0)}</td><td>${Number(p.discountPercent||0).toFixed(2)}%</td><td><div class="actions"><button class="btn blue sm" onclick="printPurchaseHistory('${p.id}')">Invoice</button><button class="btn green sm" onclick="editPurchase('${p.id}')">Edit</button><button class="btn red sm" onclick="deletePurchase('${p.id}')">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">কোনো Purchase record নেই।</td></tr>';
 };
-window.printPurchaseHistory=id=>{const p=purchases.find(x=>x.id===id);if(p)printPurchaseInvoice(p);};
+window.editPurchase=id=>{
+ const p=purchases.find(x=>x.id===id);if(!p)return toast('Purchase Invoice পাওয়া যায়নি।');
+ purchaseEditId=id;purchaseCartItems=(p.items||[]).map(x=>({...x,id:String(x.id||x.productId||''),qty:Number(x.qty||0),displayQty:Number(x.displayQty||x.qty||0),mrp:Number(x.mrp||0),companyName:String(x.companyName||p.company||'')}));
+ $('purchaseDate').value=p.date||today();$('purchasePaid').value=Number(p.paidAmount??p.collectedAmount??0).toFixed(2);$('purchaseDiscount').value=Number(p.discountPercent||0).toFixed(2);
+ $('purchaseSaveButton').textContent='Update Purchase & Stock';$('purchaseCancelEditButton').classList.remove('hide');$('purchaseEditNotice').classList.remove('hide');
+ showPage('purchasesPage');renderPurchaseCart();$('purchaseDate').focus();window.scrollTo({top:0,behavior:'smooth'});
+};
 window.deletePurchase=async id=>{
- const p=purchases.find(x=>x.id===id);if(!p)return;
- if(!confirm(`Purchase ${p.invoiceNo||id} Delete করবেন? Purchase-এ যোগ হওয়া Stock পরিমাণ কমানো হবে। পর্যাপ্ত বর্তমান Stock না থাকলে Delete হবে না।`))return;
- const itemQty=new Map();
- for(const it of (p.items||[])){const pid=String(it.id||it.productId||''),qty=Number(it.qty||0);if(!pid||!Number.isInteger(qty)||qty<1)return toast('Purchase item-এর Product ID / Quantity সঠিক নয়; নিরাপত্তার জন্য Delete বন্ধ।');itemQty.set(pid,(itemQty.get(pid)||0)+qty);}
- if(!itemQty.size)return toast('Purchase-এ Product item নেই; Delete করা যাচ্ছে না।');
- const now=new Date().toISOString(),purchaseRef=doc(db,'purchases',id);
+ const p=purchases.find(x=>x.id===id);if(!p)return toast('Purchase Invoice পাওয়া যায়নি।');
+ if(!confirm(`Purchase Invoice ${p.invoiceNo||id} Delete করবেন? Stock থেকে এই Purchase-এর যোগ হওয়া Quantity বাদ যাবে।`))return;
+ const purchaseRef=doc(db,'purchases',id),now=new Date().toISOString();
  try{
   await runTransaction(db,async tx=>{
-   const purchaseSnap=await tx.get(purchaseRef);if(!purchaseSnap.exists())throw new Error('Purchase ইতিমধ্যে Delete হয়েছে।');
-   const productRows=[];
-   for(const [pid,qty] of itemQty){const ref=doc(db,'products',pid),snap=await tx.get(ref);if(!snap.exists())throw new Error('Product পাওয়া যায়নি: '+pid);productRows.push({pid,qty,ref,data:snap.data()});}
-   for(const x of productRows){const stock=Number(x.data.stock||0);if(stock<x.qty)throw new Error(`${x.data.name||x.pid}-এর বর্তমান Stock ${stock}; Purchase Stock ${x.qty} বাদ দিলে Stock ঋণাত্মক হবে। আগে বিক্রির/স্টক হিসাব মিলিয়ে নিন।`);}
-   for(const x of productRows){const next=Number(x.data.stock||0)-x.qty;tx.update(x.ref,{stock:next,updatedAt:now});const logRef=doc(collection(db,'stockTransactions'));tx.set(logRef,{date:today(),type:'PURCHASE_DELETE',productId:x.pid,productName:x.data.name||'',reference:p.invoiceNo||id,qtyIn:0,qtyOut:x.qty,currentStock:next,amount:0,createdAt:now,deletedPurchaseId:id});}
+   const ps=await tx.get(purchaseRef);if(!ps.exists())throw new Error('Purchase Invoice আর পাওয়া যাচ্ছে না।');
+   const old=ps.data(),items=old.items||[],qtyMap=new Map();items.forEach(x=>{const pid=x.id||x.productId;if(pid)qtyMap.set(pid,(qtyMap.get(pid)||0)+Number(x.qty||0));});
+   const refs=[...qtyMap.keys()].map(pid=>doc(db,'products',pid)),snaps=[];
+   for(const ref of refs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('Purchase-এর একটি Medicine Product List-এ নেই; নিরাপদে Delete করা যাচ্ছে না।');snaps.push(snap);}
+   let i=0;
+   for(const [productId,qty] of qtyMap.entries()){
+    const snap=snaps[i],ref=refs[i++],current=Number(snap.data().stock||0);
+    if(current<qty)throw new Error(`${snap.data().name||'Medicine'}-এর Stock ${current}, কিন্তু এই Purchase থেকে ${qty} যোগ হয়েছিল। আগে Stock মিলিয়ে নিন; কোনো পরিবর্তন করা হয়নি।`);
+    const next=current-qty;tx.update(ref,{stock:next});
+    tx.set(doc(collection(db,'stockTransactions')),{date:today(),type:'PURCHASE_DELETE',productId,productName:snap.data().name||items.find(x=>x.id===productId)?.name||'',reference:old.invoiceNo||id,qtyIn:0,qtyOut:qty,currentStock:next,amount:0,createdAt:now,details:'Purchase invoice deleted; original stock reversed'});
+   }
    tx.delete(purchaseRef);
   });
-  toast('Purchase Delete হয়েছে এবং সংশ্লিষ্ট Stock সমন্বয় করা হয়েছে।');
+  if(purchaseEditId===id)window.cancelPurchaseEdit();
+  toast('Purchase Invoice Delete হয়েছে এবং Stock সমন্বয় হয়েছে।');
  }catch(e){toast('Purchase Delete হয়নি: '+e.message);}
 };
+window.printPurchaseHistory=id=>{const p=purchases.find(x=>x.id===id);if(p)printPurchaseInvoice(p);};
 
 window.populateAdminReturnProducts=()=>{const el=$('adminReturnProduct');if(!el)return;const current=el.value;el.innerHTML='<option value="">Medicine নির্বাচন করুন</option>'+products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · Stock ${Number(p.stock||0)}</option>`).join('');if(products.some(p=>p.id===current))el.value=current;};
 $('adminReturnForm').addEventListener('submit',async e=>{e.preventDefault();const product=products.find(p=>p.id===$('adminReturnProduct').value),qty=Number($('adminReturnQty').value||0);if(!product||!Number.isInteger(qty)||qty<1)return toast('Medicine ও সঠিক Quantity দিন।');const now=new Date().toISOString(),returnId='MDH-ARET-'+Date.now().toString().slice(-8);try{await addDoc(collection(db,'returns'),{returnId,returnType:'Admin Return',productId:product.id,medicineName:product.name,qty,invoiceNo:$('adminReturnInvoice').value.trim(),note:$('adminReturnNote').value.trim(),status:'Pending Approval',createdAt:now,returnDate:today(),createdBy:auth.currentUser?.email||'Admin'});$('adminReturnForm').reset();$('adminReturnQty').value='1';toast('Admin Return ID তৈরি হয়েছে। Receive & Restock করলে stock বাড়বে।');}catch(e){toast('Admin Return save হয়নি: '+e.message);}});
@@ -1074,11 +1159,13 @@ $('businessCostForm').addEventListener('submit',async e=>{
  e.preventDefault();const date=$('costDate').value||today(),company=$('costCompany').value.trim(),description=$('costDescription').value.trim(),amount=Number($('costAmount').value||0),note=$('costNote').value.trim();
  if(!company||!description||!Number.isFinite(amount)||amount<=0)return toast('Company/Category, খরচের বিবরণ ও সঠিক Amount দিন।');
  const now=new Date().toISOString(),entry={date,company,description,amount,note,createdAt:now,createdBy:auth.currentUser?.email||''};
- try{const ref=await addDoc(collection(db,'businessCosts'),entry);await syncSheetsEvent({type:'COST',date,reference:company,productName:description,amount,details:note,costId:ref.id});$('businessCostForm').reset();$('costDate').value=today();renderCosts();toast('Cost Firebase-এ Save হয়েছে।');}
+ try{const ref=await addDoc(collection(db,'businessCosts'),entry);await syncSheetsEvent({type:'COST',date,reference:company,productName:description,amount,details:note,costId:ref.id});$('businessCostForm').reset();$('costDate').value=today();renderCosts();toast('Cost Save হয়েছে এবং Google Sheets Sync request পাঠানো হয়েছে (URL সেট করা থাকলে)।');}
  catch(err){toast('Cost Save হয়নি: '+err.message);}
 });
 
-async function syncSheetsEvent(_event){ return; }
+window.saveSheetsUrl=async()=>{const url=$('sheetsUrl')?.value.trim()||'';if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(url))return toast('সঠিক Google Apps Script Web App URL দিন।');try{await setDoc(doc(db,'settings','integrations'),{sheetsWebAppUrl:url,updatedAt:new Date().toISOString()},{merge:true});sheetsWebAppUrl=url;$('sheetsStatus').textContent=url?'Google Sheets URL saved.':'Google Sheets Sync বন্ধ।';toast('Sheets URL সংরক্ষণ হয়েছে।');}catch(e){toast('URL save হয়নি: '+e.message);}};
+window.testSheetsUrl=async()=>{if(!sheetsWebAppUrl)return toast('আগে Google Sheets URL Save করুন।');await syncSheetsEvent({type:'TEST',date:today(),reference:'MDH-SHEETS-TEST'});toast('Test sync request পাঠানো হয়েছে। Sheet-এ TEST row পরীক্ষা করুন।');};
+async function syncSheetsEvent(event){if(!sheetsWebAppUrl)return;if($('sheetsStatus'))$('sheetsStatus').textContent='Google Sheets sync request পাঠানো হচ্ছে...';try{await fetch(sheetsWebAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...event,source:'Meghna Drug House',date:event.date||new Date().toISOString(),sentAt:new Date().toISOString()})});if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets sync request পাঠানো হয়েছে · '+new Date().toLocaleString('en-GB');}catch(e){if($('sheetsStatus'))$('sheetsStatus').textContent='Sheets Sync Error: '+e.message;}}
 
 window.renderReports=()=>{const q=($('reportSearch')?.value||'').toLowerCase(),from=$('reportFrom')?.value||'',to=$('reportTo')?.value||'';const events=stockEvents.filter(t=>inDateRange(t.date||t.createdAt,from,to)).filter(t=>[t.type,t.productName,t.reference].join(' ').toLowerCase().includes(q));const delivered=orders.filter(o=>o.status==='Delivered'&&inDateRange(o.deliveredAt||o.createdAt,from,to)&&[o.invoiceNo,o.customer,o.phone].join(' ').toLowerCase().includes(q));const pur=purchases.filter(p=>inDateRange(p.date||p.createdAt,from,to)&&[p.invoiceNo,p.company,...(p.items||[]).map(i=>i.name)].join(' ').toLowerCase().includes(q));$('reportEvents').textContent=events.length;$('reportDelivered').textContent=delivered.length;$('reportPurchases').textContent=pur.length;const sums={};delivered.forEach(o=>{const key=normalDate(o.deliveredAt||o.createdAt).slice(0,7);sums[key]=(sums[key]||0)+Number(o.total||0);});$('monthlyTotals').innerHTML=Object.keys(sums).sort().reverse().map(k=>`<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf1f5"><b>${k}</b><b>${money(sums[k])}</b></div>`).join('')||'<div class="dim">এই date range-এ Delivered order নেই।</div>';};
 window.exportLedger=()=>{
