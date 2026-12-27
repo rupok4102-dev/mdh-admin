@@ -173,7 +173,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
           <div class="field product-image-url-field"><label>Product Image URL</label><input id="productImage" type="url" placeholder="https://example.com/medicine.jpg"><div class="help">সঠিক ছবির Direct URL বসালে নিচে Preview দেখাবে এবং Save করলে Product List-এ ছবি আসবে।</div><button class="btn blue sm" type="button" onclick="updateProductImagePreview()">Preview Image URL</button></div>
           <div class="product-image-preview-wrap"><b>Image Preview</b><div id="productImagePreview" class="product-image-preview">💊<span>Image Preview</span></div></div>
           <div class="field product-status-field"><label>Product Status</label><select id="productStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-          <div id="productPriceHelp" class="notice" style="margin-top:14px">Add Product-এ Opening Stock দিন। Edit Product-এ Add Stock Qty দিয়ে Stock যোগ করুন অথবা Set Total Stock নির্বাচন করে মোট Stock নির্ধারণ করুন। Purchase করলে Stock নির্বাচিত Unit অনুযায়ী বাড়বে।</div>
+          <div id="productPriceHelp" class="notice" style="margin-top:14px">Add Product-এ Opening Stock দিন। Edit Product-এ Add Stock Qty দিয়ে Stock যোগ করুন অথবা Set Total Stock নির্বাচন করে মোট Stock নির্ধারণ করুন। নতুন Purchase Save করলে Stock বাড়বে। পুরোনো Purchase Edit বা Delete করলে Stock পরিবর্তন হবে না।</div>
           <div class="form-actions"><button id="productSaveBtn" class="btn blue" type="submit">Save Product</button><button class="btn alt" type="button" onclick="resetProductForm()">Clear</button><button class="btn red" type="button" onclick="showPage('productsPage')">Cancel</button></div>
           <div id="productFormMsg" class="table-note"></div>
         </form>
@@ -265,7 +265,7 @@ body{background:#eaf2ff;color:#102b4b}.main{background:#eaf2ff}.topbar{backgroun
             <div class="field"><label>Discount (%)</label><input id="purchaseDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
           </div>
           <div class="purchase-calc-foot"><span>Company: <b id="purchaseCompanySummary">—</b></span><span>Discount Amount: <b id="purchaseDiscountAmount">৳0.00</b></span></div>
-          <div class="form-actions purchase-save-actions"><button id="purchaseSaveButton" class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button id="purchaseCancelEditButton" class="btn alt hide" type="button" onclick="cancelPurchaseEdit()">Cancel Edit</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div><div id="purchaseEditNotice" class="notice hide" style="margin-top:10px">আপনি পুরোনো Purchase Invoice Edit করছেন। Save করলে Stock-এর পার্থক্য অনুযায়ী সমন্বয় হবে।</div>
+          <div class="form-actions purchase-save-actions"><button id="purchaseSaveButton" class="btn green" type="button" onclick="savePurchase()">Save Purchase & Add Stock</button><button id="purchaseCancelEditButton" class="btn alt hide" type="button" onclick="cancelPurchaseEdit()">Cancel Edit</button><button class="btn alt" type="button" onclick="clearPurchaseCart()">Clear Cart</button></div><div id="purchaseEditNotice" class="notice hide" style="margin-top:10px">আপনি পুরোনো Purchase Invoice Edit করছেন। Update করলে শুধু Purchase Record পরিবর্তন হবে; Stock অপরিবর্তিত থাকবে।</div>
           <div class="help">Purchase Save হলে Firebase-এ Automatic Invoice তৈরি হবে এবং প্রতিটি Medicine-এর Stock নির্বাচিত Unit অনুযায়ী যোগ হবে।</div>
         </div>
         <div class="purchase-section-title"><div><h3>Purchase History</h3><p>পুরোনো Purchase Invoice খুঁজুন ও Print করুন</p></div></div>
@@ -1052,9 +1052,11 @@ window.savePurchase=async()=>{
   await runTransaction(db,async tx=>{
    let oldPurchase={items:[],createdAt:now,createdBy:auth.currentUser?.email||''};
    if(editingId){const oldSnap=await tx.get(purchaseRef);if(!oldSnap.exists())throw new Error('এই Purchase Invoice আর পাওয়া যাচ্ছে না।');oldPurchase=oldSnap.data();}
+   // Edit mode updates only the Purchase document. It must never change product stock.
    const qtyDelta=new Map();
-   (oldPurchase.items||[]).forEach(x=>{const pid=x.id||x.productId;if(pid)qtyDelta.set(pid,(qtyDelta.get(pid)||0)-Number(x.qty||0));});
-   items.forEach(x=>qtyDelta.set(x.id,(qtyDelta.get(x.id)||0)+Number(x.qty||0)));
+   if(!editingId){
+    items.forEach(x=>qtyDelta.set(x.id,(qtyDelta.get(x.id)||0)+Number(x.qty||0)));
+   }
    const productRefs=[...qtyDelta.keys()].map(id=>doc(db,'products',id)),productSnaps=[];
    for(const ref of productRefs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('Purchase-এর একটি Medicine Product List-এ নেই।');productSnaps.push(snap);}
    const invoiceNo=editingId?(oldPurchase.invoiceNo||editingId):'PUR-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(100+Math.random()*900);
@@ -1094,30 +1096,16 @@ window.editPurchase=id=>{
  const p=purchases.find(x=>x.id===id);if(!p)return toast('Purchase Invoice পাওয়া যায়নি।');
  purchaseEditId=id;purchaseCartItems=(p.items||[]).map(x=>({...x,id:String(x.id||x.productId||''),qty:Number(x.qty||0),displayQty:Number(x.displayQty||x.qty||0),mrp:Number(x.mrp||0),companyName:String(x.companyName||p.company||'')}));
  $('purchaseDate').value=p.date||today();$('purchasePaid').value=Number(p.paidAmount??p.collectedAmount??0).toFixed(2);$('purchaseDiscount').value=Number(p.discountPercent||0).toFixed(2);
- $('purchaseSaveButton').textContent='Update Purchase & Stock';$('purchaseCancelEditButton').classList.remove('hide');$('purchaseEditNotice').classList.remove('hide');
+ $('purchaseSaveButton').textContent='Update Purchase Record';$('purchaseCancelEditButton').classList.remove('hide');$('purchaseEditNotice').classList.remove('hide');
  showPage('purchasesPage');renderPurchaseCart();$('purchaseDate').focus();window.scrollTo({top:0,behavior:'smooth'});
 };
 window.deletePurchase=async id=>{
  const p=purchases.find(x=>x.id===id);if(!p)return toast('Purchase Invoice পাওয়া যায়নি।');
- if(!confirm(`Purchase Invoice ${p.invoiceNo||id} Delete করবেন? Stock থেকে এই Purchase-এর যোগ হওয়া Quantity বাদ যাবে।`))return;
- const purchaseRef=doc(db,'purchases',id),now=new Date().toISOString();
+ if(!confirm(`Purchase Invoice ${p.invoiceNo||id} স্থায়ীভাবে Delete করবেন? শুধু Purchase Record মুছবে; Stock অপরিবর্তিত থাকবে।`))return;
  try{
-  await runTransaction(db,async tx=>{
-   const ps=await tx.get(purchaseRef);if(!ps.exists())throw new Error('Purchase Invoice আর পাওয়া যাচ্ছে না।');
-   const old=ps.data(),items=old.items||[],qtyMap=new Map();items.forEach(x=>{const pid=x.id||x.productId;if(pid)qtyMap.set(pid,(qtyMap.get(pid)||0)+Number(x.qty||0));});
-   const refs=[...qtyMap.keys()].map(pid=>doc(db,'products',pid)),snaps=[];
-   for(const ref of refs){const snap=await tx.get(ref);if(!snap.exists())throw new Error('Purchase-এর একটি Medicine Product List-এ নেই; নিরাপদে Delete করা যাচ্ছে না।');snaps.push(snap);}
-   let i=0;
-   for(const [productId,qty] of qtyMap.entries()){
-    const snap=snaps[i],ref=refs[i++],current=Number(snap.data().stock||0);
-    if(current<qty)throw new Error(`${snap.data().name||'Medicine'}-এর Stock ${current}, কিন্তু এই Purchase থেকে ${qty} যোগ হয়েছিল। আগে Stock মিলিয়ে নিন; কোনো পরিবর্তন করা হয়নি।`);
-    const next=current-qty;tx.update(ref,{stock:next});
-    tx.set(doc(collection(db,'stockTransactions')),{date:today(),type:'PURCHASE_DELETE',productId,productName:snap.data().name||items.find(x=>x.id===productId)?.name||'',reference:old.invoiceNo||id,qtyIn:0,qtyOut:qty,currentStock:next,amount:0,createdAt:now,details:'Purchase invoice deleted; original stock reversed'});
-   }
-   tx.delete(purchaseRef);
-  });
+  await deleteDoc(doc(db,'purchases',id));
   if(purchaseEditId===id)window.cancelPurchaseEdit();
-  toast('Purchase Invoice Delete হয়েছে এবং Stock সমন্বয় হয়েছে।');
+  toast('Purchase Invoice Delete হয়েছে; Stock অপরিবর্তিত আছে।');
  }catch(e){toast('Purchase Delete হয়নি: '+e.message);}
 };
 window.printPurchaseHistory=id=>{const p=purchases.find(x=>x.id===id);if(p)printPurchaseInvoice(p);};
